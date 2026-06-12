@@ -36,6 +36,6 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
-        stateMachine.currentState.Update(); // 每帧更新状态机
+        stateMachine.UpdateActiveState(); // 每帧更新状态机
     }
 }

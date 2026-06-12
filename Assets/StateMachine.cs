@@ -16,4 +16,9 @@ public class StateMachine // 这是状态机类，专门用来统一管理角色
         currentState = newState; // 将当前状态设置为新状态
         currentState.Enter(); // 调用新状态的进入方法
     }
+
+    public void UpdateActiveState() // 定义一个更新当前状态的方法
+    {
+        currentState.Update(); // 调用当前状态的更新方法
+    }
 }
