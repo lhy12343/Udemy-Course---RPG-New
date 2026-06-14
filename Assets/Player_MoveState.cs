@@ -14,5 +14,7 @@ public class Player_MoveState : EntityState
         {
             stateMachine.ChangeState(player.idleState); // 切换回待机状态
         }
+
+        player.SetVelocity(player.moveInput.x * player.moveSpeed, rb.linearVelocity.y); // 设置角色的移动速度
     }
 }
