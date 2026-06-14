@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Player_IdleState : EntityState // 继承EntityState
+public class Player_IdleState : Player_GroundedState // 创建一个玩家待机状态类，继承自玩家接地状态类
 {
     // 构造函数，调用基类的构造函数来初始化状态机对象和状态名称
     public Player_IdleState(Player player, StateMachine stateMachine, string stateName) : base(player, stateMachine, stateName)

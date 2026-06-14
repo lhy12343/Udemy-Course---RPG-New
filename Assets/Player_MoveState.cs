@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Player_MoveState : EntityState
+public class Player_MoveState : Player_GroundedState // 创建一个玩家移动状态类，继承自玩家接地状态类
 {
     public Player_MoveState(Player player, StateMachine stateMachine, string stateName) : base(player, stateMachine, stateName)
     {
