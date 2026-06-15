@@ -10,6 +10,11 @@ public class Player_GroundedState : EntityState
     public override void Update()
     {
         base.Update();
+        
+        if(rb.linearVelocity.y < 0) // 如果角色的垂直速度小于0，说明正在下落
+        {
+            stateMachine.ChangeState(player.fallState); // 切换到下落状态
+        }
 
 
         if (input.Player.Jump.WasPerformedThisFrame()) // 如果跳跃输入在这一帧被执行

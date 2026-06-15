@@ -7,6 +7,13 @@ public class Player_IdleState : Player_GroundedState // 创建一个玩家待机
     {
     }
 
+    public override void Enter() // 进入待机状态时，设置角色的动画参数为待机状态
+    {
+        base.Enter();
+
+        player.SetVelocity(0, rb.linearVelocity.y); // 设置角色的水平速度为0，保持垂直速度不变
+    }
+
     public override void Update()
     {
         base.Update();

@@ -20,8 +20,16 @@ public class Player : MonoBehaviour
     [Header("Movement details")]
     public float moveSpeed; // 定义一个公共的移动速度变量
     public float jumpForce = 5; // 定义一个公共的跳跃力量变量,并赋予默认值5
+
+    [Range(0,1)]
+    public float inAirMoveMultiplier = 0.7f; // 定义一个公共的空中移动速度乘数变量,并赋予默认值0.7
     private bool facingRight = true; // 定义一个私有的布尔变量来跟踪角色是否面向右侧
     public Vector2 moveInput { get; private set; } // 定义一个私有的移动输入向量
+
+    [Header("Collision detection")]
+    [SerializeField] private float groundCheckDistance; // 定义一个私有的浮点数变量来设置地面检测的距离，并在Unity编辑器中进行序列化以便调整
+    [SerializeField] private LayerMask whatIsGround; // 定义一个私有的LayerMask变量来指定哪些层被视为地面，并在Unity编辑器中进行序列化以便调整
+    public bool groundDetected { get; private set; } // 定义一个私有的布尔变量来跟踪角色是否与地面相接触
     
     private void Awake()
     {
@@ -56,6 +64,7 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
+        HandleCollisionDetection(); // 每帧调用碰撞检测方法
         stateMachine.UpdateActiveState(); // 每帧更新状态机
     }
 
@@ -81,5 +90,15 @@ public class Player : MonoBehaviour
     {
         facingRight = !facingRight; // 翻转角色的朝向
         transform.Rotate(0f, 180f, 0f); // 旋转角色180度
+    }
+
+    private void HandleCollisionDetection() // 检测碰撞的方法
+    {
+        groundDetected = Physics2D.Raycast(transform.position, Vector2.down, groundCheckDistance, whatIsGround); // 使用射线检测来检查角色是否接触地面，将结果存储在groundDetected变量中
+    }
+
+    public void OnDrawGizmos() // 定义一个公共方法来在Unity编辑器中绘制Gizmos
+    {
+        Gizmos.DrawLine(transform.position,transform.position + new Vector3(0,-groundCheckDistance)); // 绘制一条从角色位置向下的线，长度为groundCheckDistance
     }
 }
