@@ -14,6 +14,7 @@ public class Player : MonoBehaviour
     public Player_MoveState moveState { get; private set; } // 定义一个私有的移动状态对象
     public Player_JumpState jumpState { get; private set; } // 定义一个私有的跳跃状态对象
     public Player_FallState fallState { get; private set; } // 定义一个私有的下落状态对象
+    public Player_WallSlideState wallSlideState { get; private set; } // 定义一个私有的墙壁滑行状态对象
 
 
 
@@ -23,13 +24,18 @@ public class Player : MonoBehaviour
 
     [Range(0,1)]
     public float inAirMoveMultiplier = 0.7f; // 定义一个公共的空中移动速度乘数变量,并赋予默认值0.7
+    [Range(0,1)]
+    public float wallSlideSlowMultiplier = 0.5f; // 定义一个公共的墙壁滑行速度乘数变量,并赋予默认值0.5
     private bool facingRight = true; // 定义一个私有的布尔变量来跟踪角色是否面向右侧
+    public int facingDir { get; private set; } = 1; // 角色朝向：1表示面向右侧，-1表示面向左侧
     public Vector2 moveInput { get; private set; } // 定义一个私有的移动输入向量
 
     [Header("Collision detection")]
     [SerializeField] private float groundCheckDistance; // 定义一个私有的浮点数变量来设置地面检测的距离，并在Unity编辑器中进行序列化以便调整
+    [SerializeField] private float wallCheckDistance; // 定义一个私有的浮点数变量来设置墙壁检测的距离，并在Unity编辑器中进行序列化以便调整
     [SerializeField] private LayerMask whatIsGround; // 定义一个私有的LayerMask变量来指定哪些层被视为地面，并在Unity编辑器中进行序列化以便调整
     public bool groundDetected { get; private set; } // 定义一个私有的布尔变量来跟踪角色是否与地面相接触
+    public bool wallDetected { get; private set; } // 定义一个私有的布尔变量来跟踪角色是否与墙壁相接触
     
     private void Awake()
     {
@@ -43,6 +49,7 @@ public class Player : MonoBehaviour
         moveState = new Player_MoveState(this, stateMachine, "move"); // 初始化移动状态对象,并将当前玩家、状态机对象和状态名称作为参数传递给移动状态的构造函数
         jumpState = new Player_JumpState(this, stateMachine, "jumpFall"); // 初始化跳跃状态对象,并将当前玩家、状态机对象和状态名称作为参数传递给跳跃状态的构造函数
         fallState = new Player_FallState(this, stateMachine, "jumpFall"); // 初始化下落状态对象,并将当前玩家、状态机对象和状态名称作为参数传递给下落状态的构造函数
+        wallSlideState = new Player_WallSlideState(this, stateMachine, "wallSlide"); // 初始化墙壁滑行状态对象,并将当前玩家、状态机对象和状态名称作为参数传递给墙壁滑行状态的构造函数
     }
 
     private void OnEnable()
@@ -90,15 +97,18 @@ public class Player : MonoBehaviour
     {
         facingRight = !facingRight; // 翻转角色的朝向
         transform.Rotate(0f, 180f, 0f); // 旋转角色180度
-    }
+        facingDir *= -1; // 翻转角色的辅助线的方向
+    } 
 
     private void HandleCollisionDetection() // 检测碰撞的方法
     {
         groundDetected = Physics2D.Raycast(transform.position, Vector2.down, groundCheckDistance, whatIsGround); // 使用射线检测来检查角色是否接触地面，将结果存储在groundDetected变量中
+        wallDetected = Physics2D.Raycast(transform.position, Vector2.right * facingDir, wallCheckDistance, whatIsGround); // 使用射线检测来检查角色是否接触墙壁，将结果存储在wallDetected变量中
     }
 
     public void OnDrawGizmos() // 定义一个公共方法来在Unity编辑器中绘制Gizmos
     {
         Gizmos.DrawLine(transform.position,transform.position + new Vector3(0,-groundCheckDistance)); // 绘制一条从角色位置向下的线，长度为groundCheckDistance
+        Gizmos.DrawLine(transform.position,transform.position + new Vector3(wallCheckDistance * facingDir,0)); // 绘制一条从角色位置向右的线，长度为wallCheckDistance
     }
 }
