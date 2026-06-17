@@ -15,12 +15,14 @@ public class Player : MonoBehaviour
     public Player_JumpState jumpState { get; private set; } // 定义一个私有的跳跃状态对象
     public Player_FallState fallState { get; private set; } // 定义一个私有的下落状态对象
     public Player_WallSlideState wallSlideState { get; private set; } // 定义一个私有的墙壁滑行状态对象
+    public Player_WallJumpState wallJumpState { get; private set; } // 定义一个私有的墙壁跳跃状态对象
 
 
 
     [Header("Movement details")]
     public float moveSpeed; // 定义一个公共的移动速度变量
     public float jumpForce = 5; // 定义一个公共的跳跃力量变量,并赋予默认值5
+    public Vector2 wallJumpForce; // 定义一个公共的墙壁跳跃力量向量变量
 
     [Range(0,1)]
     public float inAirMoveMultiplier = 0.7f; // 定义一个公共的空中移动速度乘数变量,并赋予默认值0.7
@@ -50,6 +52,7 @@ public class Player : MonoBehaviour
         jumpState = new Player_JumpState(this, stateMachine, "jumpFall"); // 初始化跳跃状态对象,并将当前玩家、状态机对象和状态名称作为参数传递给跳跃状态的构造函数
         fallState = new Player_FallState(this, stateMachine, "jumpFall"); // 初始化下落状态对象,并将当前玩家、状态机对象和状态名称作为参数传递给下落状态的构造函数
         wallSlideState = new Player_WallSlideState(this, stateMachine, "wallSlide"); // 初始化墙壁滑行状态对象,并将当前玩家、状态机对象和状态名称作为参数传递给墙壁滑行状态的构造函数
+        wallJumpState = new Player_WallJumpState(this, stateMachine, "jumpFall"); // 初始化墙壁跳跃状态对象,并将当前玩家、状态机对象和状态名称作为参数传递给墙壁跳跃状态的构造函数
     }
 
     private void OnEnable()
