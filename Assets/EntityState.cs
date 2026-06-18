@@ -10,6 +10,8 @@ public abstract class EntityState // 创建一个抽象类，用于定义状态�
     protected Rigidbody2D rb; // 定义一个刚体对象
     protected PlayerInputSet input; // 定义一个输入对象
 
+    protected float stateTimer; // 定义一个状态计时器变量，用于跟踪状态持续的时间
+
 
     // 定义一个构造函数，接受玩家对象、状态机对象和状态名称作为参数
     public EntityState(Player player, StateMachine stateMachine, string animBoolName) 
@@ -29,12 +31,27 @@ public abstract class EntityState // 创建一个抽象类，用于定义状态�
 
     public virtual void Update() // 定义一个虚拟方法，用于每帧更新状态时的逻辑
     {
+        stateTimer -= Time.deltaTime; // 在每帧更新状态时，减少状态计时器的值
         anim.SetFloat("yVelocity", rb.linearVelocity.y); // 在每帧更新状态时，将动画参数"yVelocity"设置为刚体的垂直速度
+
+        if (input.Player.Dash.WasPressedThisFrame() && CanDash()) // 如果检测到玩家按下了冲刺输入并且可以进行冲刺
+        {
+            stateMachine.ChangeState(player.dashState); // 切换到冲刺状态
+        }
     }
 
     public virtual void Exit() // 定义一个虚拟方法，用于退出状态时的逻辑
     {
         anim.SetBool(animBoolName, false); // 在退出状态时，将动画参数设置为false
+    }
+
+    private bool CanDash() // 创建一个私有方法，用于检查是否可以进行冲刺
+    {
+        if (player.wallDetected) // 如果玩家正在接触墙壁
+            return false;
+        if (stateMachine.currentState == player.dashState) // 如果当前状态是冲刺状态
+            return false;
+        return true; // 返回true，表示可以进行冲刺
     }
 
 }

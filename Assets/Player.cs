@@ -16,6 +16,7 @@ public class Player : MonoBehaviour
     public Player_FallState fallState { get; private set; } // 定义一个私有的下落状态对象
     public Player_WallSlideState wallSlideState { get; private set; } // 定义一个私有的墙壁滑行状态对象
     public Player_WallJumpState wallJumpState { get; private set; } // 定义一个私有的墙壁跳跃状态对象
+    public Player_DashState dashState { get; private set; } // 定义一个私有的冲刺状态对象
 
 
 
@@ -28,6 +29,12 @@ public class Player : MonoBehaviour
     public float inAirMoveMultiplier = 0.7f; // 定义一个公共的空中移动速度乘数变量,并赋予默认值0.7
     [Range(0,1)]
     public float wallSlideSlowMultiplier = 0.5f; // 定义一个公共的墙壁滑行速度乘数变量,并赋予默认值0.5
+    [Space]
+    public float dashDuration = 0.25f; // 冲刺持续时间
+    public float dashSpeed = 20f; // 冲刺速度
+
+
+
     private bool facingRight = true; // 定义一个私有的布尔变量来跟踪角色是否面向右侧
     public int facingDir { get; private set; } = 1; // 角色朝向：1表示面向右侧，-1表示面向左侧
     public Vector2 moveInput { get; private set; } // 定义一个私有的移动输入向量
@@ -53,6 +60,7 @@ public class Player : MonoBehaviour
         fallState = new Player_FallState(this, stateMachine, "jumpFall"); // 初始化下落状态对象,并将当前玩家、状态机对象和状态名称作为参数传递给下落状态的构造函数
         wallSlideState = new Player_WallSlideState(this, stateMachine, "wallSlide"); // 初始化墙壁滑行状态对象,并将当前玩家、状态机对象和状态名称作为参数传递给墙壁滑行状态的构造函数
         wallJumpState = new Player_WallJumpState(this, stateMachine, "jumpFall"); // 初始化墙壁跳跃状态对象,并将当前玩家、状态机对象和状态名称作为参数传递给墙壁跳跃状态的构造函数
+        dashState = new Player_DashState(this, stateMachine, "dash"); // 初始化冲刺状态对象,并将当前玩家、状态机对象和状态名称作为参数传递给冲刺状态的构造函数
     }
 
     private void OnEnable()
