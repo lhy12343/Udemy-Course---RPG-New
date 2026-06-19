@@ -251,8 +251,8 @@ Transform:
   m_GameObject: {fileID: 255982617}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.5536, y: -4.44, z: 0}
-  m_LocalScale: {x: 20.228445, y: 1, z: 1}
+  m_LocalPosition: {x: -4.3766, y: -11.55, z: 0}
+  m_LocalScale: {x: 38.41584, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1716776507}
@@ -285,7 +285,7 @@ Transform:
   m_GameObject: {fileID: 310925586}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.28, y: -5.606, z: 0}
+  m_LocalPosition: {x: -12.73, y: -12.73, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -304,11 +304,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a7402a4b94f4cc4681b5c442abc779f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
+  attackVelocity: {x: 3, y: 1.5}
+  attackVelocityDuration: 0.1
   moveSpeed: 8
   jumpForce: 12
   wallJumpForce: {x: 6, y: 12}
   inAirMoveMultiplier: 0.7
   wallSlideSlowMultiplier: 0.5
+  dashDuration: 0.25
+  dashSpeed: 20
   groundCheckDistance: 1.35
   wallCheckDistance: 0.54
   whatIsGround:
@@ -484,7 +488,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 8
+  orthographic size: 15
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -731,7 +735,7 @@ Transform:
   m_GameObject: {fileID: 1072331201}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.2784, y: -1.7, z: 0}
+  m_LocalPosition: {x: 2.88, y: -8.81, z: 0}
   m_LocalScale: {x: 3.5182302, y: 4.700563, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -764,7 +768,7 @@ Transform:
   m_GameObject: {fileID: 1388369981}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -7.38, y: -1.86, z: 0}
+  m_LocalPosition: {x: -3.68, y: -8.87, z: 0}
   m_LocalScale: {x: 3.5182302, y: 4.700563, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -920,6 +924,7 @@ GameObject:
   - component: {fileID: 1948436305}
   - component: {fileID: 1948436306}
   - component: {fileID: 1948436307}
+  - component: {fileID: 1948436308}
   m_Layer: 0
   m_Name: Animator
   m_TagString: Untagged
@@ -1023,6 +1028,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1948436308
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1948436304}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20f13e3fd23741943a71b21d256cc06a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player_AnimationTriggers
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -21,6 +21,11 @@ public class Player_GroundedState : EntityState
         {
             stateMachine.ChangeState(player.jumpState); // 切换到跳跃状态
         }
+
+        if(input.Player.Attack.WasPerformedThisFrame()) // 如果攻击输入在这一帧被执行
+        {
+            stateMachine.ChangeState(player.basicAttackState); // 切换到基础攻击状态
+        }
     }
     
 }
