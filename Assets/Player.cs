@@ -20,8 +20,9 @@ public class Player : MonoBehaviour
     public Player_BasicAttackState basicAttackState { get; private set; } // 添加一个基础攻击状态
 
     [Header("Attack detatils")]
-    public Vector2 attackVelocity; // 添加一个基础攻击速度向量变量
+    public Vector2[ ] attackVelocity; // 添加一个基础攻击速度向量变量
     public float attackVelocityDuration = 0.1f; // 添加一个基础攻击速度持续时间变量
+    public float comboResetTime = 1; // 添加一个基础攻击重置时间变量
 
 
     [Header("Movement details")]
