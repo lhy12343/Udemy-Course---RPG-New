@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Player : MonoBehaviour
@@ -23,6 +24,7 @@ public class Player : MonoBehaviour
     public Vector2[ ] attackVelocity; // 添加一个基础攻击速度向量变量
     public float attackVelocityDuration = 0.1f; // 添加一个基础攻击速度持续时间变量
     public float comboResetTime = 1; // 添加一个基础攻击重置时间变量
+    private Coroutine queuedAttackCo; // 定义一个私有的可选的Coroutine变量，用于存储基础攻击状态的Coroutine
 
 
     [Header("Movement details")]
@@ -90,6 +92,21 @@ public class Player : MonoBehaviour
     {
         HandleCollisionDetection(); // 每帧调用碰撞检测方法
         stateMachine.UpdateActiveState(); // 每帧更新状态机
+    }
+
+    public void EnterAttackStateWithDelay() // 添加一个公共方法，用于在指定延迟后进入基础攻击状态
+    {
+        if (queuedAttackCo != null) // 检查是否存在正在执行的基础攻击状态的Coroutine
+        {
+            StopCoroutine(queuedAttackCo); // 如果存在，则停止该Coroutine
+        }
+        queuedAttackCo = StartCoroutine(EnterAttackStateWithDelayCo()); // 启动一个新的基础攻击状态的Coroutine
+    }
+
+    private IEnumerator EnterAttackStateWithDelayCo() // 添加一个IEnumerator方法
+    {
+        yield return new WaitForEndOfFrame(); // 等待一帧
+        stateMachine.ChangeState(basicAttackState); // 添加一个基础攻击状态
     }
 
     public void CallAnimationTrigger() // 添加一个公共方法来调用动画触发器

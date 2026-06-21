@@ -12,7 +12,7 @@ public class Player_DashState : EntityState
     {
         base.Enter();
 
-        dashDir = player.facingDir; // 保护 dash 方向
+        dashDir = player.moveInput.x != 0 ? ((int)player.moveInput.x) : player.facingDir; // 获取 dash 输入方向
         stateTimer = player.dashDuration;
 
         originalGravityScale = rb.gravityScale; // 存储原始的重力缩放值
