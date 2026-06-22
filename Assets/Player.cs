@@ -19,9 +19,11 @@ public class Player : MonoBehaviour
     public Player_WallJumpState wallJumpState { get; private set; } // 定义一个私有的墙壁跳跃状态对象
     public Player_DashState dashState { get; private set; } // 定义一个私有的冲刺状态对象
     public Player_BasicAttackState basicAttackState { get; private set; } // 添加一个基础攻击状态
+    public Player_JumpAttackState jumpAttackState { get; private set; } // 添加一个跳跃攻击状态
 
     [Header("Attack detatils")]
     public Vector2[ ] attackVelocity; // 添加一个基础攻击速度向量变量
+    public Vector2 jumpAttackVelocity; // 添加一个跳跃攻击速度向量变量
     public float attackVelocityDuration = 0.1f; // 添加一个基础攻击速度持续时间变量
     public float comboResetTime = 1; // 添加一个基础攻击重置时间变量
     private Coroutine queuedAttackCo; // 定义一个私有的可选的Coroutine变量，用于存储基础攻击状态的Coroutine
@@ -69,6 +71,7 @@ public class Player : MonoBehaviour
         wallJumpState = new Player_WallJumpState(this, stateMachine, "jumpFall"); // 初始化墙壁跳跃状态对象,并将当前玩家、状态机对象和状态名称作为参数传递给墙壁跳跃状态的构造函数
         dashState = new Player_DashState(this, stateMachine, "dash"); // 初始化冲刺状态对象,并将当前玩家、状态机对象和状态名称作为参数传递给冲刺状态的构造函数
         basicAttackState = new Player_BasicAttackState(this, stateMachine, "basicAttack"); // 添加一个基础攻击状态
+        jumpAttackState = new Player_JumpAttackState(this, stateMachine, "jumpAttack"); // 添加一个跳跃攻击状态
     }
 
     private void OnEnable()

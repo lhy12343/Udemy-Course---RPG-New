@@ -16,7 +16,7 @@ public class Player_JumpState : Player_AiredState
     public override void Update()
     {
         base.Update();
-        if (rb.linearVelocity.y < 0) // 如果角色的垂直速度小于0，说明正在下落
+        if (rb.linearVelocity.y < 0 && stateMachine.currentState != player.jumpAttackState) // "避免跳跃攻击下落时被切走"
         {
             stateMachine.ChangeState(player.fallState); // 切换到下落状态
         }
