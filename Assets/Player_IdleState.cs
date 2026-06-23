@@ -18,6 +18,9 @@ public class Player_IdleState : Player_GroundedState // 创建一个玩家待机
     {
         base.Update();
 
+        if (player.moveInput.x == player.facingDir && player.wallDetected)
+        return;
+
         if (player.moveInput.x != 0) // 如果有水平移动输入
         {
             stateMachine.ChangeState(player.moveState); // 切换到移动状态
