@@ -11,7 +11,8 @@ public class Player_IdleState : Player_GroundedState // 创建一个玩家待机
     {
         base.Enter();
 
-        player.SetVelocity(0, rb.linearVelocity.y); // 设置角色的水平速度为0，保持垂直速度不变
+        if (player.moveInput.x == 0) // 只有没按方向键时才归零水平速度，防止落地瞬间刹车
+            player.SetVelocity(0, rb.linearVelocity.y);
     }
 
     public override void Update()

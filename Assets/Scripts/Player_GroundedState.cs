@@ -11,7 +11,7 @@ public class Player_GroundedState : EntityState
     {
         base.Update();
         
-        if(rb.linearVelocity.y < 0) // 如果角色的垂直速度小于0，说明正在下落
+        if(rb.linearVelocity.y < -0.5f && !player.groundDetected) // 如果垂直速度小于阈值且不在地面，说明正在下落
         {
             stateMachine.ChangeState(player.fallState); // 切换到下落状态
         }

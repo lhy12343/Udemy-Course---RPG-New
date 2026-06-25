@@ -12,7 +12,10 @@ public class Player_FallState : Player_AiredState
 
         if (player.groundDetected) // 如果检测到地面
         {
-            stateMachine.ChangeState(player.idleState); // 切换到待机状态
+            if (player.moveInput.x != 0 && !player.wallDetected) // 如果有水平输入且没贴墙，直接走
+                stateMachine.ChangeState(player.moveState);
+            else
+                stateMachine.ChangeState(player.idleState); // 否则待机
         }
 
         if (player.wallDetected) // 如果检测到墙
