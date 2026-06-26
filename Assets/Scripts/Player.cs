@@ -127,13 +127,13 @@ public class Player : MonoBehaviour
 
     private void HandleFlip(float xVelocity) // 定义一个私有方法来处理角色的翻转
     {
-        if (xVelocity > 0 && facingRight == false) // 如果角色正在向右移动但当前没有面向右侧
+        if (xVelocity > 0.01f && facingRight == false) // 如果角色正在向右移动但当前没有面向右侧
         {
-            Flip(); 
+            Flip();
         }
-        else if (xVelocity < 0 && facingRight == true) // 如果角色正在向左移动但当前面向右侧
+        else if (xVelocity < -0.01f && facingRight == true) // 如果角色正在向左移动但当前面向右侧
         {
-            Flip(); 
+            Flip();
         }
     }
 
