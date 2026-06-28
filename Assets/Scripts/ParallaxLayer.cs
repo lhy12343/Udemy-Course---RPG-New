@@ -22,8 +22,8 @@ public class ParallaxLayer
 
     public void LoopBackground(float cameraLefteEdge, float cameraRightEdge)
     {
-        float imageRightEdge = (background.position.x + imageHalfWidth) - imageHalfWidth; // 获取图片的右边界
-        float imageLeftEdge = (background.position.x - imageHalfWidth) + imageHalfWidth; // 获取图片的左边界
+        float imageRightEdge = (background.position.x + imageHalfWidth) - imageWidthOffset; // 获取图片的右边界
+        float imageLeftEdge = (background.position.x - imageHalfWidth) + imageWidthOffset; // 获取图片的左边界
     
         if (imageRightEdge < cameraLefteEdge) // 如果图片的右边界小于相机的左边界
         {
