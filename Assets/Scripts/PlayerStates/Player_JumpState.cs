@@ -17,8 +17,8 @@ public class Player_JumpState : Player_AiredState
     {
         base.Update();
 
-        // 落地检测：撞天花板被弹回地面时能正常退出，避免卡在跳跃/下落动画
-        if (player.groundDetected)
+        // 落地检测：上升阶段不承认落地，避免起跳后射线仍命中地面被误判
+        if (rb.linearVelocity.y <= 0 && player.groundDetected)
         {
             if (player.moveInput.x != 0 && !player.wallDetected)
                 stateMachine.ChangeState(player.moveState);

@@ -13,7 +13,7 @@ public class ParallaxBackground : MonoBehaviour
     {
         mainCamera = Camera.main; // 获取场景中的主相机
         cameraHalfWidth = mainCamera.orthographicSize * mainCamera.aspect; // 计算相机的宽
-        CalculateImageLength();
+        InitializeLayers();
         lastCameraPositionX = mainCamera.transform.position.x; // 保存相机的初始位置
     }
     
@@ -33,7 +33,7 @@ public class ParallaxBackground : MonoBehaviour
         }
     } 
 
-    private void CalculateImageLength()
+    private void InitializeLayers()
     {
         foreach(ParallaxLayer layer in backgroundLayers)
         {
