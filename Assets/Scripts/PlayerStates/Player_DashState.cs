@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Player_DashState : EntityState
+public class Player_DashState : PlayerState
 {
     private float originalGravityScale; // 定义一个私有的浮点数变量来存储原始的重力缩放值
     private int dashDir; // 创建一个整数变量，用于存储 dash 方向
