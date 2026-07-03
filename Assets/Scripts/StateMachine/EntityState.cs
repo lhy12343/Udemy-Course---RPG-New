@@ -19,7 +19,7 @@ public abstract class EntityState
     }
     public virtual void Enter() // 定义一个虚拟方法，用于进入状态时的逻辑
     {
-        anim.SetBool(animBoolName, true); // 在进入状态时，将动画参数设置为true3
+        anim.SetBool(animBoolName, true); // 在进入状态时，将动画参数设置为true
         triggerCalled = false; // 重置触发器调用状态
     }
 

@@ -14,6 +14,12 @@ public class EnemyState : EntityState
     public override void Update()
     {
         base.Update();
+
+        if(Input.GetKeyDown(KeyCode.F)) // 如果按下F键
+        {
+            stateMachine.ChangeState(enemy.attackState); // 切换到敌人的攻击状态
+        }
+        
         anim.SetFloat("moveAnimSpeedMultipller", enemy.moveAnimSpeedMultipller); // 设置动画参数"moveAnimSpeedMultipller"为敌人的移动动画速度乘数
     }
 }
