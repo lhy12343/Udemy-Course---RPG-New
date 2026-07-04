@@ -12,9 +12,9 @@ public class Entity : MonoBehaviour
 
 
     [Header("Collision detection")]
+    [SerializeField] protected LayerMask whatIsGround; // 定义一个私有的LayerMask变量来指定哪些层被视为地面，并在Unity编辑器中进行序列化以便调整
     [SerializeField] private float groundCheckDistance; // 定义一个私有的浮点数变量来设置地面检测的距离，并在Unity编辑器中进行序列化以便调整
     [SerializeField] private float wallCheckDistance; // 定义一个私有的浮点数变量来设置墙壁检测的距离，并在Unity编辑器中进行序列化以便调整
-    [SerializeField] private LayerMask whatIsGround; // 定义一个私有的LayerMask变量来指定哪些层被视为地面，并在Unity编辑器中进行序列化以便调整
     [SerializeField] private Transform groundCheck; // 添加一个Transform变量来指定地面检测的位置
     [SerializeField] private Transform primaryWallCheck; // 添加一个Transform变量来指定墙壁检测的起始位置
     [SerializeField] private Transform secondaryWallCheck; // 添加一个Transform变量来指定墙壁检测的结束位置
@@ -87,7 +87,7 @@ public class Entity : MonoBehaviour
         }
     }
 
-    public void OnDrawGizmos() // 定义一个公共方法来在Unity编辑器中绘制Gizmos
+    protected virtual void OnDrawGizmos() // 定义一个公共方法来在Unity编辑器中绘制Gizmos
     {
         Gizmos.DrawLine(groundCheck.position, groundCheck.position + new Vector3(0, -groundCheckDistance)); // 绘制一条从角色位置向下的线，长度为groundCheckDistance
         Gizmos.DrawLine(primaryWallCheck.position, primaryWallCheck.position + new Vector3(wallCheckDistance * facingDir, 0)); // 绘制一条从角色位置向右的线，长度为wallCheckDistance

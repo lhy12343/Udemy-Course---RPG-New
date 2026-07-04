@@ -51542,6 +51542,11 @@ MonoBehaviour:
   moveSpeed: 1.4
   idleTime: 2
   moveAnimSpeedMultipller: 1
+  whatIsPlayer:
+    serializedVersion: 2
+    m_Bits: 128
+  playerCheck: {fileID: 1115566684}
+  playerCheckDistance: 10
 --- !u!50 &1115566686
 Rigidbody2D:
   serializedVersion: 5
