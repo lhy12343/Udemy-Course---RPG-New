@@ -21,5 +21,6 @@ public class EnemyState : EntityState
         }
         
         anim.SetFloat("moveAnimSpeedMultipller", enemy.moveAnimSpeedMultipller); // 设置动画参数"moveAnimSpeedMultipller"为敌人的移动动画速度乘数
+        anim.SetFloat("xVelocity", rb.linearVelocity.x); // 设置动画参数"xVelocity"为刚体的X轴速度
     }
 }

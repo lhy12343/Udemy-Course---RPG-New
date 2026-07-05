@@ -474,7 +474,7 @@ GameObject:
   - component: {fileID: 310925588}
   - component: {fileID: 310925589}
   - component: {fileID: 310925590}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -511,11 +511,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a7402a4b94f4cc4681b5c442abc779f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  groundCheckDistance: 1.35
-  wallCheckDistance: 0.54
   whatIsGround:
     serializedVersion: 2
     m_Bits: 64
+  groundCheckDistance: 1.35
+  wallCheckDistance: 0.54
   groundCheck: {fileID: 310925587}
   primaryWallCheck: {fileID: 1289287494}
   secondaryWallCheck: {fileID: 847885014}
@@ -51495,7 +51495,7 @@ GameObject:
   - component: {fileID: 1115566685}
   - component: {fileID: 1115566686}
   - component: {fileID: 1115566687}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Enemy_Skeleton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -51531,14 +51531,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0473cd6c3ad64a242ba258aa78dd76d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Skeleton
-  groundCheckDistance: 0.3
-  wallCheckDistance: 0.5
   whatIsGround:
     serializedVersion: 2
     m_Bits: 64
+  groundCheckDistance: 0.3
+  wallCheckDistance: 0.5
   groundCheck: {fileID: 258117177}
   primaryWallCheck: {fileID: 1115566684}
   secondaryWallCheck: {fileID: 1115566684}
+  battleMoveSpeed: 3
+  attackDistance: 2
   moveSpeed: 1.4
   idleTime: 2
   moveAnimSpeedMultipller: 1
