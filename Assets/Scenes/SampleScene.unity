@@ -147,7 +147,7 @@ Transform:
   m_GameObject: {fileID: 36462047}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -10.315769, y: 1.9294943, z: 6.221815}
+  m_LocalPosition: {x: -1.0957694, y: 1.9494942, z: 6.221815}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -174,7 +174,7 @@ MonoBehaviour:
       Size: {x: 0.6, y: 0.4}
     HardLimits:
       Enabled: 1
-      Size: {x: 0.8, y: 0.7}
+      Size: {x: 0.8, y: 0.6}
       Offset: {x: 0, y: 0}
   CenterOnActivate: 1
   TargetOffset: {x: 0, y: 0, z: 0}
@@ -490,7 +490,7 @@ Transform:
   m_GameObject: {fileID: 310925586}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -11.12, y: 1.21, z: 0}
+  m_LocalPosition: {x: -1.9, y: 1.23, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -973,7 +973,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -10.315769, y: 1.9294943, z: 6.221815}
+  m_LocalPosition: {x: -1.0957694, y: 1.9494942, z: 6.221815}
   m_LocalScale: {x: 4.5, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -51511,7 +51511,7 @@ Transform:
   m_GameObject: {fileID: 1115566683}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.737, y: 1.302, z: 0}
+  m_LocalPosition: {x: -12.686, y: 1.295, z: 0}
   m_LocalScale: {x: 1.3, y: 1.3, z: 1.3}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -51541,9 +51541,12 @@ MonoBehaviour:
   secondaryWallCheck: {fileID: 1115566684}
   battleMoveSpeed: 3
   attackDistance: 2
-  moveSpeed: 1.4
+  battleTimeDuration: 5
+  minRetreatDistance: 1
+  retreatVelocity: {x: 5, y: 3}
   idleTime: 2
-  moveAnimSpeedMultipller: 1
+  moveSpeed: 1.4
+  moveAnimSpeedMultiplier: 1
   whatIsPlayer:
     serializedVersion: 2
     m_Bits: 128

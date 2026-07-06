@@ -34,7 +34,7 @@ public class Entity : MonoBehaviour
 
     }
 
-    private void Update()
+    protected virtual void Update()
     {
         HandleCollisionDetection(); // 每帧调用碰撞检测方法
         stateMachine.UpdateActiveState(); // 每帧更新状态机
@@ -42,9 +42,9 @@ public class Entity : MonoBehaviour
 
 
 
-    public void CallAnimationTrigger() // 添加一个公共方法来调用动画触发器
+    public void CurrentStateAnimationTrigger() // 添加一个公共方法来调用动画触发器
     {
-        stateMachine.currentState.CallAnimationTrigger(); // 调用当前状态的动画触发器
+        stateMachine.currentState.AnimationTrigger(); // 调用当前状态的动画触发器
     }
 
     public void SetVelocity(float xVelocity, float yVelocity) // 定义一个公共方法来设置刚体的线性速度，接受两个浮点数参数x和y
@@ -53,16 +53,12 @@ public class Entity : MonoBehaviour
         HandleFlip(xVelocity); // 调用处理翻转的方法，传入水平速度作为参数
     }
 
-    private void HandleFlip(float xVelocity) // 定义一个私有方法来处理角色的翻转
+    public void HandleFlip(float xVelocity) // 定义一个私有方法来处理角色的翻转
     {
         if (xVelocity > 0.01f && facingRight == false) // 如果角色正在向右移动但当前没有面向右侧
-        {
             Flip();
-        }
         else if (xVelocity < -0.01f && facingRight == true) // 如果角色正在向左移动但当前面向右侧
-        {
             Flip();
-        }
     }
 
     public void Flip() // 翻转角色的方法

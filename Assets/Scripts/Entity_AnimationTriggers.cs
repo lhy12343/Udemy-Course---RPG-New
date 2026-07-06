@@ -11,6 +11,6 @@ public class Entity_AnimationTriggers : MonoBehaviour
 
     private void CurrentStateTrigger() // 当前状态触发器
     {
-        entity.CallAnimationTrigger(); // 调用动画触发器
+        entity.CurrentStateAnimationTrigger(); // 调用动画触发器
     }
 }

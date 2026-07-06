@@ -10,19 +10,23 @@ public class Enemy : Entity
     [Header("Battle details")]
     public float battleMoveSpeed = 3f; // 定义一个公有的浮点数变量来设置敌人在战斗状态下的移动速度，并在Unity编辑器中进行序列化以便调整
     public float attackDistance = 2f; // 定义一个公有的浮点数变量来设置敌人攻击的距离，并在Unity编辑器中进行序列化以便调整
+    public float battleTimeDuration = 5f; // 战斗持续时间
+    public float minRetreatDistance = 1f; // 定义一个公有的浮点数变量来设置敌人撤退的最小距离，并在Unity编辑器中进行序列化以便调整
+    public Vector2 retreatVelocity; // 定义一个公有的Vector2变量来设置敌人撤退的速度，并在Unity编辑器中进行序列化以便调整
 
     [Header("Movement details")]
-    public float moveSpeed = 1.4f; // 定义一个公有的浮点数变量来设置敌人的移动速度，并在Unity编辑器中进行序列化以便调整
     public float idleTime = 2; // 待机时间
+    public float moveSpeed = 1.4f; // 定义一个公有的浮点数变量来设置敌人的移动速度，并在Unity编辑器中进行序列化以便调整
     [Range(0, 2)]
-    public float moveAnimSpeedMultipller = 1; // 移动动画速度
+    public float moveAnimSpeedMultiplier = 1; // 移动动画速度
 
     [Header("Player detection")]
     [SerializeField] private LayerMask whatIsPlayer; // 定义一个私有的LayerMask变量来设置敌人检测玩家的范围，并在Unity编辑器中进行序列化以便调整
     [SerializeField] private Transform playerCheck; // 定义一个私有的Transform变量来设置敌人检测玩家的范围，并在Unity编辑器中进行序列化以便调整
     [SerializeField] private float playerCheckDistance = 10; // 定义一个私有的浮点数变量来设置敌人检测玩家的距离，并在Unity编辑器中进行序列化以便调整
 
-    public RaycastHit2D PlayerDetection()
+
+    public RaycastHit2D PlayerDetected()
     {   
         // 返回一个从playerCheck位置向右的射线检测结果，长度为playerCheckDistance，检测的层为whatIsPlayer和whatIsGround
         RaycastHit2D hit =
@@ -41,8 +45,12 @@ public class Enemy : Entity
         Gizmos.color = Color.yellow; // 设置Gizmos的颜色为黄色
         // 绘制一条从playerCheck位置向右的线，长度为playerCheckDistance
         Gizmos.DrawLine(playerCheck.position, new Vector3(playerCheck.position.x + (playerCheckDistance * facingDir), playerCheck.position.y)); 
+        
         Gizmos.color = Color.blue; // 设置Gizmos的颜色为蓝色
         // 绘制一条从playerCheck位置向右的线，长度为attackDistance
         Gizmos.DrawLine(playerCheck.position, new Vector3(playerCheck.position.x + (attackDistance * facingDir), playerCheck.position.y)); 
+        
+        Gizmos.color  = Color.green; // 设置Gizmos的颜色为绿色
+        Gizmos.DrawLine(playerCheck.position, new Vector3(playerCheck.position.x + (minRetreatDistance * facingDir), playerCheck.position.y));
     }
 }

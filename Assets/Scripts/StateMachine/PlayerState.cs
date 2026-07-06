@@ -20,12 +20,17 @@ public abstract class PlayerState : EntityState // 创建一个抽象类，继�
     public override void Update()
     {
         base.Update();
-        anim.SetFloat("yVelocity", rb.linearVelocity.y); // 在每帧更新状态时，将动画参数"yVelocity"设置为刚体的垂直速度
 
         if (input.Player.Dash.WasPressedThisFrame() && CanDash()) // 如果检测到玩家按下了冲刺输入并且可以进行冲刺
         {
             stateMachine.ChangeState(player.dashState); // 切换到冲刺状态
         }
+    }
+
+    public override void UpdateAnimationParameters() // 定义一个虚拟方法，用于更新动画参数
+    {
+        base.UpdateAnimationParameters();
+        anim.SetFloat("yVelocity", rb.linearVelocity.y); // 在每帧更新状态时，将动画参数"yVelocity"设置为刚体的垂直速度
     }
 
 

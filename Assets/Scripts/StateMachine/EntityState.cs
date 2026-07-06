@@ -26,6 +26,7 @@ public abstract class EntityState
     public virtual void Update() // 定义一个虚拟方法，用于每帧更新状态时的逻辑
     {
         stateTimer -= Time.deltaTime; // 在每帧更新状态时，减少状态计时器的值
+        UpdateAnimationParameters(); // 调用更新动画参数的方法
     }
 
     public virtual void Exit() // 定义一个虚拟方法，用于退出状态时的逻辑
@@ -33,8 +34,13 @@ public abstract class EntityState
         anim.SetBool(animBoolName, false); // 在退出状态时，将动画参数设置为false
     }
 
-    public void CallAnimationTrigger() // 创建一个方法，用于调用动画触发器
+    public void AnimationTrigger() // 创建一个方法，用于调用动画触发器
     {
         triggerCalled = true; // 设置触发器调用状态为true
+    }
+
+    public virtual void UpdateAnimationParameters() // 定义一个虚拟方法，用于更新动画参数
+    {
+        
     }
 }
