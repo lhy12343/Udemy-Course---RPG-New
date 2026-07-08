@@ -10,9 +10,9 @@ public class Enemy_GroundedState : EnemyState
     {
         base.Update();
 
-        if(enemy.PlayerDetected()) // 如果检测到玩家
+        if(enemy.PlayerDetected())
         {
-            stateMachine.ChangeState(enemy.battleState); // 切换到战斗状态.
+            stateMachine.ChangeState(enemy.battleState);
         }
     }
 

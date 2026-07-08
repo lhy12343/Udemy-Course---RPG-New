@@ -2,27 +2,31 @@ using UnityEngine;
 
 public class Entity_Combat : MonoBehaviour
 {
-    [Header("Target detection")]
-    [SerializeField] private Transform targetCheck; // 目标检测点
-    [SerializeField] private float targetCheckRadius = 1f; // 目标检测半径
-    [SerializeField] private LayerMask whatIsTarget; // 目标层级
 
-    public void PerformAttack() // 攻击
+    public float damage = 10f;
+
+    [Header("Target detection")]
+    [SerializeField] private Transform targetCheck;
+    [SerializeField] private float targetCheckRadius = 1f;
+    [SerializeField] private LayerMask whatIsTarget;
+
+    public void PerformAttack()
     {
-        foreach(var target in GetDetectedColliders()) // 遍历检测到的目标
+        foreach(var target in GetDetectedColliders())
         {
-            Debug.Log("Attacking " + target.name); // 输出攻击目标的名称
+            Entity_Health targetHealth = target.GetComponent<Entity_Health>();
+            targetHealth?.TakeDamage(damage, transform);
         }
     }
 
-    private Collider2D[] GetDetectedColliders() // 获取检测到的目标
+    private Collider2D[] GetDetectedColliders()
     {
-        return Physics2D.OverlapCircleAll(targetCheck.position, targetCheckRadius, whatIsTarget); // 获取检测到的目标碰撞体数组
+        return Physics2D.OverlapCircleAll(targetCheck.position, targetCheckRadius, whatIsTarget);
     }
 
     private void OnDrawGizmos()
     {
-        Gizmos.DrawWireSphere(targetCheck.position, targetCheckRadius); // 绘制目标检测范围的线框球体
+        Gizmos.DrawWireSphere(targetCheck.position, targetCheckRadius);
     }
 
 }

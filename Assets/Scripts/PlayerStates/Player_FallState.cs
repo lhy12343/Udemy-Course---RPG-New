@@ -10,17 +10,17 @@ public class Player_FallState : Player_AiredState
     {
         base.Update();
 
-        if (player.groundDetected) // 如果检测到地面
+        if (player.groundDetected)
         {
-            if (player.moveInput.x != 0 && !player.wallDetected) // 如果有水平输入且没贴墙，直接走
+            if (player.moveInput.x != 0 && !player.wallDetected)
                 stateMachine.ChangeState(player.moveState);
             else
-                stateMachine.ChangeState(player.idleState); // 否则待机
+                stateMachine.ChangeState(player.idleState);
         }
 
-        if (player.wallDetected) // 如果检测到墙
+        if (player.wallDetected)
         {
-            stateMachine.ChangeState(player.wallSlideState); // 切换到墙侧状态
+            stateMachine.ChangeState(player.wallSlideState);
         }
     }
 }

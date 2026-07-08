@@ -10,7 +10,7 @@ public class Player_JumpState : Player_AiredState
     {
         base.Enter();
 
-        player.SetVelocity(rb.linearVelocity.x, player.jumpForce); // 设置角色的垂直速度为跳跃力量
+        player.SetVelocity(rb.linearVelocity.x, player.jumpForce);
     }
 
     public override void Update()
@@ -27,9 +27,9 @@ public class Player_JumpState : Player_AiredState
             return;
         }
 
-        if (rb.linearVelocity.y < 0 && stateMachine.currentState != player.jumpAttackState) // "避免跳跃攻击下落时被切走"
+        if (rb.linearVelocity.y < 0 && stateMachine.currentState != player.jumpAttackState) // 避免跳跃攻击下落时被切走
         {
-            stateMachine.ChangeState(player.fallState); // 切换到下落状态
+            stateMachine.ChangeState(player.fallState);
         }
     }
 }

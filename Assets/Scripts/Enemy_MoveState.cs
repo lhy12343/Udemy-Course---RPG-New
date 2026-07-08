@@ -9,7 +9,7 @@ public class Enemy_MoveState : Enemy_GroundedState
     public override void Enter()
     {
         base.Enter();
-        if (enemy.groundDetected == false || enemy.wallDetected) // 如果没有检测到地面或者检测到墙壁
+        if (enemy.groundDetected == false || enemy.wallDetected)
             enemy.Flip();
     }
 
@@ -17,9 +17,9 @@ public class Enemy_MoveState : Enemy_GroundedState
     {
         base.Update();
 
-        enemy.SetVelocity(enemy.moveSpeed * enemy.facingDir, rb.linearVelocity.y); // 设置移动速度.
+        enemy.SetVelocity(enemy.moveSpeed * enemy.facingDir, rb.linearVelocity.y);
 
-        if (enemy.groundDetected == false || enemy.wallDetected) // 如果没有检测到地面或者检测到墙壁
-            stateMachine.ChangeState(enemy.idleState); // 切换到待机状态.
+        if (enemy.groundDetected == false || enemy.wallDetected)
+            stateMachine.ChangeState(enemy.idleState);
     }
 }

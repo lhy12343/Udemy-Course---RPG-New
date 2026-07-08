@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Player_MoveState : Player_GroundedState // 创建一个玩家移动状态类，继承自玩家接地状态类
+public class Player_MoveState : Player_GroundedState
 {
     public Player_MoveState(Player player, StateMachine stateMachine, string stateName) : base(player, stateMachine, stateName)
     {
@@ -10,11 +10,11 @@ public class Player_MoveState : Player_GroundedState // 创建一个玩家移动
     {
         base.Update();
 
-        if (player.moveInput.x == 0 || player.wallDetected) // 如果没有水平移动输入或者检测到墙
+        if (player.moveInput.x == 0 || player.wallDetected)
         {
-            stateMachine.ChangeState(player.idleState); // 切换回待机状态
+            stateMachine.ChangeState(player.idleState);
         }
 
-        player.SetVelocity(player.moveInput.x * player.moveSpeed, rb.linearVelocity.y); // 设置角色的移动速度
+        player.SetVelocity(player.moveInput.x * player.moveSpeed, rb.linearVelocity.y);
     }
 }

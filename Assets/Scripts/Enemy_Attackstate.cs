@@ -11,9 +11,9 @@ public class Enemy_Attackstate : EnemyState
     {
         base.Update();
 
-        if(triggerCalled) // 如果触发器被调用
+        if(triggerCalled)
         {
-            stateMachine.ChangeState(enemy.battleState); // 切换到敌人的战斗状态
+            stateMachine.ChangeState(enemy.battleState);
         }
     }
 }

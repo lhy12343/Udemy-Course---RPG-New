@@ -506,9 +506,10 @@ GameObject:
   - component: {fileID: 310925589}
   - component: {fileID: 310925590}
   - component: {fileID: 310925591}
+  - component: {fileID: 310925592}
   m_Layer: 7
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -642,11 +643,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9df4b81b4f01b334d8d8cb655a9cd6a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity_Combat
+  damage: 10
   targetCheck: {fileID: 1054797157}
   targetCheckRadius: 1
   whatIsTarget:
     serializedVersion: 2
     m_Bits: 256
+--- !u!114 &310925592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 310925586}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74af104fdc950f242ae13367decbd91d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Entity_Health
+  maxHP: 100
+  isDead: 0
 --- !u!1 &356858059
 GameObject:
   m_ObjectHideFlags: 0
@@ -51577,6 +51593,7 @@ GameObject:
   - component: {fileID: 1115566686}
   - component: {fileID: 1115566687}
   - component: {fileID: 1115566688}
+  - component: {fileID: 1115566689}
   m_Layer: 8
   m_Name: Enemy_Skeleton
   m_TagString: Untagged
@@ -51711,11 +51728,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9df4b81b4f01b334d8d8cb655a9cd6a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity_Combat
+  damage: 10
   targetCheck: {fileID: 265088117}
   targetCheckRadius: 1
   whatIsTarget:
     serializedVersion: 2
     m_Bits: 128
+--- !u!114 &1115566689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1115566683}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46861cafaaff6584b82a0a3e562bf7c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy_Health
+  maxHP: 100
+  isDead: 0
 --- !u!1 &1289287493
 GameObject:
   m_ObjectHideFlags: 0

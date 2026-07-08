@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class Player_GroundedState : PlayerState
 {
-    // 创建构造函数
     public Player_GroundedState(Player player, StateMachine stateMachine, string animBoolName) : base(player, stateMachine, animBoolName)
     {
     }
@@ -10,22 +9,22 @@ public class Player_GroundedState : PlayerState
     public override void Update()
     {
         base.Update();
-        
-        if(rb.linearVelocity.y < -0.5f && !player.groundDetected) // 如果垂直速度小于阈值且不在地面，说明正在下落
+
+        if(rb.linearVelocity.y < -0.5f && !player.groundDetected)
         {
-            stateMachine.ChangeState(player.fallState); // 切换到下落状态
+            stateMachine.ChangeState(player.fallState);
         }
 
 
-        if (input.Player.Jump.WasPerformedThisFrame()) // 如果跳跃输入在这一帧被执行
+        if (input.Player.Jump.WasPerformedThisFrame())
         {
-            stateMachine.ChangeState(player.jumpState); // 切换到跳跃状态
+            stateMachine.ChangeState(player.jumpState);
         }
 
-        if(input.Player.Attack.WasPerformedThisFrame()) // 如果攻击输入在这一帧被执行
+        if(input.Player.Attack.WasPerformedThisFrame())
         {
-            stateMachine.ChangeState(player.basicAttackState); // 切换到基础攻击状态
+            stateMachine.ChangeState(player.basicAttackState);
         }
     }
-    
+
 }
