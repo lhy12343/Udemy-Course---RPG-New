@@ -1,6 +1,9 @@
 using System.Collections;
 using UnityEngine;
 
+/// <summary>
+/// 玩家控制器，继承 Entity，初始化所有玩家状态和输入
+/// </summary>
 public class Player : Entity
 {
     public PlayerInputSet input { get; private set; }

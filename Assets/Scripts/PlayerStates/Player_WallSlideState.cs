@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// 玩家墙滑状态，减慢下落速度，允许快降
+/// </summary>
 public class Player_WallSlideState : PlayerState
 {
     public Player_WallSlideState(Player player, StateMachine stateMachine, string animBoolName) : base(player, stateMachine, animBoolName)

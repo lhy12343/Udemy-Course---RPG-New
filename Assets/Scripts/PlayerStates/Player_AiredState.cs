@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// 玩家空中状态基类，允许空中移动，处理跳跃攻击转换
+/// </summary>
 public class Player_AiredState : PlayerState
 {
     public Player_AiredState(Player player, StateMachine stateMachine, string animBoolName) : base(player, stateMachine, animBoolName)

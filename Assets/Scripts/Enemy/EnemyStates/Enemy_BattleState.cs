@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// 敌人战斗状态，追踪玩家，距离足够时攻击，太近时后退
+/// </summary>
 public class Enemy_BattleState : EnemyState
 {
     private Transform player;

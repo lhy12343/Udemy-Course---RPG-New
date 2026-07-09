@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// 玩家跳跃状态，施加向上速度，下降时切换到下落
+/// </summary>
 public class Player_JumpState : Player_AiredState
 {
     public Player_JumpState(Player player, StateMachine stateMachine, string animBoolName) : base(player, stateMachine, animBoolName)

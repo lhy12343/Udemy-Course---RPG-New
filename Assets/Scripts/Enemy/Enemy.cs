@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// 敌人基类，定义战斗参数、玩家检测和巡逻逻辑
+/// </summary>
 public class Enemy : Entity
 {
     public Enemy_IdleState idleState;

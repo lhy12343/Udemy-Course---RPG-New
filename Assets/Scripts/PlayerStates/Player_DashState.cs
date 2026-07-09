@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// 玩家冲刺状态，短时间高速水平移动
+/// </summary>
 public class Player_DashState : PlayerState
 {
     private float originalGravityScale;

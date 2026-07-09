@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// 玩家墙跳状态，施加远离墙壁的力
+/// </summary>
 public class Player_WallJumpState : PlayerState
 {
     public Player_WallJumpState(Player player, StateMachine stateMachine, string animBoolName) : base(player, stateMachine, animBoolName)

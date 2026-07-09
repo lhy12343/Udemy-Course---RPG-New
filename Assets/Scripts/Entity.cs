@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// 实体基类，提供动画、物理、朝向翻转、碰撞检测等核心组件和状态机引用
+/// </summary>
 public class Entity : MonoBehaviour
 {
     public Animator anim { get; private set; }

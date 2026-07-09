@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// 骷髅敌人，继承 Enemy，创建并初始化具体状态
+/// </summary>
 public class Enemy_Skeleton : Enemy
 {
     protected override void Awake()

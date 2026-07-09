@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// 敌人状态基类，持有 Enemy 引用，更新战斗和移动动画参数
+/// </summary>
 public class EnemyState : EntityState
 {
     protected Enemy enemy;

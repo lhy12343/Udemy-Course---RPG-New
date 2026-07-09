@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// 玩家基础攻击状态，三段连击系统
+/// </summary>
 public class Player_BasicAttackState : PlayerState
 {
     private float attackVelocityTimer;

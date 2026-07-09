@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// 玩家状态基类，持有 Player 和 Input 引用，处理冲刺输入
+/// </summary>
 public abstract class PlayerState : EntityState
 {
     protected Player player;

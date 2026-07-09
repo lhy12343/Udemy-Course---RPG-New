@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// 视差层数据模型，定义单层背景的变换和视差系数
+/// </summary>
 [System.Serializable]
 public class ParallaxLayer
 {
