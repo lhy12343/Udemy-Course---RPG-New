@@ -1,7 +1,8 @@
+using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// 实体基类，提供动画、物理、朝向翻转、碰撞检测等核心组件和状态机引用
+/// 实体基类，提供动画、物理、朝向翻转、碰撞检测、击退等核心功能
 /// </summary>
 public class Entity : MonoBehaviour
 {
@@ -9,20 +10,25 @@ public class Entity : MonoBehaviour
     public Rigidbody2D rb { get; private set; }
     protected StateMachine stateMachine;
 
-
+    // 朝向：true=右，false=左
     private bool facingRight = true;
-    public int facingDir { get; private set; } = 1; // 角色朝向：1表示面向右侧，-1表示面向左侧
-
+    // 朝向符号：1=右，-1=左，供射线检测和位移计算使用
+    public int facingDir { get; private set; } = 1;
 
     [Header("Collision detection")]
     [SerializeField] protected LayerMask whatIsGround;
     [SerializeField] private float groundCheckDistance;
     [SerializeField] private float wallCheckDistance;
-    [SerializeField] private Transform groundCheck;
-    [SerializeField] private Transform primaryWallCheck;
-    [SerializeField] private Transform secondaryWallCheck;
+    [SerializeField] private Transform groundCheck;          // 地面检测点（脚下）
+    [SerializeField] private Transform primaryWallCheck;     // 墙体检测点（前方）
+    [SerializeField] private Transform secondaryWallCheck;   // 第二墙体检测点，可选，用于墙角双重判定
     public bool groundDetected { get; private set; }
     public bool wallDetected { get; private set; }
+
+    // 击退协程引用，用于中断上一次击退
+    private Coroutine knockbackCo;
+    // 击退锁：为 true 时 SetVelocity 不覆写速度，保证击退不被移动输入打断
+    private bool isKnocked;
 
     protected virtual void Awake()
     {
@@ -43,19 +49,56 @@ public class Entity : MonoBehaviour
         stateMachine.UpdateActiveState();
     }
 
+    /// <summary>
+    /// 接收击退，中断上一次击退协程后启动新的
+    /// </summary>
+    /// <param name="knockback">击退方向与力度</param>
+    /// <param name="duration">击退持续时间</param>
+    public void ReciveKnockback(Vector2 knockback, float duration)
+    {
+        if (knockbackCo != null)
+            StopCoroutine(knockbackCo);
 
+        knockbackCo = StartCoroutine(KnockbackCo(knockback, duration));
+    }
 
+    /// <summary>
+    /// 击退协程：锁定速度 → 等待 duration → 清零速度并解锁
+    /// </summary>
+    private IEnumerator KnockbackCo(Vector2 knockback, float duration)
+    {
+        isKnocked = true;
+        rb.linearVelocity = knockback;
+
+        yield return new WaitForSeconds(duration);
+
+        rb.linearVelocity = Vector2.zero;
+        isKnocked = false;
+    }
+
+    /// <summary>
+    /// 动画事件回调，转发到当前状态处理
+    /// </summary>
     public void CurrentStateAnimationTrigger()
     {
         stateMachine.currentState.AnimationTrigger();
     }
 
+    /// <summary>
+    /// 设置速度并自动翻转朝向。击退期间不生效
+    /// </summary>
     public void SetVelocity(float xVelocity, float yVelocity)
     {
+        if (isKnocked)
+            return;
+
         rb.linearVelocity = new Vector2(xVelocity, yVelocity);
         HandleFlip(xVelocity);
     }
 
+    /// <summary>
+    /// 根据水平速度方向翻转角色
+    /// </summary>
     public void HandleFlip(float xVelocity)
     {
         if (xVelocity > 0.01f && facingRight == false)
@@ -64,6 +107,9 @@ public class Entity : MonoBehaviour
             Flip();
     }
 
+    /// <summary>
+    /// 执行翻转：绕 Y 轴旋转 180°，同步更新朝向状态
+    /// </summary>
     public void Flip()
     {
         facingRight = !facingRight;
@@ -71,6 +117,9 @@ public class Entity : MonoBehaviour
         facingDir *= -1;
     }
 
+    /// <summary>
+    /// 每帧检测地面和墙体碰撞，结果存入 groundDetected / wallDetected
+    /// </summary>
     private void HandleCollisionDetection()
     {
         groundDetected = Physics2D.Raycast(groundCheck.position, Vector2.down, groundCheckDistance, whatIsGround);
@@ -86,6 +135,9 @@ public class Entity : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// 场景视图中绘制地面和墙体检测射线
+    /// </summary>
     protected virtual void OnDrawGizmos()
     {
         Gizmos.DrawLine(groundCheck.position, groundCheck.position + new Vector3(0, -groundCheckDistance));

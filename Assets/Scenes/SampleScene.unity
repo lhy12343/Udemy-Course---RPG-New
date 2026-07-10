@@ -663,7 +663,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity_Health
   maxHP: 100
+  currentHP: 0
   isDead: 0
+  knockbackDuration: 0.2
+  onDamageKnockback: {x: 1.5, y: 2.5}
+  heavyDamageThreshold: 0.3
+  heavyKnockDuration: 0.5
+  onHeavyDamageKnockback: {x: 7, y: 7}
 --- !u!114 &310925593
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51744,7 +51750,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9df4b81b4f01b334d8d8cb655a9cd6a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity_Combat
-  damage: 10
+  damage: 35
   targetCheck: {fileID: 265088117}
   targetCheckRadius: 1
   whatIsTarget:
@@ -51763,7 +51769,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Health
   maxHP: 100
+  currentHP: 0
   isDead: 0
+  knockbackDuration: 0.2
+  onDamageKnockback: {x: 1.5, y: 2.5}
+  heavyDamageThreshold: 0.3
+  heavyKnockDuration: 0.5
+  onHeavyDamageKnockback: {x: 7, y: 7}
 --- !u!114 &1115566690
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51777,7 +51789,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity_VFX
   onDamageMaterial: {fileID: 2100000, guid: 279fd9a9dc354cd4eb51724e42f8a7d6, type: 2}
-  onDamageVfxDuration: 0.2
+  onDamageVfxDuration: 0.15
 --- !u!1 &1289287493
 GameObject:
   m_ObjectHideFlags: 0

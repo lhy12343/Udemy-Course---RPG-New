@@ -11,7 +11,7 @@ public class Entity_VFX : MonoBehaviour
 
     [Header("On Damage VFX")]
     [SerializeField] private Material onDamageMaterial;
-    [SerializeField] private float onDamageVfxDuration = 0.2f;
+    [SerializeField] private float onDamageVfxDuration = 0.15f;
     private Material originalMaterial;
     private Coroutine onDamageVfxCoroutine;
 
