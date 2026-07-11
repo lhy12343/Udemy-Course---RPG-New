@@ -644,7 +644,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9df4b81b4f01b334d8d8cb655a9cd6a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity_Combat
-  damage: 10
+  damage: 25
   targetCheck: {fileID: 1054797157}
   targetCheckRadius: 1
   whatIsTarget:
@@ -668,7 +668,7 @@ MonoBehaviour:
   knockbackDuration: 0.2
   onDamageKnockback: {x: 1.5, y: 2.5}
   heavyDamageThreshold: 0.3
-  heavyKnockDuration: 0.5
+  heavyKnockbackDuration: 0.5
   onHeavyDamageKnockback: {x: 7, y: 7}
 --- !u!114 &310925593
 MonoBehaviour:
@@ -51750,7 +51750,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9df4b81b4f01b334d8d8cb655a9cd6a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity_Combat
-  damage: 35
+  damage: 10
   targetCheck: {fileID: 265088117}
   targetCheckRadius: 1
   whatIsTarget:
@@ -51774,7 +51774,7 @@ MonoBehaviour:
   knockbackDuration: 0.2
   onDamageKnockback: {x: 1.5, y: 2.5}
   heavyDamageThreshold: 0.3
-  heavyKnockDuration: 0.5
+  heavyKnockbackDuration: 0.5
   onHeavyDamageKnockback: {x: 7, y: 7}
 --- !u!114 &1115566690
 MonoBehaviour:

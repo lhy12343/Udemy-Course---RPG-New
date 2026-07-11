@@ -84,6 +84,11 @@ public class Entity : MonoBehaviour
         stateMachine.currentState.AnimationTrigger();
     }
 
+    public virtual void EntityDeath()
+    {
+        
+    }
+
     /// <summary>
     /// 设置速度并自动翻转朝向。击退期间不生效
     /// </summary>
