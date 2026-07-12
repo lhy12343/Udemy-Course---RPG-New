@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// 实体生命值组件，管理 HP、受伤、击退方向与死亡逻辑
 /// </summary>
-public class Entity_Health : MonoBehaviour
+public class Entity_Health : MonoBehaviour,IDamgable
 {
     private Entity_VFX entityVFX;
     private Entity entity;

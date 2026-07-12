@@ -37,6 +37,16 @@ public class Enemy : Entity
         stateMachine.ChangeState(deadState);
     }
 
+    /// <summary>
+    /// 由 Player.OnPlayerDeath 事件调用，让敌人退出当前战斗状态并回到待机。
+    /// ChangeState 会自动执行当前状态的 Exit 和 idleState 的 Enter。
+    /// </summary>
+    private void HandlePlayerDeath()
+    {
+        stateMachine.ChangeState(idleState);
+    }
+
+
     public void TryEnterBattleState(Transform player)
     {
         if (stateMachine.currentState == battleState || stateMachine.currentState == attackState)
@@ -78,5 +88,17 @@ public class Enemy : Entity
 
         Gizmos.color = Color.green;
         Gizmos.DrawLine(playerCheck.position, new Vector3(playerCheck.position.x + (minRetreatDistance * facingDir), playerCheck.position.y));
+    }
+
+    private void OnEnable()
+    {
+        // Unity 在组件启用时自动调用：开始监听玩家死亡通知。
+        Player.OnPlayerDeath += HandlePlayerDeath;
+    }
+
+    private void OnDisable()
+    {
+        // Unity 在组件禁用或销毁时自动调用：解除监听，避免失效对象仍被事件调用。
+        Player.OnPlayerDeath -= HandlePlayerDeath;
     }
 }

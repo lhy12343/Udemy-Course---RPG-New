@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -6,7 +7,12 @@ using UnityEngine;
 /// </summary>
 public class Player : Entity
 {
+    /// <summary>
+    /// 玩家死亡通知。其他对象可订阅该事件，在玩家死亡时停止与玩家相关的行为。
+    /// </summary>
+    public static event Action OnPlayerDeath;
     public PlayerInputSet input { get; private set; }
+
     public Player_IdleState idleState { get; private set; }
     public Player_MoveState moveState { get; private set; }
     public Player_JumpState jumpState { get; private set; }
@@ -16,6 +22,7 @@ public class Player : Entity
     public Player_DashState dashState { get; private set; }
     public Player_BasicAttackState basicAttackState { get; private set; }
     public Player_JumpAttackState jumpAttackState { get; private set; }
+    public Player_DeadState deadState { get; private set; }
 
     [Header("Attack detatils")]
     public Vector2[] attackVelocity;
@@ -53,12 +60,24 @@ public class Player : Entity
         dashState = new Player_DashState(this, stateMachine, "dash");
         basicAttackState = new Player_BasicAttackState(this, stateMachine, "basicAttack");
         jumpAttackState = new Player_JumpAttackState(this, stateMachine, "jumpAttack");
+        deadState = new Player_DeadState(this, stateMachine, "dead");
     }
     protected override void Start()
     {
         base.Start();
         stateMachine.Initialize(idleState);
     }
+
+    public override void EntityDeath()
+    {
+        base.EntityDeath();
+
+        // 先通知敌人等监听者停止战斗，再让玩家进入不可操作的死亡状态。
+        OnPlayerDeath?.Invoke();
+        stateMachine.ChangeState(deadState);
+    }
+
+
     public void EnterAttackStateWithDelay()
     {
         if (queuedAttackCo != null)
