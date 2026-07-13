@@ -10,6 +10,7 @@ public class Enemy : Entity
     public Enemy_Attackstate attackState;
     public Enemy_BattleState battleState;
     public Enemy_DeadState deadState;
+    public Enemy_StunnedState stunnedState; // 受击后的短暂失控状态
 
     [Header("Battle details")]
     public float battleMoveSpeed = 3f;
@@ -17,6 +18,11 @@ public class Enemy : Entity
     public float battleTimeDuration = 5f;
     public float minRetreatDistance = 1f;
     public Vector2 retreatVelocity;
+
+    [Header("Stunned state details")]
+    public float stunnedDuration = 1f; // 敌人被击退后无法行动的时间
+    public Vector2 stunnedVelocity = new Vector2(7, 7); // 受击时的水平击退与向上弹起速度
+    [SerializeField] protected bool canBeStunned; // 敌人是否可以被击退
 
     [Header("Movement details")]
     public float idleTime = 2;
@@ -29,6 +35,8 @@ public class Enemy : Entity
     [SerializeField] private Transform playerCheck;
     [SerializeField] private float playerCheckDistance = 10;
     public Transform player { get; private set; }
+
+    public void EnableCounterWindow(bool enable) => canBeStunned = enable; // 敌人是否可以被击退
 
     public override void EntityDeath()
     {
