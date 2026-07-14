@@ -16,6 +16,7 @@ public class Enemy_StunnedState : EnemyState
         base.Enter();
 
 
+        vfx.PlayOnDamageVfx();
         vfx.EnableAttackAlert(false);
         enemy.EnableCounterWindow(false);
         

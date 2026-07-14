@@ -5,15 +5,20 @@ using UnityEngine;
 /// </summary>
 public class Player_JumpAttackState : PlayerState
 {
+    private Player_Combat combat;
     private bool touchedGround;
+    private bool attackPerformed;
+
     public Player_JumpAttackState(Player player, StateMachine stateMachine, string animBoolName) : base(player, stateMachine, animBoolName)
     {
+        combat = player.GetComponent<Player_Combat>();
     }
 
     public override void Enter()
     {
         base.Enter();
         touchedGround = false;
+        attackPerformed = false;
 
         player.SetVelocity(player.jumpAttackVelocity.x *player.facingDir, player.jumpAttackVelocity.y);
     }
@@ -21,6 +26,9 @@ public class Player_JumpAttackState : PlayerState
     public override void Update()
     {
         base.Update();
+
+        if (!attackPerformed)
+            attackPerformed = combat.TryPerformAttack();
 
         if (player.groundDetected && !touchedGround)
         {

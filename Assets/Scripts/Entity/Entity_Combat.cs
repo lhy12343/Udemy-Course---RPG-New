@@ -15,14 +15,28 @@ public class Entity_Combat : MonoBehaviour
 
     public void PerformAttack()
     {
+        TryPerformAttack();
+    }
+
+    public bool TryPerformAttack()
+    {
+        bool hitTarget = false;
+
         foreach(var target in GetDetectedColliders())
         {
             IDamgable damgable = target.GetComponent<IDamgable>();
-            damgable?.TakeDamage(damage, transform);
+
+            if (damgable == null)
+                continue;
+
+            damgable.TakeDamage(damage, transform);
+            hitTarget = true;
         }
+
+        return hitTarget;
     }
 
-    private Collider2D[] GetDetectedColliders()
+    protected Collider2D[] GetDetectedColliders()
     {
         return Physics2D.OverlapCircleAll(targetCheck.position, targetCheckRadius, whatIsTarget);
     }

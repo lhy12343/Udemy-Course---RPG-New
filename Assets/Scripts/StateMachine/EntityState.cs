@@ -12,8 +12,8 @@ public abstract class EntityState
     protected Animator anim;
     protected Rigidbody2D rb;
 
-    protected float stateTimer;
-    protected bool triggerCalled;
+    protected float stateTimer; // 状态计时器
+    protected bool triggerCalled; // 检测动画触发器
 
     public EntityState(StateMachine stateMachine, string animBoolName)
     {
