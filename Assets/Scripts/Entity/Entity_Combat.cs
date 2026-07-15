@@ -3,15 +3,22 @@ using UnityEngine;
 /// <summary>
 /// 实体战斗组件，负责攻击范围检测和目标伤害施加
 /// </summary>
+[RequireComponent(typeof(Entity_VFX))]
 public class Entity_Combat : MonoBehaviour
 {
 
+    private Entity_VFX vfx;
     public float damage = 10f;
 
     [Header("Target detection")]
     [SerializeField] private Transform targetCheck;
     [SerializeField] private float targetCheckRadius = 1f;
     [SerializeField] private LayerMask whatIsTarget;
+
+    private void Awake()
+    {
+        vfx = GetComponent<Entity_VFX>();
+    }
 
     public void PerformAttack()
     {
@@ -30,6 +37,7 @@ public class Entity_Combat : MonoBehaviour
                 continue;
 
             damgable.TakeDamage(damage, transform);
+            vfx?.CreateOnHitVFX(target.transform);
             hitTarget = true;
         }
 
