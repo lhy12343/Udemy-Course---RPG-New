@@ -1,11 +1,13 @@
 using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
 /// 实体生命值组件，管理 HP、受伤、击退方向与死亡逻辑
 /// </summary>
 public class Entity_Health : MonoBehaviour,IDamgable
 {
+    private Slider helthBar;
     private Entity_VFX entityVFX;
     private Entity entity;
 
@@ -26,7 +28,10 @@ public class Entity_Health : MonoBehaviour,IDamgable
     {
         entity = GetComponent<Entity>();
         entityVFX = GetComponent<Entity_VFX>();
+        helthBar = GetComponentInChildren<Slider>();
+
         currentHP = maxHP;
+        UpdateHealthBar();
     }
 
     /// <summary>
@@ -36,14 +41,28 @@ public class Entity_Health : MonoBehaviour,IDamgable
     /// <param name="damageDealer">伤害来源的 Transform，用于计算击退方向</param>
     public virtual void TakeDamage(float damage, Transform damageDealer)
     {
+        TakeDamage(damage, damageDealer, true);
+    }
+
+    public void TakeDamageWithoutKnockback(float damage, Transform damageDealer)
+    {
+        TakeDamage(damage, damageDealer, false);
+    }
+
+    private void TakeDamage(float damage, Transform damageDealer, bool applyKnockback)
+    {
         if (isDead)
             return;
 
-        float duration = CalculateDuration(damage);
-        Vector2 knockback = CalculateKnockback(damage, damageDealer);
-
         entityVFX?.PlayOnDamageVfx();
-        entity?.ReciveKnockback(knockback, duration);
+
+        if (applyKnockback)
+        {
+            float duration = CalculateDuration(damage);
+            Vector2 knockback = CalculateKnockback(damage, damageDealer);
+            entity?.ReciveKnockback(knockback, duration);
+        }
+
         ReduceHp(damage);
     }
 
@@ -53,6 +72,7 @@ public class Entity_Health : MonoBehaviour,IDamgable
     protected void ReduceHp(float damage)
     {
         currentHP -= damage;
+        UpdateHealthBar();
 
         if (currentHP <= 0)
             Die();
@@ -66,6 +86,14 @@ public class Entity_Health : MonoBehaviour,IDamgable
         isDead = true;
         entity.EntityDeath();
     }
+
+    private void UpdateHealthBar()
+    {
+        if (helthBar == null)
+            return;
+            
+        helthBar.value = currentHP / maxHP;
+    } 
 
     /// <summary>
     /// 根据攻击者位置计算击退方向。受击者应远离攻击者

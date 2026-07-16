@@ -19,6 +19,7 @@ public class Player_Combat : Entity_Combat
             if(counterable.CanBeCountered)
             {
                 counterable.HandleCounter();
+                TryDamageTarget(target, false);
                 hasPerformedCounter = true;
             }
         }

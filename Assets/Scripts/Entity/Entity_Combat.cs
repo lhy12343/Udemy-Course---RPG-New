@@ -31,17 +31,27 @@ public class Entity_Combat : MonoBehaviour
 
         foreach(var target in GetDetectedColliders())
         {
-            IDamgable damgable = target.GetComponent<IDamgable>();
-
-            if (damgable == null)
-                continue;
-
-            damgable.TakeDamage(damage, transform);
-            vfx?.CreateOnHitVFX(target.transform);
-            hitTarget = true;
+            if (TryDamageTarget(target))
+                hitTarget = true;
         }
 
         return hitTarget;
+    }
+
+    protected bool TryDamageTarget(Collider2D target, bool applyKnockback = true)
+    {
+        IDamgable damgable = target.GetComponent<IDamgable>();
+
+        if (damgable == null)
+            return false;
+
+        if (applyKnockback || damgable is not Entity_Health health)
+            damgable.TakeDamage(damage, transform);
+        else
+            health.TakeDamageWithoutKnockback(damage, transform);
+
+        vfx?.CreateOnHitVFX(target.transform);
+        return true;
     }
 
     protected Collider2D[] GetDetectedColliders()

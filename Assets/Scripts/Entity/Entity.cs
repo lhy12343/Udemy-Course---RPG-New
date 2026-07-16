@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -6,6 +7,9 @@ using UnityEngine;
 /// </summary>
 public class Entity : MonoBehaviour
 {
+    public event Action OnFlipped;
+
+
     public Animator anim { get; private set; }
     public Rigidbody2D rb { get; private set; }
     protected StateMachine stateMachine;
@@ -120,6 +124,8 @@ public class Entity : MonoBehaviour
         facingRight = !facingRight;
         transform.Rotate(0f, 180f, 0f);
         facingDir *= -1;
+
+        OnFlipped?.Invoke();
     }
 
     /// <summary>
