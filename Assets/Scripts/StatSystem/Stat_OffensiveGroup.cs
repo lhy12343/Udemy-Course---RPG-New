@@ -1,0 +1,18 @@
+using System;
+using UnityEngine;
+
+
+[Serializable]
+public class Stat_OffenseGroup
+{
+    // 物理伤害
+    public Stat damage;
+    public Stat critPower;
+    public Stat critChance;
+
+    // 元素伤害
+    public Stat fireDamage;
+    public Stat iceDamage;
+    public Stat lightningDamage;
+    
+}

@@ -10,8 +10,8 @@ public class Entity_Health : MonoBehaviour,IDamgable
     private Slider helthBar;
     private Entity_VFX entityVFX;
     private Entity entity;
+    private Entity_Stats stats;
 
-    [SerializeField] protected float maxHP = 100f;
     [SerializeField] protected float currentHP;
     [SerializeField] protected bool isDead;
 
@@ -28,9 +28,10 @@ public class Entity_Health : MonoBehaviour,IDamgable
     {
         entity = GetComponent<Entity>();
         entityVFX = GetComponent<Entity_VFX>();
+        stats = GetComponent<Entity_Stats>();
         helthBar = GetComponentInChildren<Slider>();
 
-        currentHP = maxHP;
+        currentHP = stats.GetMaxHealth();
         UpdateHealthBar();
     }
 
@@ -92,7 +93,7 @@ public class Entity_Health : MonoBehaviour,IDamgable
         if (helthBar == null)
             return;
             
-        helthBar.value = currentHP / maxHP;
+        helthBar.value = currentHP / stats.GetMaxHealth();
     } 
 
     /// <summary>
@@ -116,5 +117,5 @@ public class Entity_Health : MonoBehaviour,IDamgable
         return IsHeavyDamage(damage) ? heavyKnockbackDuration : knockbackDuration;
     }
 
-    private bool IsHeavyDamage(float damage) => damage / maxHP > heavyDamageThreshold;
+    private bool IsHeavyDamage(float damage) => damage / stats.GetMaxHealth() > heavyDamageThreshold;
 }
