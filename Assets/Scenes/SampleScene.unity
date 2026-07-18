@@ -682,13 +682,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74af104fdc950f242ae13367decbd91d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity_Health
-  currentHP: 0
+  currentHp: 0
   isDead: 0
+  knockbackPower: {x: 1.5, y: 2.5}
+  heavyKnockbackPower: {x: 7, y: 7}
   knockbackDuration: 0.2
-  onDamageKnockback: {x: 1.5, y: 2.5}
-  heavyDamageThreshold: 0.3
   heavyKnockbackDuration: 0.5
-  onHeavyDamageKnockback: {x: 7, y: 7}
+  heavyDamageThreshold: 0.3
 --- !u!114 &310925593
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -737,7 +737,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity_Stats
   maxHealth:
-    baseValue: 100
+    baseValue: 1000
   major:
     strength:
       baseValue: 0
@@ -52131,13 +52131,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46861cafaaff6584b82a0a3e562bf7c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Health
-  currentHP: 0
+  currentHp: 0
   isDead: 0
+  knockbackPower: {x: 1.5, y: 2.5}
+  heavyKnockbackPower: {x: 7, y: 7}
   knockbackDuration: 0.2
-  onDamageKnockback: {x: 1.5, y: 2.5}
-  heavyDamageThreshold: 0.3
   heavyKnockbackDuration: 0.5
-  onHeavyDamageKnockback: {x: 7, y: 7}
+  heavyDamageThreshold: 0.3
 --- !u!114 &1115566690
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -52168,7 +52168,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity_Stats
   maxHealth:
-    baseValue: 100
+    baseValue: 1000
   major:
     strength:
       baseValue: 0

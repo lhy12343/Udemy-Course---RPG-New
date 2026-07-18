@@ -5,17 +5,23 @@ using UnityEngine;
 /// </summary>
 public class Enemy_Health : Entity_Health
 {
-    private Enemy enemy => GetComponent<Enemy>();
+    private Enemy enemy;
 
-    public override void TakeDamage(float damage, Transform damageDealer)
+    protected override void Awake()
     {
-        base.TakeDamage(damage, damageDealer);
+        base.Awake();
+        enemy = GetComponent<Enemy>();
+    }
 
-        if (isDead)
-            return;
+    public override bool TakeDamage(float damage, Transform damageDealer)
+    {
+        if (base.TakeDamage(damage, damageDealer) == false)
+            return false;
 
         if (damageDealer.GetComponent<Player>() != null)
             enemy.TryEnterBattleState(damageDealer);
+
+        return true;
 
     }
 }

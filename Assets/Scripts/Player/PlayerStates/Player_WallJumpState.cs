@@ -19,10 +19,10 @@ public class Player_WallJumpState : PlayerState
     {
         base.Update();
 
-        if (rb.linearVelocity.y < 0)
-            stateMachine.ChangeState(player.fallState);
-
         if (player.wallDetected)
             stateMachine.ChangeState(player.wallSlideState);
+
+        else if (rb.linearVelocity.y < 0)
+            stateMachine.ChangeState(player.fallState);
     }
 }

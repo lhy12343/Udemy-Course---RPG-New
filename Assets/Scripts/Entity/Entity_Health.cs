@@ -1,29 +1,28 @@
-using System;
 using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
 /// 实体生命值组件，管理 HP、受伤、击退方向与死亡逻辑
 /// </summary>
-public class Entity_Health : MonoBehaviour,IDamgable
+public class Entity_Health : MonoBehaviour, IDamgable
 {
     private Slider helthBar;
     private Entity_VFX entityVFX;
     private Entity entity;
     private Entity_Stats stats;
 
-    [SerializeField] protected float currentHP;
+    [SerializeField] protected float currentHp;
     [SerializeField] protected bool isDead;
 
     [Header("On Damage Knockback")]
+    [SerializeField] private Vector2 knockbackPower = new Vector2(1.5f, 2.5f);
+    [SerializeField] private Vector2 heavyKnockbackPower = new Vector2(7, 7);
     [SerializeField] private float knockbackDuration = 0.2f;
-    [SerializeField] private Vector2 onDamageKnockback = new Vector2(1.5f, 2.5f);
-    [Space]
-    [Range(0, 1)]
-    [SerializeField] private float heavyDamageThreshold = 0.3f; // 伤害值占最大血量的比例，超过该比例则判定为重击
     [SerializeField] private float heavyKnockbackDuration = 0.5f;
-    [SerializeField] private Vector2 onHeavyDamageKnockback = new Vector2(7f, 7f);
-
+    [Header("On Heavy Damage")]
+    [SerializeField] private float heavyDamageThreshold = 0.3f; // 伤害值占最大血量的比例，超过该比例则判定为重击
+    
+    
     protected virtual void Awake()
     {
         entity = GetComponent<Entity>();
@@ -31,7 +30,7 @@ public class Entity_Health : MonoBehaviour,IDamgable
         stats = GetComponent<Entity_Stats>();
         helthBar = GetComponentInChildren<Slider>();
 
-        currentHP = stats.GetMaxHealth();
+        currentHp = stats.GetMaxHealth();
         UpdateHealthBar();
     }
 
@@ -40,20 +39,26 @@ public class Entity_Health : MonoBehaviour,IDamgable
     /// </summary>
     /// <param name="damage">伤害值</param>
     /// <param name="damageDealer">伤害来源的 Transform，用于计算击退方向</param>
-    public virtual void TakeDamage(float damage, Transform damageDealer)
+    public virtual bool TakeDamage(float damage, Transform damageDealer)
     {
-        TakeDamage(damage, damageDealer, true);
+        return TakeDamage(damage, damageDealer, true);
     }
 
-    public void TakeDamageWithoutKnockback(float damage, Transform damageDealer)
+    public bool TakeDamageWithoutKnockback(float damage, Transform damageDealer)
     {
-        TakeDamage(damage, damageDealer, false);
+        return TakeDamage(damage, damageDealer, false);
     }
 
-    private void TakeDamage(float damage, Transform damageDealer, bool applyKnockback)
+    private bool TakeDamage(float damage, Transform damageDealer, bool applyKnockback)
     {
         if (isDead)
-            return;
+            return false;
+        
+        if (AttackEvaded())
+        {
+            Debug.Log($"{gameObject.name} 闪避了攻击!");
+            return false;
+        }
 
         entityVFX?.PlayOnDamageVfx();
 
@@ -65,17 +70,22 @@ public class Entity_Health : MonoBehaviour,IDamgable
         }
 
         ReduceHp(damage);
+
+        return true;
     }
+
+    private bool AttackEvaded() => Random.Range(0, 100) < stats.GetEvasion();
+
 
     /// <summary>
     /// 扣血，HP 归零时触发死亡
     /// </summary>
     protected void ReduceHp(float damage)
     {
-        currentHP -= damage;
+        currentHp -= damage;
         UpdateHealthBar();
 
-        if (currentHP <= 0)
+        if (currentHp <= 0)
             Die();
     }
 
@@ -93,7 +103,7 @@ public class Entity_Health : MonoBehaviour,IDamgable
         if (helthBar == null)
             return;
             
-        helthBar.value = currentHP / stats.GetMaxHealth();
+        helthBar.value = currentHp / stats.GetMaxHealth();
     } 
 
     /// <summary>
@@ -105,7 +115,7 @@ public class Entity_Health : MonoBehaviour,IDamgable
         // 受击者在攻击者左边 → 向左弹（-1）；在右边 → 向右弹（+1）
         int direction = transform.position.x < damageDealer.position.x ? -1 : 1;
 
-        Vector2 knockback = IsHeavyDamage(damage) ? onHeavyDamageKnockback : onDamageKnockback;
+        Vector2 knockback = IsHeavyDamage(damage) ? heavyKnockbackPower : knockbackPower;
 
         knockback.x *= direction;
 

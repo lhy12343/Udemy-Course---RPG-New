@@ -45,12 +45,16 @@ public class Entity_Combat : MonoBehaviour
         if (damgable == null)
             return false;
 
-        if (applyKnockback || damgable is not Entity_Health health)
-            damgable.TakeDamage(damage, transform);
-        else
-            health.TakeDamageWithoutKnockback(damage, transform);
+        bool targetGotHit;
 
-        vfx?.CreateOnHitVFX(target.transform);
+        if (applyKnockback || damgable is not Entity_Health health)
+            targetGotHit = damgable.TakeDamage(damage, transform);
+        else
+            targetGotHit = health.TakeDamageWithoutKnockback(damage, transform);
+
+        if (targetGotHit)
+            vfx?.CreateOnHitVFX(target.transform);
+            
         return true;
     }
 

@@ -2,18 +2,28 @@ using UnityEngine;
 
 public class Chest : MonoBehaviour, IDamgable
 {
-    private Rigidbody2D rb => GetComponentInChildren<Rigidbody2D>();
-    private Animator anim => GetComponentInChildren<Animator>();
-    private Entity_VFX fx => GetComponent<Entity_VFX>();
+    private Rigidbody2D rb;
+    private Animator anim;
+    private Entity_VFX fx;
 
     [Header("Open Details")]
     [SerializeField] private Vector2 knockback;
-    public void TakeDamage(float damage, Transform damageDealer)
+
+    private void Awake()
+    {
+        rb = GetComponentInChildren<Rigidbody2D>();
+        anim = GetComponentInChildren<Animator>();
+        fx = GetComponent<Entity_VFX>();
+    }
+
+    public bool TakeDamage(float damage, Transform damageDealer)
     {
         fx.PlayOnDamageVfx();
         anim.SetBool("chestOpen", true);
         rb.linearVelocity = knockback;
         rb.angularVelocity = Random.Range(-200f, 200f);
+
+        return true;
 
     }
 }

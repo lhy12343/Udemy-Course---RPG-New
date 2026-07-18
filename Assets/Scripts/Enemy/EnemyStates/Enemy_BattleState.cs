@@ -31,13 +31,15 @@ public class Enemy_BattleState : EnemyState
     {
         base.Update();
 
-        if (enemy.PlayerDetected())
+        bool playerDetected = enemy.PlayerDetected();
+
+        if (playerDetected)
             UpdateBattleTimer();
 
         if (BattleTimeIsOver())
             stateMachine.ChangeState(enemy.idleState);
 
-        if (WithinAttackRange() && enemy.PlayerDetected())
+        else if (WithinAttackRange() && playerDetected)
             stateMachine.ChangeState(enemy.attackState);
         else
             enemy.SetVelocity(enemy.battleMoveSpeed * DirectionToPlayer(), rb.linearVelocity.y);

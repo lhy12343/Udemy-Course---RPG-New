@@ -67,6 +67,16 @@ public class Entity : MonoBehaviour
     }
 
     /// <summary>
+    /// 中断当前击退协程并解锁速度，供眩晕等状态强制接管位移时使用
+    /// </summary>
+    public void StopKnockback()
+    {
+        if (knockbackCo != null)
+            StopCoroutine(knockbackCo);
+        isKnocked = false;
+    }
+
+    /// <summary>
     /// 击退协程：锁定速度 → 等待 duration → 清零速度并解锁
     /// </summary>
     private IEnumerator KnockbackCo(Vector2 knockback, float duration)

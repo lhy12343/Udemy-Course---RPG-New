@@ -20,6 +20,9 @@ public class Enemy_IdleState : Enemy_GroundedState
     {
         base.Update();
 
+        if (stateMachine.currentState != this)
+            return;
+
         if (stateTimer < 0)
         {
             stateMachine.ChangeState(enemy.moveState);

@@ -20,6 +20,9 @@ public class Enemy_MoveState : Enemy_GroundedState
     {
         base.Update();
 
+        if (stateMachine.currentState != this)
+            return;
+
         enemy.SetVelocity(enemy.moveSpeed * enemy.facingDir, rb.linearVelocity.y);
 
         if (enemy.groundDetected == false || enemy.wallDetected)

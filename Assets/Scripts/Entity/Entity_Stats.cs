@@ -15,4 +15,17 @@ public class Entity_Stats : MonoBehaviour
 
         return baseHp + bonusHp;
     }
+
+    public float GetEvasion()
+    {
+        float baseEvasion = defense.evasion.GetValue();
+        float bonusEvasion = major.agility.GetValue() * 5f; // 每点敏捷值为你提供5%的闪避率
+
+        float totalEvasion = baseEvasion + bonusEvasion;
+        float evasionCap = 85f; // 闪避率上限为85%
+
+        float finalEvasion = Mathf.Clamp(totalEvasion, 0, evasionCap); // 确保闪避率不超过上限
+
+        return finalEvasion;
+    }
 }

@@ -25,7 +25,8 @@ public class Player_DashState : PlayerState
     public override void Update()
     {
         base.Update();
-        CancelDashIfNeeded();
+        if (CancelDashIfNeeded())
+            return;
 
         player.SetVelocity(player.dashSpeed * dashDir, 0);
 
@@ -45,7 +46,7 @@ public class Player_DashState : PlayerState
         rb.gravityScale = originalGravityScale;
     }
 
-    private void CancelDashIfNeeded()
+    private bool CancelDashIfNeeded()
     {
         if(player.wallDetected)
         {
@@ -53,6 +54,8 @@ public class Player_DashState : PlayerState
                 stateMachine.ChangeState(player.moveState);
             else
                 stateMachine.ChangeState(player.wallSlideState);
+            return true;
         }
+        return false;
     }
 }

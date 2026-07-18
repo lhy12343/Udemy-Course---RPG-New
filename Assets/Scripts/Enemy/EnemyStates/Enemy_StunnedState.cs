@@ -19,9 +19,12 @@ public class Enemy_StunnedState : EnemyState
         vfx.PlayOnDamageVfx();
         vfx.EnableAttackAlert(false);
         enemy.EnableCounterWindow(false);
-        
+
         // 每次受击都重新计算眩晕时间，保证状态持续时长一致。
         stateTimer = enemy.stunnedDuration;
+
+        // 停掉之前普通攻击残留的击退协程，否则其到期清零速度会抹掉眩晕击退。
+        enemy.StopKnockback();
 
         // 水平方向与敌人当前朝向相反，使其远离攻击来源；同时向上弹起强化受击反馈。
         rb.linearVelocity = new Vector2(enemy.stunnedVelocity.x * -enemy.facingDir, enemy.stunnedVelocity.y);
