@@ -4,11 +4,12 @@ using UnityEngine;
 /// 实体战斗组件，负责攻击范围检测和目标伤害施加
 /// </summary>
 [RequireComponent(typeof(Entity_VFX))]
+[RequireComponent(typeof(Entity_Stats))]
 public class Entity_Combat : MonoBehaviour
 {
 
     private Entity_VFX vfx;
-    public float damage = 10f;
+    private Entity_Stats stats;
 
     [Header("Target detection")]
     [SerializeField] private Transform targetCheck;
@@ -18,6 +19,7 @@ public class Entity_Combat : MonoBehaviour
     private void Awake()
     {
         vfx = GetComponent<Entity_VFX>();
+        stats = GetComponent<Entity_Stats>();
     }
 
     public void PerformAttack()
@@ -29,7 +31,7 @@ public class Entity_Combat : MonoBehaviour
     {
         bool hitTarget = false;
 
-        foreach(var target in GetDetectedColliders())
+        foreach (var target in GetDetectedColliders())
         {
             if (TryDamageTarget(target))
                 hitTarget = true;
@@ -45,6 +47,10 @@ public class Entity_Combat : MonoBehaviour
         if (damgable == null)
             return false;
 
+        if (stats == null)
+            return false;
+
+        float damage = stats.GetPhysicalDamage(out bool isCrit);
         bool targetGotHit;
 
         if (applyKnockback || damgable is not Entity_Health health)
@@ -53,8 +59,8 @@ public class Entity_Combat : MonoBehaviour
             targetGotHit = health.TakeDamageWithoutKnockback(damage, transform);
 
         if (targetGotHit)
-            vfx?.CreateOnHitVFX(target.transform);
-            
+            vfx?.CreateOnHitVFX(target.transform, isCrit);
+
         return true;
     }
 

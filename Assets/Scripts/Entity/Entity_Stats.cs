@@ -7,13 +7,34 @@ public class Entity_Stats : MonoBehaviour
     public Stat_OffenseGroup offense;
     public Stat_DefenseGroup defense;
 
+    public float GetPhysicalDamage(out bool isCrit)
+    {
+        float baseDamage = offense.damage.GetValue();
+        float bonusDamage = major.strength.GetValue();
+        float totalBaseDamage = baseDamage + bonusDamage; // 基础伤害 + 力量加成
+
+        float baseCritChance = offense.critChance.GetValue(); // 基础暴击几率
+        float bonusCritChance = major.agility.GetValue() * 0.3f; // 敏捷提供的暴击几率加成:每点AGI增加0.3%
+        float critChance = baseCritChance + bonusCritChance; // 总暴击几率
+
+        float baseCritPower = offense.critPower.GetValue();
+        float bonusCritPower = major.strength.GetValue() * 0.5f; // 力量提供的暴击伤害加成:每点STR增加0.5%
+        float critPower = (baseCritPower + bonusCritPower) / 100f; // 暴击伤害加成百分比
+
+        isCrit = Random.Range(0, 100) < critChance; // 判断是否暴击
+        float finalDamage = isCrit ? totalBaseDamage * critPower : totalBaseDamage; // 暴击伤害计算
+
+        return finalDamage;
+    }
+
 
     public float GetMaxHealth()
     {
-        float baseHp = maxHealth.GetValue();
-        float bonusHp = major.vitality.GetValue() * 5;
+        float baseMaxHealth = maxHealth.GetValue();
+        float bonusMaxHealth = major.vitality.GetValue() * 5;
+        float finalMaxHealth = baseMaxHealth + bonusMaxHealth;
 
-        return baseHp + bonusHp;
+        return finalMaxHealth;
     }
 
     public float GetEvasion()
@@ -22,7 +43,7 @@ public class Entity_Stats : MonoBehaviour
         float bonusEvasion = major.agility.GetValue() * 5f; // 每点敏捷值为你提供5%的闪避率
 
         float totalEvasion = baseEvasion + bonusEvasion;
-        float evasionCap = 85f; // 闪避率上限为85%
+        float evasionCap = 80f; // 闪避率上限为80%
 
         float finalEvasion = Mathf.Clamp(totalEvasion, 0, evasionCap); // 确保闪避率不超过上限
 
