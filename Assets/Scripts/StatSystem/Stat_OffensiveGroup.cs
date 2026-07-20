@@ -9,6 +9,7 @@ public class Stat_OffenseGroup
     public Stat damage;
     public Stat critPower;
     public Stat critChance;
+    public Stat armorReduction;
 
     // 元素伤害
     public Stat fireDamage;

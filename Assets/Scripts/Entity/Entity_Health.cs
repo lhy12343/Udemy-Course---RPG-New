@@ -60,16 +60,23 @@ public class Entity_Health : MonoBehaviour, IDamgable
             return false;
         }
 
+        Entity_Stats attackerStats = damageDealer.GetComponent<Entity_Stats>();
+        float armorReduction = attackerStats != null ? attackerStats.GetArmorReduction() : 0f; // 获取攻击者的护甲削减值
+
+        float mitigation = stats.GetArmorMitigation(armorReduction); // 计算伤害减免
+        float finalDamage = damage * (1 - mitigation);
+
         entityVFX?.PlayOnDamageVfx();
 
         if (applyKnockback)
         {
-            float duration = CalculateDuration(damage);
-            Vector2 knockback = CalculateKnockback(damage, damageDealer);
+            Vector2 knockback = CalculateKnockback(finalDamage, damageDealer);
+            float duration = CalculateDuration(finalDamage);
             entity?.ReciveKnockback(knockback, duration);
         }
 
-        ReduceHp(damage);
+        ReduceHp(finalDamage);
+        Debug.Log($"{gameObject.name} 受到了 {finalDamage} 点伤害!");
 
         return true;
     }

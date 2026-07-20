@@ -68,5 +68,7 @@
         "*.slnx": "*.csproj"
     },
     "dotnet.defaultSolution": "Udemy Course - RPG New.slnx",
-    "dotnet.enableWorkspaceBasedDevelopment": false
+    "dotnet.enableWorkspaceBasedDevelopment": false,
+    "Codegeex.CompletionDelay": 0.5,
+    "Codegeex.GenerationPreference": "line by line"
 }

@@ -27,6 +27,43 @@ public class Entity_Stats : MonoBehaviour
         return finalDamage;
     }
 
+    public float GetArmorMitigation(float armorReduction)
+    {
+        float baseArmor = defense.armor.GetValue();
+        float bonusArmor = major.vitality.GetValue(); // 每点体质值为你提供1点护甲
+        float totalArmor = baseArmor + bonusArmor;
+
+        float reductionMutliplier = Mathf.Clamp01(1 - armorReduction); // 护甲减免倍率，最大值为1
+        float effectiveArmor = totalArmor * reductionMutliplier;
+
+        float mitigation = effectiveArmor / (effectiveArmor + 100f); // 用削减后的有效护甲计算减免百分比
+        float mitigationCap = 0.85f; // 最大护甲将被限制在85%
+
+        float finalMitigation = Mathf.Clamp(mitigation, 0, mitigationCap);
+
+        return finalMitigation;
+    }
+
+    public float GetArmorReduction()
+    {
+        // 总护甲减免作为乘数(例如30/100=0.3f-倍率)
+        float finalReduction = offense.armorReduction.GetValue() / 100f;
+
+        return finalReduction;
+    }
+
+    public float GetEvasion()
+    {
+        float baseEvasion = defense.evasion.GetValue();
+        float bonusEvasion = major.agility.GetValue() * 0.5f; // 每点敏捷值为你提供0.5%的闪避率
+
+        float totalEvasion = baseEvasion + bonusEvasion;
+        float evasionCap = 80f; // 闪避率上限为80%
+
+        float finalEvasion = Mathf.Clamp(totalEvasion, 0, evasionCap); // 确保闪避率不超过上限
+
+        return finalEvasion;
+    }
 
     public float GetMaxHealth()
     {
@@ -35,18 +72,5 @@ public class Entity_Stats : MonoBehaviour
         float finalMaxHealth = baseMaxHealth + bonusMaxHealth;
 
         return finalMaxHealth;
-    }
-
-    public float GetEvasion()
-    {
-        float baseEvasion = defense.evasion.GetValue();
-        float bonusEvasion = major.agility.GetValue() * 5f; // 每点敏捷值为你提供5%的闪避率
-
-        float totalEvasion = baseEvasion + bonusEvasion;
-        float evasionCap = 80f; // 闪避率上限为80%
-
-        float finalEvasion = Mathf.Clamp(totalEvasion, 0, evasionCap); // 确保闪避率不超过上限
-
-        return finalEvasion;
     }
 }
