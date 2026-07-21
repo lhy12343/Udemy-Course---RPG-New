@@ -42,21 +42,22 @@ public class Entity_Combat : MonoBehaviour
 
     protected bool TryDamageTarget(Collider2D target, bool applyKnockback = true)
     {
-        IDamgable damgable = target.GetComponent<IDamgable>();
+        IDamgable damegable = target.GetComponent<IDamgable>();
 
-        if (damgable == null)
+        if (damegable == null)
             return false;
 
         if (stats == null)
             return false;
 
+        float elementalDamage = stats.GetElementalDamage(out ElementType element);
         float damage = stats.GetPhysicalDamage(out bool isCrit);
         bool targetGotHit;
 
-        if (applyKnockback || damgable is not Entity_Health health)
-            targetGotHit = damgable.TakeDamage(damage, transform);
+        if (applyKnockback || damegable is not Entity_Health health)
+            targetGotHit = damegable.TakeDamage(damage, elementalDamage, element, transform);
         else
-            targetGotHit = health.TakeDamageWithoutKnockback(damage, transform);
+            targetGotHit = health.TakeDamageWithoutKnockback(damage, elementalDamage, element, transform);
 
         if (targetGotHit)
             vfx?.CreateOnHitVFX(target.transform, isCrit);

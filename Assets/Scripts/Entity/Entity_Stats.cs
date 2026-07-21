@@ -1,5 +1,6 @@
 using UnityEngine;
 
+
 public class Entity_Stats : MonoBehaviour
 {
     public Stat maxHealth;
@@ -7,15 +8,79 @@ public class Entity_Stats : MonoBehaviour
     public Stat_OffenseGroup offense;
     public Stat_DefenseGroup defense;
 
+    public float GetElementalDamage(out ElementType element)
+    {
+        float fireDamage = offense.fireDamage.GetValue();
+        float iceDamage = offense.iceDamage.GetValue();
+        float lightningDamage = offense.lightningDamage.GetValue();
+        float bonusElementalDamage = major.intelligence.GetValue(); // 智力每点+1的元素伤害加成
+
+        float highestDamage = fireDamage;
+        element = ElementType.Fire;
+
+        if (iceDamage > highestDamage)
+        {
+            highestDamage = iceDamage;
+            element = ElementType.Ice;
+        }
+
+        if (lightningDamage > highestDamage)
+        {
+            highestDamage = lightningDamage;
+            element = ElementType.Lightning;
+        }
+
+        if (highestDamage <= 0)
+        {
+            element = ElementType.None;
+            return 0;
+        }
+
+        float bonusFire = (fireDamage == highestDamage) ? 0 : fireDamage * 0.5f; // 如果不是最高伤害，则减半
+        float bonusIce = (iceDamage == highestDamage) ? 0 : iceDamage * 0.5f;
+        float bonusLightning = (lightningDamage == highestDamage) ? 0 : lightningDamage * 0.5f;
+
+        float weakerElementslDamage = bonusFire + bonusIce + bonusLightning;
+        float finalDamage = highestDamage + weakerElementslDamage + bonusElementalDamage;
+
+        return finalDamage;
+    }
+
+    public float GetElementalResistance(ElementType element)
+    {
+        float baseResistance = 0;
+        float bonusResistance = major.intelligence.GetValue() * 0.5f; // 智力带来的额外抗性:每点智力增加0.5%
+    
+
+        switch (element)
+        {
+            case ElementType.Fire:
+                baseResistance = defense.fireRes.GetValue();
+                break;
+            case ElementType.Ice:
+                baseResistance = defense.iceRes.GetValue();  
+                break;
+            case ElementType.Lightning:
+                baseResistance = defense.lightningRes.GetValue();
+                break;
+        }
+
+        float resistance = baseResistance + bonusResistance;
+        float resistanceCap = 75f; // 最大抗性上限
+        float finalResistance = Mathf.Clamp(resistance, 0, resistanceCap) / 100f; // 将值转换为0到1的倍数
+
+        return finalResistance;
+    }
+
     public float GetPhysicalDamage(out bool isCrit)
     {
         float baseDamage = offense.damage.GetValue();
         float bonusDamage = major.strength.GetValue();
         float totalBaseDamage = baseDamage + bonusDamage; // 基础伤害 + 力量加成
 
-        float baseCritChance = offense.critChance.GetValue(); // 基础暴击几率
+        float baseCritChance = offense.critChance.GetValue();
         float bonusCritChance = major.agility.GetValue() * 0.3f; // 敏捷提供的暴击几率加成:每点AGI增加0.3%
-        float critChance = baseCritChance + bonusCritChance; // 总暴击几率
+        float critChance = baseCritChance + bonusCritChance;
 
         float baseCritPower = offense.critPower.GetValue();
         float bonusCritPower = major.strength.GetValue() * 0.5f; // 力量提供的暴击伤害加成:每点STR增加0.5%

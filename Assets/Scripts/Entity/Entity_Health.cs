@@ -21,8 +21,8 @@ public class Entity_Health : MonoBehaviour, IDamgable
     [SerializeField] private float heavyKnockbackDuration = 0.5f;
     [Header("On Heavy Damage")]
     [SerializeField] private float heavyDamageThreshold = 0.3f; // 伤害值占最大血量的比例，超过该比例则判定为重击
-    
-    
+
+
     protected virtual void Awake()
     {
         entity = GetComponent<Entity>();
@@ -39,21 +39,21 @@ public class Entity_Health : MonoBehaviour, IDamgable
     /// </summary>
     /// <param name="damage">伤害值</param>
     /// <param name="damageDealer">伤害来源的 Transform，用于计算击退方向</param>
-    public virtual bool TakeDamage(float damage, Transform damageDealer)
+    public virtual bool TakeDamage(float damage, float elementalDamage, ElementType element, Transform damageDealer)
     {
-        return TakeDamage(damage, damageDealer, true);
+        return TakeDamage(damage, elementalDamage, element, damageDealer, true);
     }
 
-    public bool TakeDamageWithoutKnockback(float damage, Transform damageDealer)
+    public bool TakeDamageWithoutKnockback(float damage, float elementalDamage, ElementType element, Transform damageDealer)
     {
-        return TakeDamage(damage, damageDealer, false);
+        return TakeDamage(damage, elementalDamage, element, damageDealer, false);
     }
 
-    private bool TakeDamage(float damage, Transform damageDealer, bool applyKnockback)
+    private bool TakeDamage(float damage, float elementalDamage, ElementType element, Transform damageDealer, bool applyKnockback)
     {
         if (isDead)
             return false;
-        
+
         if (AttackEvaded())
         {
             Debug.Log($"{gameObject.name} 闪避了攻击!");
@@ -64,22 +64,28 @@ public class Entity_Health : MonoBehaviour, IDamgable
         float armorReduction = attackerStats != null ? attackerStats.GetArmorReduction() : 0f; // 获取攻击者的护甲削减值
 
         float mitigation = stats.GetArmorMitigation(armorReduction); // 计算伤害减免
-        float finalDamage = damage * (1 - mitigation);
+        float physicalDamageTaken = damage * (1 - mitigation);
 
-        entityVFX?.PlayOnDamageVfx();
+        float resistance = stats.GetElementalResistance(element); // 计算元素抗性
+        float elementalDamageTaken = elementalDamage * (1 - resistance);
 
         if (applyKnockback)
-        {
-            Vector2 knockback = CalculateKnockback(finalDamage, damageDealer);
-            float duration = CalculateDuration(finalDamage);
-            entity?.ReciveKnockback(knockback, duration);
-        }
+            TakeKnockback(damageDealer, physicalDamageTaken);
 
-        ReduceHp(finalDamage);
-        Debug.Log($"{gameObject.name} 受到了 {finalDamage} 点伤害!");
+        ReduceHp(physicalDamageTaken + elementalDamageTaken);
+        Debug.Log($"{gameObject.name} 受到 {elementalDamageTaken} 点{element}元素伤害");
 
         return true;
     }
+
+    private void TakeKnockback(Transform damageDealer, float physicalDamageTaken)
+    {
+        Vector2 knockback = CalculateKnockback(physicalDamageTaken, damageDealer);
+        float duration = CalculateDuration(physicalDamageTaken);
+
+        entity?.ReciveKnockback(knockback, duration);
+    }
+
 
     private bool AttackEvaded() => Random.Range(0, 100) < stats.GetEvasion();
 
@@ -89,6 +95,7 @@ public class Entity_Health : MonoBehaviour, IDamgable
     /// </summary>
     protected void ReduceHp(float damage)
     {
+        entityVFX?.PlayOnDamageVfx();
         currentHp -= damage;
         UpdateHealthBar();
 
@@ -109,9 +116,9 @@ public class Entity_Health : MonoBehaviour, IDamgable
     {
         if (helthBar == null)
             return;
-            
+
         helthBar.value = currentHp / stats.GetMaxHealth();
-    } 
+    }
 
     /// <summary>
     /// 根据攻击者位置计算击退方向。受击者应远离攻击者
