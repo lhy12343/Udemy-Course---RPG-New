@@ -20,14 +20,46 @@ public class Entity_VFX : MonoBehaviour
     [Header("On Doing Damage VFX")]
     [SerializeField] private Color hitVfxColor = Color.white;
     [SerializeField] private GameObject hitVfx;
-    [SerializeField, FormerlySerializedAs("critHitvfx")] private GameObject critHitVfx;
+    [SerializeField] private GameObject critHitVfx;
 
+    [Header("Ellement Colors")]
+    [SerializeField] private Color chillVfx = Color.cyan;
+    private Color originalHitVfxColor;
 
     private void Awake()
     {
         entity = GetComponent<Entity>();
         sr = GetComponentInChildren<SpriteRenderer>();
         originalMaterial = sr.material;
+        originalHitVfxColor = hitVfxColor;
+    }
+
+    public void PlayOnStatusVfx(float duration, ElementType element)
+    {
+        if (element == ElementType.Ice)
+            StartCoroutine(PlayStatusVfxCo(duration, chillVfx));
+    }
+
+    private IEnumerator PlayStatusVfxCo(float duration, Color effectColor)
+    {
+        float tickInterval = 0.25f; // 每隔0.25秒切换一次颜色
+        float timeHasPassed = 0; // 记录已经过去的时间
+
+        Color lightColor = effectColor * 1.2f; // 灯光更明亮的颜色
+        Color darkColor = effectColor * 0.9f; // 灯光较暗的颜色
+
+        bool toggle = false;
+
+        while (timeHasPassed < duration) // 持续一段时间
+        {
+            sr.color = toggle ? lightColor : darkColor; // 切换颜色
+            toggle = !toggle; // 切换状态
+
+            yield return new WaitForSeconds(tickInterval);
+            timeHasPassed += tickInterval;
+        }
+
+        sr.color = Color.white; // 恢复原始颜色
     }
 
     public void CreateOnHitVFX(Transform target, bool isCrit)
@@ -50,6 +82,17 @@ public class Entity_VFX : MonoBehaviour
         if (isCrit && entity != null && entity.facingDir == -1)
             vfx.transform.Rotate(0, 180, 0);
     }
+
+    public void UpdateOnHitColor(ElementType element)
+    {
+        if (element == ElementType.Ice)
+            hitVfxColor = chillVfx;
+
+        if (element == ElementType.None)
+            hitVfxColor = originalHitVfxColor;
+
+    }
+
 
     public void PlayOnDamageVfx()
     {

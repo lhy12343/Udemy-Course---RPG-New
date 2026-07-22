@@ -29,10 +29,10 @@ public class Entity : MonoBehaviour
     public bool groundDetected { get; private set; }
     public bool wallDetected { get; private set; }
 
-    // 击退协程引用，用于中断上一次击退
-    private Coroutine knockbackCo;
-    // 击退锁：为 true 时 SetVelocity 不覆写速度，保证击退不被移动输入打断
-    private bool isKnocked;
+
+    private bool isKnocked; // 击退锁：为 true 时 SetVelocity 不覆写速度，保证击退不被移动输入打断
+    private Coroutine knockbackCo; // 击退协程引用，用于中断上一次击退
+    private Coroutine slowDownCo; // 击退减速协程引用，用于中断上一次击退减速
 
     protected virtual void Awake()
     {
@@ -100,8 +100,23 @@ public class Entity : MonoBehaviour
 
     public virtual void EntityDeath()
     {
-        
+
     }
+
+    public virtual void SlowDownEntity(float duration, float slowMultiplier)
+    {
+        if (slowDownCo != null)
+            StopCoroutine(slowDownCo);
+
+        slowDownCo = StartCoroutine(SlowDownEntityCo(duration, slowMultiplier));
+    }
+
+    protected virtual IEnumerator SlowDownEntityCo(float duration, float slowMultiplier)
+    {
+        yield return null;
+    }
+
+
 
     /// <summary>
     /// 设置速度并自动翻转朝向。击退期间不生效

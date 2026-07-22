@@ -16,6 +16,10 @@ public class Entity_Combat : MonoBehaviour
     [SerializeField] private float targetCheckRadius = 1f;
     [SerializeField] private LayerMask whatIsTarget;
 
+    [Header("Status effect details")]
+    [SerializeField] private float defaultDuration = 3f;
+    [SerializeField] private float chillSlowMultiplier = 0.2f;
+
     private void Awake()
     {
         vfx = GetComponent<Entity_VFX>();
@@ -59,11 +63,29 @@ public class Entity_Combat : MonoBehaviour
         else
             targetGotHit = health.TakeDamageWithoutKnockback(damage, elementalDamage, element, transform);
 
+        if (element != ElementType.None)
+            ApplyStatusEffect(target.transform, element);
+
         if (targetGotHit)
+        {
+            vfx.UpdateOnHitColor(element);
             vfx?.CreateOnHitVFX(target.transform, isCrit);
+        }
 
         return true;
     }
+
+    public void ApplyStatusEffect(Transform target, ElementType element)
+    {
+        Entity_StatusHandler statusHandler = target.GetComponent<Entity_StatusHandler>();
+
+        if (statusHandler == null)
+            return;
+
+        if (element == ElementType.Ice && statusHandler.CanBeApplied(ElementType.Ice))
+            statusHandler.ApplyChilledEffect(defaultDuration, chillSlowMultiplier);
+    }
+
 
     protected Collider2D[] GetDetectedColliders()
     {

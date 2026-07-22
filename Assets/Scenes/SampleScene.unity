@@ -545,6 +545,7 @@ GameObject:
   - component: {fileID: 310925592}
   - component: {fileID: 310925593}
   - component: {fileID: 310925595}
+  - component: {fileID: 310925596}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -706,6 +707,7 @@ MonoBehaviour:
   hitVfxColor: {r: 1, g: 1, b: 1, a: 1}
   hitVfx: {fileID: 2681773570073219453, guid: 7472dce438092eb478541527c32c5f6e, type: 3}
   critHitVfx: {fileID: 3902536924810696473, guid: ee97dfbf45164f0448412a6d600c3aa9, type: 3}
+  chillVfx: {r: 0, g: 1, b: 1, a: 1}
 --- !u!114 &310925594
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -723,7 +725,9 @@ MonoBehaviour:
   whatIsTarget:
     serializedVersion: 2
     m_Bits: 256
-  counterRecovery: 0.25
+  defaultDuration: 3
+  chillSlowMultiplier: 0.5
+  counterRecovery: 0.4
 --- !u!114 &310925595
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -759,7 +763,7 @@ MonoBehaviour:
     fireDamage:
       baseValue: 0
     iceDamage:
-      baseValue: 0
+      baseValue: 10
     lightningDamage:
       baseValue: 0
   defense:
@@ -773,6 +777,18 @@ MonoBehaviour:
       baseValue: 0
     lightningRes:
       baseValue: 0
+--- !u!114 &310925596
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 310925586}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14519583c08c08d47a94a259c36cce7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Entity_StatusHandler
 --- !u!1 &314531676
 GameObject:
   m_ObjectHideFlags: 0
@@ -51976,6 +51992,7 @@ GameObject:
   - component: {fileID: 1115566689}
   - component: {fileID: 1115566690}
   - component: {fileID: 1115566691}
+  - component: {fileID: 1115566692}
   m_Layer: 8
   m_Name: Enemy_Skeleton
   m_TagString: Untagged
@@ -52120,6 +52137,8 @@ MonoBehaviour:
   whatIsTarget:
     serializedVersion: 2
     m_Bits: 128
+  defaultDuration: 3
+  chillSlowMultiplier: 0.5
 --- !u!114 &1115566689
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -52156,6 +52175,7 @@ MonoBehaviour:
   hitVfxColor: {r: 1, g: 0, b: 0, a: 1}
   hitVfx: {fileID: 2681773570073219453, guid: 7472dce438092eb478541527c32c5f6e, type: 3}
   critHitVfx: {fileID: 3902536924810696473, guid: ee97dfbf45164f0448412a6d600c3aa9, type: 3}
+  chillVfx: {r: 0, g: 1, b: 1, a: 1}
   attackAlert: {fileID: 1950996081}
 --- !u!114 &1115566691
 MonoBehaviour:
@@ -52190,7 +52210,7 @@ MonoBehaviour:
     armorReduction:
       baseValue: 0
     fireDamage:
-      baseValue: 100
+      baseValue: 1
     iceDamage:
       baseValue: 25
     lightningDamage:
@@ -52206,6 +52226,18 @@ MonoBehaviour:
       baseValue: 0
     lightningRes:
       baseValue: 0
+--- !u!114 &1115566692
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1115566683}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14519583c08c08d47a94a259c36cce7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Entity_StatusHandler
 --- !u!1 &1254307467
 GameObject:
   m_ObjectHideFlags: 0
@@ -52929,6 +52961,7 @@ MonoBehaviour:
   hitVfxColor: {r: 1, g: 1, b: 1, a: 1}
   hitVfx: {fileID: 0}
   critHitVfx: {fileID: 0}
+  chillVfx: {r: 0, g: 1, b: 1, a: 1}
 --- !u!1 &1675077390
 GameObject:
   m_ObjectHideFlags: 0
