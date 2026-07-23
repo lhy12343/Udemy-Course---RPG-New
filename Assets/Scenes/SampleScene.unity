@@ -708,6 +708,7 @@ MonoBehaviour:
   hitVfx: {fileID: 2681773570073219453, guid: 7472dce438092eb478541527c32c5f6e, type: 3}
   critHitVfx: {fileID: 3902536924810696473, guid: ee97dfbf45164f0448412a6d600c3aa9, type: 3}
   chillVfx: {r: 0, g: 1, b: 1, a: 1}
+  burnVfx: {r: 1, g: 0.25434318, b: 0.08018869, a: 1}
 --- !u!114 &310925594
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -753,7 +754,7 @@ MonoBehaviour:
       baseValue: 0
   offense:
     damage:
-      baseValue: 10
+      baseValue: 0
     critPower:
       baseValue: 250
     critChance:
@@ -761,9 +762,9 @@ MonoBehaviour:
     armorReduction:
       baseValue: 0
     fireDamage:
-      baseValue: 0
+      baseValue: 100
     iceDamage:
-      baseValue: 10
+      baseValue: 0
     lightningDamage:
       baseValue: 0
   defense:
@@ -52176,6 +52177,7 @@ MonoBehaviour:
   hitVfx: {fileID: 2681773570073219453, guid: 7472dce438092eb478541527c32c5f6e, type: 3}
   critHitVfx: {fileID: 3902536924810696473, guid: ee97dfbf45164f0448412a6d600c3aa9, type: 3}
   chillVfx: {r: 0, g: 1, b: 1, a: 1}
+  burnVfx: {r: 1, g: 0.25490198, b: 0.078431375, a: 1}
   attackAlert: {fileID: 1950996081}
 --- !u!114 &1115566691
 MonoBehaviour:
@@ -52962,6 +52964,7 @@ MonoBehaviour:
   hitVfx: {fileID: 0}
   critHitVfx: {fileID: 0}
   chillVfx: {r: 0, g: 1, b: 1, a: 1}
+  burnVfx: {r: 1, g: 0, b: 0, a: 1}
 --- !u!1 &1675077390
 GameObject:
   m_ObjectHideFlags: 0

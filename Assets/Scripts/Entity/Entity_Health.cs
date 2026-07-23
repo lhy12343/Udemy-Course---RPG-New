@@ -93,7 +93,7 @@ public class Entity_Health : MonoBehaviour, IDamgable
     /// <summary>
     /// 扣血，HP 归零时触发死亡
     /// </summary>
-    protected void ReduceHp(float damage)
+    public void ReduceHp(float damage)
     {
         entityVFX?.PlayOnDamageVfx();
         currentHp -= damage;

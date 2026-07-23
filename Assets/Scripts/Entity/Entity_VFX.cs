@@ -24,6 +24,7 @@ public class Entity_VFX : MonoBehaviour
 
     [Header("Ellement Colors")]
     [SerializeField] private Color chillVfx = Color.cyan;
+    [SerializeField] private Color burnVfx = Color.red;
     private Color originalHitVfxColor;
 
     private void Awake()
@@ -38,6 +39,9 @@ public class Entity_VFX : MonoBehaviour
     {
         if (element == ElementType.Ice)
             StartCoroutine(PlayStatusVfxCo(duration, chillVfx));
+
+        else if (element == ElementType.Fire)
+            StartCoroutine(PlayStatusVfxCo(duration, burnVfx));
     }
 
     private IEnumerator PlayStatusVfxCo(float duration, Color effectColor)

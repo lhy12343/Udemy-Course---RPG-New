@@ -5,23 +5,53 @@ public class Entity_StatusHandler : MonoBehaviour
 {
     private Entity entity;
     private Entity_VFX entityVfx;
-    private Entity_Stats stats;
+    private Entity_Stats entityStats;
+    private Entity_Health entityHealth;
     private ElementType currentEffect = ElementType.None;
 
 private void Awake()
     {
-        stats = GetComponent<Entity_Stats>();
         entity = GetComponent<Entity>();
+        entityHealth = GetComponent<Entity_Health>();
+        entityStats = GetComponent<Entity_Stats>();
         entityVfx = GetComponent<Entity_VFX>();
+    }
+
+    public void ApplyBurnEffect(float duration, float fireDamage)
+    {
+        float fireResistance = entityStats.GetElementalResistance(ElementType.Fire);
+        float finalDamage = fireDamage * (1 - fireResistance);
+
+        StartCoroutine(BurnEffectCo(duration, finalDamage));
+    }
+
+
+    private IEnumerator BurnEffectCo(float duration, float totalDamage)
+    {
+        currentEffect = ElementType.Fire;
+        entityVfx.PlayOnStatusVfx(duration, ElementType.Fire);
+
+        int ticksPerSecond = 2;
+        int tickCount = Mathf.RoundToInt(ticksPerSecond * duration);
+
+        float damagePerTick = totalDamage / tickCount;
+        float tickDuration = 1f / ticksPerSecond;
+
+        for (int i = 0; i < tickCount; i++)
+        {
+            entityHealth.ReduceHp(damagePerTick);
+            yield return new WaitForSeconds(tickDuration);
+        }
+
+        currentEffect = ElementType.None;
     }
 
     public void ApplyChilledEffect(float duration, float slowMultiplier)
     {
-        float iceResistance = stats.GetElementalResistance(ElementType.Ice);
-        float reducedDuration = duration * (1 - iceResistance);
+        float iceResistance = entityStats.GetElementalResistance(ElementType.Ice);
+        float finalDuration = duration * (1 - iceResistance);
 
-        StartCoroutine(ChilledEffectCo(reducedDuration,slowMultiplier));
-        Debug.Log("敌人被寒冰攻击减速了");
+        StartCoroutine(ChilledEffectCo(finalDuration,slowMultiplier));
     }
 
     private IEnumerator ChilledEffectCo(float duration, float slowMultiplier)

@@ -54,7 +54,7 @@ public class Entity_Combat : MonoBehaviour
         if (stats == null)
             return false;
 
-        float elementalDamage = stats.GetElementalDamage(out ElementType element);
+        float elementalDamage = stats.GetElementalDamage(out ElementType element, 0.6f);
         float damage = stats.GetPhysicalDamage(out bool isCrit);
         bool targetGotHit;
 
@@ -75,7 +75,7 @@ public class Entity_Combat : MonoBehaviour
         return true;
     }
 
-    public void ApplyStatusEffect(Transform target, ElementType element)
+    public void ApplyStatusEffect(Transform target, ElementType element, float scaleFactor = 1f)
     {
         Entity_StatusHandler statusHandler = target.GetComponent<Entity_StatusHandler>();
 
@@ -84,6 +84,12 @@ public class Entity_Combat : MonoBehaviour
 
         if (element == ElementType.Ice && statusHandler.CanBeApplied(ElementType.Ice))
             statusHandler.ApplyChilledEffect(defaultDuration, chillSlowMultiplier);
+
+        if (element == ElementType.Fire && statusHandler.CanBeApplied(ElementType.Fire))
+        {
+            float fireDamage = stats.offense.fireDamage.GetValue() * scaleFactor;
+            statusHandler.ApplyBurnEffect(defaultDuration, fireDamage);
+        }
     }
 
 

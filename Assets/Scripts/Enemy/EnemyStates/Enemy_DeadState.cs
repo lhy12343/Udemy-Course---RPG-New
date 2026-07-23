@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Enemy_DeadState : EnemyState
 {
@@ -17,5 +17,7 @@ public class Enemy_DeadState : EnemyState
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, 15); // 施加向上的力，模拟死亡时的弹跳效果
 
         stateMachine.SwitchOffStateMachine(); // 禁用状态机，防止状态切换
+
+        GameObject.Destroy(enemy.gameObject, 3f); // 3秒后销毁，给足时间飞出屏幕
     }
 }
