@@ -1,2 +1,12 @@
 fileFormatVersion: 2
 guid: 14519583c08c08d47a94a259c36cce7b
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - lighingStrikeVfx: {fileID: 786819630403943206, guid: a2878e1854bab3245afe185469d7961d, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -709,6 +709,7 @@ MonoBehaviour:
   critHitVfx: {fileID: 3902536924810696473, guid: ee97dfbf45164f0448412a6d600c3aa9, type: 3}
   chillVfx: {r: 0, g: 1, b: 1, a: 1}
   burnVfx: {r: 1, g: 0.25434318, b: 0.08018869, a: 1}
+  electrifyVfx: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!114 &310925594
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -728,6 +729,7 @@ MonoBehaviour:
     m_Bits: 256
   defaultDuration: 3
   chillSlowMultiplier: 0.5
+  electrifyChargeBuildUp: 0.4
   counterRecovery: 0.4
 --- !u!114 &310925595
 MonoBehaviour:
@@ -762,11 +764,11 @@ MonoBehaviour:
     armorReduction:
       baseValue: 0
     fireDamage:
-      baseValue: 100
+      baseValue: 0
     iceDamage:
       baseValue: 0
     lightningDamage:
-      baseValue: 0
+      baseValue: 50
   defense:
     armor:
       baseValue: 0
@@ -790,6 +792,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14519583c08c08d47a94a259c36cce7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity_StatusHandler
+  lighingStrikeVfx: {fileID: 786819630403943206, guid: a2878e1854bab3245afe185469d7961d, type: 3}
+  currentCharge: 0
+  maximumCharge: 1
 --- !u!1 &314531676
 GameObject:
   m_ObjectHideFlags: 0
@@ -52140,6 +52145,7 @@ MonoBehaviour:
     m_Bits: 128
   defaultDuration: 3
   chillSlowMultiplier: 0.5
+  electrifyChargeBuildUp: 0.4
 --- !u!114 &1115566689
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -52178,6 +52184,7 @@ MonoBehaviour:
   critHitVfx: {fileID: 3902536924810696473, guid: ee97dfbf45164f0448412a6d600c3aa9, type: 3}
   chillVfx: {r: 0, g: 1, b: 1, a: 1}
   burnVfx: {r: 1, g: 0.25490198, b: 0.078431375, a: 1}
+  electrifyVfx: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   attackAlert: {fileID: 1950996081}
 --- !u!114 &1115566691
 MonoBehaviour:
@@ -52212,11 +52219,11 @@ MonoBehaviour:
     armorReduction:
       baseValue: 0
     fireDamage:
-      baseValue: 1
+      baseValue: 0
     iceDamage:
-      baseValue: 25
+      baseValue: 0
     lightningDamage:
-      baseValue: 6
+      baseValue: 0
   defense:
     armor:
       baseValue: 0
@@ -52240,6 +52247,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14519583c08c08d47a94a259c36cce7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity_StatusHandler
+  lighingStrikeVfx: {fileID: 786819630403943206, guid: a2878e1854bab3245afe185469d7961d, type: 3}
+  currentCharge: 0
+  maximumCharge: 1
 --- !u!1 &1254307467
 GameObject:
   m_ObjectHideFlags: 0
@@ -52965,6 +52975,7 @@ MonoBehaviour:
   critHitVfx: {fileID: 0}
   chillVfx: {r: 0, g: 1, b: 1, a: 1}
   burnVfx: {r: 1, g: 0, b: 0, a: 1}
+  electrifyVfx: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!1 &1675077390
 GameObject:
   m_ObjectHideFlags: 0
