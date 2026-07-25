@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 /// <summary>
@@ -11,6 +10,7 @@ public abstract class EntityState
 
     protected Animator anim;
     protected Rigidbody2D rb;
+    protected Entity_Stats stats;
 
     protected float stateTimer; // 状态计时器
     protected bool triggerCalled; // 检测动画触发器
@@ -46,4 +46,11 @@ public abstract class EntityState
     {
 
     }
+
+    public void SyncAttackSpeed()
+    {
+        float attackSpeed = stats.offense.attackSpeed.GetValue();
+        anim.SetFloat("attackSpeedMultiplier", attackSpeed);
+    }
+
 }

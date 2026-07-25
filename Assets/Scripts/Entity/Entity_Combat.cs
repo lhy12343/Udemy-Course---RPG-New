@@ -9,7 +9,7 @@ public class Entity_Combat : MonoBehaviour
 {
 
     private Entity_VFX vfx;
-    private Entity_Stats stats;
+    private Entity_Stats entityStats;
 
     [Header("Target detection")]
     [SerializeField] private Transform targetCheck;
@@ -27,7 +27,7 @@ public class Entity_Combat : MonoBehaviour
     private void Awake()
     {
         vfx = GetComponent<Entity_VFX>();
-        stats = GetComponent<Entity_Stats>();
+        entityStats = GetComponent<Entity_Stats>();
     }
 
     public void PerformAttack()
@@ -55,11 +55,11 @@ public class Entity_Combat : MonoBehaviour
         if (damegable == null)
             return false;
 
-        if (stats == null)
+        if (entityStats == null)
             return false;
 
-        float elementalDamage = stats.GetElementalDamage(out ElementType element, 0.6f);
-        float damage = stats.GetPhysicalDamage(out bool isCrit);
+        float elementalDamage = entityStats.GetElementalDamage(out ElementType element, 0.6f);
+        float damage = entityStats.GetPhysicalDamage(out bool isCrit);
         bool targetGotHit;
 
         if (applyKnockback || damegable is not Entity_Health health)
@@ -92,14 +92,14 @@ public class Entity_Combat : MonoBehaviour
         if (element == ElementType.Fire && statusHandler.CanBeApplied(ElementType.Fire))
         {
             scaleFactor = fireScale; 
-            float fireDamage = stats.offense.fireDamage.GetValue() * scaleFactor;
+            float fireDamage = entityStats.offense.fireDamage.GetValue() * scaleFactor;
             statusHandler.ApplyBurnEffect(defaultDuration, fireDamage);
         }
 
         if (element == ElementType.Lightning && statusHandler.CanBeApplied(ElementType.Lightning))
         {
             scaleFactor = lightningScale; 
-            float lightningDamage = stats.offense.lightningDamage.GetValue() * scaleFactor;
+            float lightningDamage = entityStats.offense.lightningDamage.GetValue() * scaleFactor;
             statusHandler.ApplyElectrifyEffect(defaultDuration, lightningDamage,electrifyChargeBuildUp);
         }
     }
