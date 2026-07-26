@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
@@ -76,6 +76,7 @@ public class Entity_Health : MonoBehaviour, IDamgable
             TakeKnockback(damageDealer, physicalDamageTaken);
 
         ReduceHp(physicalDamageTaken + elementalDamageTaken);
+        Debug.Log($"{gameObject.name} 受到 {physicalDamageTaken} 点物理伤害");
         Debug.Log($"{gameObject.name} 受到 {elementalDamageTaken} 点{element}元素伤害");
 
         return true;

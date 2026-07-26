@@ -50,7 +50,7 @@ public class Entity_Stats : MonoBehaviour
     {
         float baseResistance = 0;
         float bonusResistance = major.intelligence.GetValue() * 0.5f; // 智力带来的额外抗性:每点智力增加0.5%
-    
+
 
         switch (element)
         {
@@ -58,7 +58,7 @@ public class Entity_Stats : MonoBehaviour
                 baseResistance = defense.fireRes.GetValue();
                 break;
             case ElementType.Ice:
-                baseResistance = defense.iceRes.GetValue();  
+                baseResistance = defense.iceRes.GetValue();
                 break;
             case ElementType.Lightning:
                 baseResistance = defense.lightningRes.GetValue();
@@ -137,5 +137,40 @@ public class Entity_Stats : MonoBehaviour
         float finalMaxHealth = baseMaxHealth + bonusMaxHealth;
 
         return finalMaxHealth;
+    }
+
+    public Stat GetStatByType(StatType type)
+    {
+        switch (type)
+        {
+            case StatType.MaxHealth: return resources.maxHealth;
+            case StatType.HealthRegen: return resources.healthRegen;
+
+            case StatType.Strength: return major.strength;
+            case StatType.Agility: return major.agility;
+            case StatType.Intelligence: return major.intelligence;
+            case StatType.Vitality: return major.vitality;
+
+            case StatType.AttackSpeed: return offense.attackSpeed;
+            case StatType.Damage: return offense.damage;
+            case StatType.CritChance: return offense.critChance;
+            case StatType.CritPower: return offense.critPower;
+            case StatType.ArmorReduction: return offense.armorReduction;
+
+            case StatType.FireDamage: return offense.fireDamage;
+            case StatType.IceDamage: return offense.iceDamage;
+            case StatType.LightningDamage: return offense.lightningDamage;
+
+            case StatType.Armor: return defense.armor;
+            case StatType.Evasion: return defense.evasion;
+
+            case StatType.FireResistance: return defense.fireRes;
+            case StatType.IceResistance: return defense.iceRes;
+            case StatType.LightningResistance: return defense.lightningRes;
+            
+            default:
+                Debug.LogWarning($"StatType {type} not implemented yet.");
+                return null;
+        }
     }
 }
