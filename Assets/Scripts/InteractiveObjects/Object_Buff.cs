@@ -42,6 +42,10 @@ public class Object_Buff : MonoBehaviour
             return;
 
         statsToModify = collision.GetComponent<Entity_Stats>();
+
+        if (statsToModify == null)
+            return;
+
         StartCoroutine(BuffCo(buffDuration));
     }
 
@@ -59,6 +63,9 @@ public class Object_Buff : MonoBehaviour
 
     private void ApplyBuff(bool apply)
     {
+        if (statsToModify == null)
+            return;
+
         foreach (var buff in buffs)
         {
             if (apply)

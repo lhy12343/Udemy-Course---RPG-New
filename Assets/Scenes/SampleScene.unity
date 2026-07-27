@@ -747,6 +747,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 807a0d1b532de6a4cb18c0956ca6ba58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity_Stats
+  defaultStatSetup: {fileID: 11400000, guid: 244c3fd20cea6b941a58cb70c81e3c9a, type: 2}
   resources:
     maxHealth:
       baseValue: 1000
@@ -52230,6 +52231,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 807a0d1b532de6a4cb18c0956ca6ba58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity_Stats
+  defaultStatSetup: {fileID: 11400000, guid: e52122105bdd97a47a1dd449ff877fae, type: 2}
   resources:
     maxHealth:
       baseValue: 1000
