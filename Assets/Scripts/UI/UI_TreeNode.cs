@@ -88,11 +88,13 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
     private void OnValidate()
     {
-        if (skillData == null)
+        if (skillData == null || skillIcon == null)
             return;
 
         SkillName = skillData.displayName;
         skillIcon.sprite = skillData.icon;
-        gameObject.name = "UI_TreeNode - " + skillData.displayName;
+        string targetName = "UI_TreeNode - " + skillData.displayName;
+        if (gameObject.name != targetName)
+            gameObject.name = targetName;
     }
 }
