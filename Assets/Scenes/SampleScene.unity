@@ -53362,7 +53362,6 @@ MonoBehaviour:
   skillData: {fileID: 11400000, guid: 0abe84c2deb21aa4f97eb3f13e05a077, type: 2}
   SkillName: "\u6CBB\u6108\u5149\u7075"
   skillIcon: {fileID: 600255313}
-  skillCost: 2
   lockedColorHex: '#9F9797'
 --- !u!1 &1289287493
 GameObject:
@@ -53788,7 +53787,6 @@ MonoBehaviour:
   skillData: {fileID: 11400000, guid: 1f8f3eb21e0918444967582b131ee6f9, type: 2}
   SkillName: "\u65F6\u95F4\u56DE\u54CD"
   skillIcon: {fileID: 1196496856}
-  skillCost: 1
   lockedColorHex: '#9F9797'
 --- !u!114 &1413806889
 MonoBehaviour:
@@ -54106,7 +54104,6 @@ MonoBehaviour:
   skillData: {fileID: 11400000, guid: 5d86080737ac47a4596f8807d775bea6, type: 2}
   SkillName: "\u6C38\u6052\u653B\u51FB"
   skillIcon: {fileID: 1149726441}
-  skillCost: 2
   lockedColorHex: '#9F9797'
 --- !u!1 &1749599898
 GameObject:
