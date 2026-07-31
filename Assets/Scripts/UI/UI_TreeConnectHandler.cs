@@ -11,21 +11,14 @@ public class UI_TreeConnectDetails
 
 public class UI_TreeConnectHandler : MonoBehaviour
 {
-    private RectTransform rect;
+    private RectTransform _rect;
+    private RectTransform rect => _rect ??= GetComponent<RectTransform>();
     [SerializeField] private UI_TreeConnectDetails[] connectionDetails;
     [SerializeField] private UI_TreeConnection[] connections;
 
-
-    private void Awake()
-    {
-        rect = GetComponent<RectTransform>();
-    }
-
+#if UNITY_EDITOR
     private void OnValidate()
     {
-        if (rect == null)
-            rect = GetComponent<RectTransform>();
-
         if (connectionDetails == null || connections == null)
             return;
 
@@ -35,23 +28,36 @@ public class UI_TreeConnectHandler : MonoBehaviour
             return;
         }
 
-        UpdateConnections();
+        // OnValidate 期间不设 sizeDelta（会触发 SendMessage 警告），
+        // 位置/旋转/激活状态立即更新，sizeDelta 延迟到下一帧。
+        UpdateConnections(setSizeDelta: false);
+
+        UnityEditor.EditorApplication.delayCall -= ApplyPendingLengths;
+        UnityEditor.EditorApplication.delayCall += ApplyPendingLengths;
     }
 
-    private void UpdateConnections()
+    private void ApplyPendingLengths()
+    {
+        if (this == null || connections == null) return;
+        foreach (var conn in connections)
+            conn?.ApplyPendingLength();
+    }
+#endif
+
+    private void UpdateConnections(bool setSizeDelta = true)
     {
         for (int i = 0; i < connectionDetails.Length; i++)
         {
             var detail = connectionDetails[i];
             var connection = connections[i];
 
-            connection.DirectConnection(detail.direction, detail.length);
+            connection.DirectConnection(detail.direction, detail.length, setSizeDelta);
 
             if (detail.childNode == null)
                 continue;
 
             Vector2 targetPosition = connection.GetConnectionPoint(rect);
-            detail.childNode.SetPosition(targetPosition);
+            detail.childNode?.SetPosition(targetPosition);
         }
     }
 

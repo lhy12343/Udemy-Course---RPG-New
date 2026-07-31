@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: Skill data - Healing wisp
   m_EditorClassIdentifier: Assembly-CSharp::Skill_DataSo
   cost: 2
-  displayName: Healing wisp
-  description: When time echo is killed by enemy, it releases a healingwisp that
-    moves toward you and heals you on contact.
+  displayName: 治愈光灵
+  description: 当时间回响被敌人击杀时，会释放一只治愈光灵向你移动，接触后恢复你的生命值。
   icon: {fileID: -1060776465, guid: c197eab05aa854e4c8b156969bdfad76, type: 3}

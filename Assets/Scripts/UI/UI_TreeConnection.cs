@@ -6,7 +6,9 @@ public class UI_TreeConnection : MonoBehaviour
     [SerializeField] private RectTransform connectionLength;
     [SerializeField] private RectTransform childNodeConnectPoint;
 
-    public void DirectConnection(NodeDirectionType direction, float length)
+    private float _pendingLength = -1f;
+
+    public void DirectConnection(NodeDirectionType direction, float length, bool setSizeDelta = true)
     {
         bool shouldBeActive = direction != NodeDirectionType.None;
         rotationPoint.gameObject.SetActive(shouldBeActive);
@@ -15,7 +17,21 @@ public class UI_TreeConnection : MonoBehaviour
         float angle = GetDirectionAngle(direction);
 
         rotationPoint.localRotation = Quaternion.Euler(0f, 0f, angle);
-        connectionLength.sizeDelta = new Vector2(finalLength, connectionLength.sizeDelta.y);
+
+        if (setSizeDelta)
+            connectionLength.sizeDelta = new Vector2(finalLength, connectionLength.sizeDelta.y);
+        else
+            _pendingLength = finalLength;
+    }
+
+    /// <summary> 应用延迟设置的线长（在 delayCall 中调用，避免 OnValidate 期间触发 SendMessage） </summary>
+    public void ApplyPendingLength()
+    {
+        if (_pendingLength >= 0f)
+        {
+            connectionLength.sizeDelta = new Vector2(_pendingLength, connectionLength.sizeDelta.y);
+            _pendingLength = -1f;
+        }
     }
 
     public Vector2 GetConnectionPoint(RectTransform rect)

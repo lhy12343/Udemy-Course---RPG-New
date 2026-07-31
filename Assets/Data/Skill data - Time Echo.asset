@@ -10,11 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9488fab35050bb74798fac66beaf6ac8, type: 3}
-  m_Name: Skill data - Time Echo
+  m_Name: Skill data - Time echo
   m_EditorClassIdentifier: Assembly-CSharp::Skill_DataSo
   cost: 1
-  displayName: Time Echo
-  description: 'Create a time echo of yourself.
-
-    The echo will distracts enemies.'
+  displayName: 时间回响
+  description: '创造一个你的时间回响。回响会吸引敌人的注意力。'
   icon: {fileID: -508268336, guid: c197eab05aa854e4c8b156969bdfad76, type: 3}
