@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class UI_TreeConnection : MonoBehaviour
 {
@@ -8,7 +9,19 @@ public class UI_TreeConnection : MonoBehaviour
 
     private float _pendingLength = -1f;
 
-    public void DirectConnection(NodeDirectionType direction, float length, bool setSizeDelta = true)
+    private void Awake()
+    {
+        // ChildNodeConnectionPoint 仅用于编辑器中标记连接点位置，
+        // 运行时禁用其 Image，避免红色方块覆盖子节点
+        if (childNodeConnectPoint != null)
+        {
+            var img = childNodeConnectPoint.GetComponent<Image>();
+            if (img != null)
+                img.enabled = false;
+        }
+    }
+
+    public void DirectConnection(NodeDirectionType direction, float length,float offset, bool setSizeDelta = true)
     {
         bool shouldBeActive = direction != NodeDirectionType.None;
         rotationPoint.gameObject.SetActive(shouldBeActive);
@@ -16,7 +29,7 @@ public class UI_TreeConnection : MonoBehaviour
         float finalLength = shouldBeActive ? length : 0f;
         float angle = GetDirectionAngle(direction);
 
-        rotationPoint.localRotation = Quaternion.Euler(0f, 0f, angle);
+        rotationPoint.localRotation = Quaternion.Euler(0f, 0f, angle + offset);
 
         if (setSizeDelta)
             connectionLength.sizeDelta = new Vector2(finalLength, connectionLength.sizeDelta.y);
@@ -33,6 +46,8 @@ public class UI_TreeConnection : MonoBehaviour
             _pendingLength = -1f;
         }
     }
+
+    public Image GetConnectionImage() => connectionLength.GetComponent<Image>();
 
     public Vector2 GetConnectionPoint(RectTransform rect)
     {

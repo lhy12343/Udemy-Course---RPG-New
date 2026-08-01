@@ -1,9 +1,11 @@
+using System.Collections;
 using System.Text;
 using TMPro;
 using UnityEngine;
 
 public class UI_SkillToolTip : UI_ToolTip
 {
+    private UI ui;
     private UI_SkillTree skillTree;
 
     [SerializeField] private TextMeshProUGUI skillName;
@@ -17,10 +19,13 @@ public class UI_SkillToolTip : UI_ToolTip
     [SerializeField] private Color exampleColor;
     [SerializeField] private string lockedSkillText = "你选择了另一条道路, 你无法解锁这条技能.";
 
+    private Coroutine textEffectCo;
+
     protected override void Awake()
     {
         base.Awake();
-        skillTree = GetComponentInParent<UI_SkillTree>();
+        ui = GetComponentInParent<UI>();
+        skillTree = ui.GetComponentInChildren<UI_SkillTree>(true);
     }
 
 
@@ -37,10 +42,30 @@ public class UI_SkillToolTip : UI_ToolTip
         skillName.text = node.skillData.displayName;
         skillDescription.text = node.skillData.description;
 
-        string skillLockedText = $"<color={importantInfoHex}>{lockedSkillText}</color>";
+        string skillLockedText = GetColoredText(importantInfoHex, lockedSkillText);
         string requirements = node.isLocked ? skillLockedText : GetRequirements(node.skillData.cost, node.neededNodes, node.conflictNodes);
 
         skillRequirements.text = requirements;
+    }
+
+    public void LockedSkillEffect()
+    {
+        if (textEffectCo != null)
+        StopCoroutine(textEffectCo);
+
+        textEffectCo = StartCoroutine(TextBlinkEffectCo(skillRequirements, 0.15f, 3));
+    }
+
+    private IEnumerator TextBlinkEffectCo(TextMeshProUGUI text, float blinkInterval, int blinkCount)
+    {
+        for (int i = 0; i < blinkCount; i++)
+        {
+            text.text = GetColoredText(notMetConditionHex, lockedSkillText);
+            yield return new WaitForSeconds(blinkInterval);
+
+            text.text = GetColoredText(importantInfoHex, lockedSkillText);
+            yield return new WaitForSeconds(blinkInterval);
+        }
     }
 
     private string GetRequirements(int skillCost, UI_TreeNode[] neededNodes, UI_TreeNode[] conflictNodes)
@@ -50,26 +75,34 @@ public class UI_SkillToolTip : UI_ToolTip
         sb.AppendLine("需求：");
 
         string costColor = skillTree.EnoughSkillPoints(skillCost) ? metConditionHex : notMetConditionHex;
+        string costText = $"- {skillCost} 技能点";
+        string finalCostText = GetColoredText(costColor, costText);
 
-        sb.AppendLine($"<color={costColor}>- {skillCost} 技能点 </color>");
+        sb.AppendLine(finalCostText);
 
         foreach (var node in neededNodes)
         {
             string nodeColor = node.isUnlocked ? metConditionHex : notMetConditionHex;
-            sb.AppendLine($"<color={nodeColor}>- {node.skillData.displayName} </color>");
+            string nodeText = $"- {node.skillData.displayName}";
+            string finalNodeText = GetColoredText(nodeColor, nodeText);
+
+            sb.AppendLine(finalNodeText);
         }
 
         if (conflictNodes.Length <= 0)
             return sb.ToString();
 
         sb.AppendLine(); // 间距
-        sb.AppendLine($"<color={importantInfoHex}>互斥:  </color>");
+        sb.AppendLine(GetColoredText(importantInfoHex, "互斥："));
 
         foreach (var node in conflictNodes)
         {
-            sb.AppendLine($"<color={importantInfoHex}>- {node.skillData.displayName} </color>");
+            string nodeText = $"- {node.skillData.displayName}";
+            string finalNodeText = GetColoredText(importantInfoHex, nodeText);
+            sb.AppendLine(finalNodeText);
         }
 
         return sb.ToString(); // 返回最终结果
     }
+
 }

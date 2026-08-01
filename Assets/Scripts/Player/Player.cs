@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// 玩家控制器，继承 Entity，初始化所有玩家状态和输入
@@ -11,6 +12,8 @@ public class Player : Entity
     /// 玩家死亡通知。其他对象可订阅该事件，在玩家死亡时停止与玩家相关的行为。
     /// </summary>
     public static event Action OnPlayerDeath;
+
+    private UI ui;
     public PlayerInputSet input { get; private set; }
 
     public Player_IdleState idleState { get; private set; }
@@ -50,6 +53,8 @@ public class Player : Entity
     protected override void Awake()
     {
         base.Awake();
+
+        ui = FindAnyObjectByType<UI>();
         input = new PlayerInputSet();
 
         idleState = new Player_IdleState(this, stateMachine, "idle");
@@ -135,13 +140,21 @@ public class Player : Entity
     private void OnEnable()
     {
         input.Enable();
-        input.Player.Movement.performed += ctx => moveInput = ctx.ReadValue<Vector2>();
-        input.Player.Movement.canceled += ctx => moveInput = Vector2.zero;
+        input.Player.Movement.performed += OnMovementPerformed;
+        input.Player.Movement.canceled += OnMovementCanceled;
+        input.Player.ToggleSkillTreeUI.performed += OnToggleSkillTreeUI;
     }
 
     private void OnDisable()
     {
         input.Disable();
+        input.Player.Movement.performed -= OnMovementPerformed;
+        input.Player.Movement.canceled -= OnMovementCanceled;
+        input.Player.ToggleSkillTreeUI.performed -= OnToggleSkillTreeUI;
     }
+
+    private void OnMovementPerformed(InputAction.CallbackContext ctx) => moveInput = ctx.ReadValue<Vector2>();
+    private void OnMovementCanceled(InputAction.CallbackContext ctx) => moveInput = Vector2.zero;
+    private void OnToggleSkillTreeUI(InputAction.CallbackContext ctx) => ui.ToggleSkillTreeUI();
 
 }

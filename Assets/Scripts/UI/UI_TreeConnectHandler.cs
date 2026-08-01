@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 using System;
 
 [Serializable]
@@ -7,14 +8,26 @@ public class UI_TreeConnectDetails
     public UI_TreeConnectHandler childNode;
     public NodeDirectionType direction;
     [Range(100f, 350f)] public float length;
+    [Range(-50f, 50f)] public float rotation;
 }
 
 public class UI_TreeConnectHandler : MonoBehaviour
 {
     private RectTransform _rect;
-    private RectTransform rect => _rect ??= GetComponent<RectTransform>();
+    private RectTransform rect
+    {
+        get
+        {
+            if (_rect == null)
+                _rect = GetComponent<RectTransform>();
+            return _rect;
+        }
+    }
     [SerializeField] private UI_TreeConnectDetails[] connectionDetails;
     [SerializeField] private UI_TreeConnection[] connections;
+
+    private Image connectionImage;
+    private Color originalColor;
 
 #if UNITY_EDITOR
     private void OnValidate()
@@ -38,27 +51,68 @@ public class UI_TreeConnectHandler : MonoBehaviour
 
     private void ApplyPendingLengths()
     {
-        if (this == null || connections == null) return;
-        foreach (var conn in connections)
-            conn?.ApplyPendingLength();
+        if (this == null || connections == null || connectionDetails == null) return;
+
+        for (int i = 0; i < connections.Length; i++)
+            connections[i]?.ApplyPendingLength();
+
+        // sizeDelta 已应用，childNodeConnectPoint 已到新位置，重新定位子节点
+        for (int i = 0; i < connectionDetails.Length; i++)
+        {
+            if (connectionDetails[i].childNode == null) continue;
+            Vector2 pos = connections[i].GetConnectionPoint(rect);
+            connectionDetails[i].childNode.SetPosition(pos);
+            connectionDetails[i].childNode.transform.SetAsLastSibling();
+        }
     }
 #endif
 
-    private void UpdateConnections(bool setSizeDelta = true)
+    public void UpdateConnections(bool setSizeDelta = true)
     {
         for (int i = 0; i < connectionDetails.Length; i++)
         {
             var detail = connectionDetails[i];
             var connection = connections[i];
 
-            connection.DirectConnection(detail.direction, detail.length, setSizeDelta);
+            connection.DirectConnection(detail.direction, detail.length, detail.rotation, setSizeDelta);
 
             if (detail.childNode == null)
                 continue;
 
             Vector2 targetPosition = connection.GetConnectionPoint(rect);
-            detail.childNode?.SetPosition(targetPosition);
+            Image connectionImage = connection.GetConnectionImage();
+
+            detail.childNode.SetPosition(targetPosition);
+            detail.childNode.SetConnectionImage(connectionImage);
+            if (setSizeDelta)
+                detail.childNode.transform.SetAsLastSibling();
         }
+    }
+
+    public void UpdateAllConnections()
+    {
+        UpdateConnections();
+
+        foreach (var node in connectionDetails)
+        {
+            if (node.childNode == null) continue;
+            node.childNode?.UpdateConnections();
+        }
+    }
+
+
+    public void UnlockConnectionImage(bool unlocked)
+    {
+        if (connectionImage == null)
+            return;
+
+        connectionImage.color = unlocked ? Color.white : originalColor;
+    }
+
+    public void SetConnectionImage(Image image)
+    {
+        connectionImage = image;
+        originalColor = image.color;
     }
 
     public void SetPosition(Vector2 position) => rect.anchoredPosition = position;
