@@ -56,13 +56,14 @@ public class UI_TreeConnectHandler : MonoBehaviour
         for (int i = 0; i < connections.Length; i++)
             connections[i]?.ApplyPendingLength();
 
-        // sizeDelta 已应用，childNodeConnectPoint 已到新位置，重新定位子节点
+        // sizeDelta 已应用，childNodeConnectPoint 已到新位置，重新定位子节点。
+        // 不在此 SetAsLastSibling：局部调整会把孙节点挤到前面，打乱整树渲染顺序，
+        // 层级统一交由 UpdateAllConnections 递归处理。
         for (int i = 0; i < connectionDetails.Length; i++)
         {
             if (connectionDetails[i].childNode == null) continue;
             Vector2 pos = connections[i].GetConnectionPoint(rect);
             connectionDetails[i].childNode.SetPosition(pos);
-            connectionDetails[i].childNode.transform.SetAsLastSibling();
         }
     }
 #endif
@@ -96,7 +97,7 @@ public class UI_TreeConnectHandler : MonoBehaviour
         foreach (var node in connectionDetails)
         {
             if (node.childNode == null) continue;
-            node.childNode?.UpdateConnections();
+            node.childNode?.UpdateAllConnections();
         }
     }
 

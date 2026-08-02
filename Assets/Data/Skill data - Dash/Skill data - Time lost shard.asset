@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9488fab35050bb74798fac66beaf6ac8, type: 3}
+  m_Name: Skill data - Time lost shard
+  m_EditorClassIdentifier: Assembly-CSharp::Skill_DataSo
+  cost: 2
+  skillType: 0
+  upgradeType: 3
+  displayName: "\u5931\u843D\u65F6\u95F4\u788E\u7247"
+  description: "\u51B2\u523A\u524D\u5728\u8D77\u70B9\u751F\u6210\u4E00\u4E2A\u65F6\u95F4\u788E\u7247\u3002\uFF08\u7EE7\u627F\u65F6\u95F4\u788E\u7247\u80FD\u529B\u7684\u6240\u6709\u5347\u7EA7\uFF09"
+  icon: {fileID: 1454480424, guid: c197eab05aa854e4c8b156969bdfad76, type: 3}

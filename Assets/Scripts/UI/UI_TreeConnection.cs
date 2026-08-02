@@ -11,8 +11,13 @@ public class UI_TreeConnection : MonoBehaviour
 
     private void Awake()
     {
+        DisableConnectPointImage();
+    }
+
+    private void DisableConnectPointImage()
+    {
         // ChildNodeConnectionPoint 仅用于编辑器中标记连接点位置，
-        // 运行时禁用其 Image，避免红色方块覆盖子节点
+        // 禁用其 Image，避免红色方块覆盖子节点
         if (childNodeConnectPoint != null)
         {
             var img = childNodeConnectPoint.GetComponent<Image>();
@@ -25,6 +30,8 @@ public class UI_TreeConnection : MonoBehaviour
     {
         bool shouldBeActive = direction != NodeDirectionType.None;
         rotationPoint.gameObject.SetActive(shouldBeActive);
+
+        DisableConnectPointImage();
 
         float finalLength = shouldBeActive ? length : 0f;
         float angle = GetDirectionAngle(direction);

@@ -36,12 +36,18 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
     public void Refund()
     {
+        if (skillData == null) return;
+
         isUnlocked = false;
         isLocked = false;
         UpdateIconColor(GetColorByHex(lockedColorHex));
 
         skillTree.AddSkillPoints(skillData.cost);
         connectHandler.UnlockConnectionImage(false);
+
+        var skill = skillTree.skillManager.GetSkillByType(skillData.skillType);
+        if (skill != null)
+            skill.ResetSkillUpgrade();
     }
 
     private void Unlock()
@@ -52,6 +58,10 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
         skillTree.RemoveSkillPoints(skillData.cost);
         connectHandler.UnlockConnectionImage(true);
+
+        var skill = skillTree.skillManager.GetSkillByType(skillData.skillType);
+        if (skill != null)
+            skill.SetSkillUpgrade(skillData.upgradeType);
 
     }
 
@@ -109,17 +119,20 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     {
         ui.skillToolTip.ShowToolTip(true, rect, this);
 
-        if (isUnlocked == false || isLocked == false)
-            ToggleNodeHighlight(true);
+        if (CanBeUnlocked() == false)
+            return;
 
+        ToggleNodeHighlight(true);
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
         ui.skillToolTip.ShowToolTip(false, rect);
 
-        if (isUnlocked == false || isLocked == false)
-            ToggleNodeHighlight(false);
+        if (CanBeUnlocked() == false)
+            return;
+
+        ToggleNodeHighlight(false);
     }
 
     private void ToggleNodeHighlight(bool highlight)
@@ -145,7 +158,7 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         if (isUnlocked)
             UpdateIconColor(Color.white);
     }
-    
+
     private void OnValidate()
     {
         if (skillData == null || skillIcon == null)

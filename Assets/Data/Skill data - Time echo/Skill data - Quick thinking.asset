@@ -10,9 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9488fab35050bb74798fac66beaf6ac8, type: 3}
-  m_Name: Skill data - Cleanse
+  m_Name: Skill data - Quick thinking
   m_EditorClassIdentifier: Assembly-CSharp::Skill_DataSo
   cost: 3
-  displayName: "\u51C0\u5316"
-  description: "\u6CBB\u6108\u5149\u7075\u4F7F\u8D1F\u9762\u72B6\u6001\u6301\u7EED\u65F6\u95F4\u51CF\u5C111\u79D2\u3002"
-  icon: {fileID: -377038068, guid: c197eab05aa854e4c8b156969bdfad76, type: 3}
+  skillType: 1
+  upgradeType: 0
+  displayName: "\u5FEB\u901F\u601D\u8003"
+  description: "\u6CBB\u6108\u5149\u7075\u4F7F\u5176\u4ED6\u6280\u80FD\u51B7\u5374\u72B6\u6001\u65F6\u95F4\u51CF\u5C111\u79D2\u3002"
+  icon: {fileID: -339676018, guid: c197eab05aa854e4c8b156969bdfad76, type: 3}
