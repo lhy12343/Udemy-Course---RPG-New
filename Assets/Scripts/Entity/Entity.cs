@@ -20,6 +20,9 @@ public class Entity : MonoBehaviour
     // 朝向符号：1=右，-1=左，供射线检测和位移计算使用
     public int facingDir { get; private set; } = 1;
 
+    // 无敌标志：为 true 时免疫一切伤害（冲刺、反击等状态使用）
+    public bool isInvincible { get; set; }
+
     [Header("Collision detection")]
     [SerializeField] protected LayerMask whatIsGround;
     [SerializeField] private float groundCheckDistance;

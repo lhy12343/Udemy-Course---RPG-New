@@ -1426,10 +1426,10 @@ GameObject:
   - component: {fileID: 310925590}
   - component: {fileID: 310925594}
   - component: {fileID: 310925592}
-  - component: {fileID: 310925593}
   - component: {fileID: 310925595}
   - component: {fileID: 310925596}
   - component: {fileID: 310925597}
+  - component: {fileID: 310925598}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -1450,11 +1450,11 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 602182499}
   - {fileID: 1948436305}
   - {fileID: 1289287494}
   - {fileID: 847885014}
   - {fileID: 1054797157}
+  - {fileID: 602182499}
   - {fileID: 120850686}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1577,26 +1577,6 @@ MonoBehaviour:
   knockbackDuration: 0.2
   heavyKnockbackDuration: 0.5
   heavyDamageThreshold: 0.3
---- !u!114 &310925593
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 310925586}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1be606209d4c1224d84a787f394a7554, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Entity_VFX
-  onDamageMaterial: {fileID: 2100000, guid: 279fd9a9dc354cd4eb51724e42f8a7d6, type: 2}
-  onDamageVfxDuration: 0.15
-  hitVfxColor: {r: 1, g: 1, b: 1, a: 1}
-  hitVfx: {fileID: 2681773570073219453, guid: 7472dce438092eb478541527c32c5f6e, type: 3}
-  critHitVfx: {fileID: 3902536924810696473, guid: ee97dfbf45164f0448412a6d600c3aa9, type: 3}
-  chillVfx: {r: 0, g: 1, b: 1, a: 1}
-  burnVfx: {r: 1, g: 0.25434318, b: 0.08018869, a: 1}
-  electrifyVfx: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!114 &310925594
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1721,6 +1701,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93cc9d0e7ffbed644b95545cf2b40f45, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player_SkillManager
+--- !u!114 &310925598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 310925586}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52c6d4bda4e83d54ca9168e6020d215a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player_VFX
+  onDamageMaterial: {fileID: 2100000, guid: 279fd9a9dc354cd4eb51724e42f8a7d6, type: 2}
+  onDamageVfxDuration: 0.15
+  hitVfxColor: {r: 1, g: 1, b: 1, a: 1}
+  hitVfx: {fileID: 2681773570073219453, guid: 7472dce438092eb478541527c32c5f6e, type: 3}
+  critHitVfx: {fileID: 3902536924810696473, guid: ee97dfbf45164f0448412a6d600c3aa9, type: 3}
+  chillVfx: {r: 0, g: 1, b: 1, a: 1}
+  burnVfx: {r: 1, g: 0.25434318, b: 0.08018869, a: 1}
+  electrifyVfx: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  imageEchoInterval: 0.08
+  imageEchoPrefab: {fileID: 7228132048436195823, guid: 866c3eefc79e8af448106f1843bb6aca, type: 3}
 --- !u!1 &314531676
 GameObject:
   m_ObjectHideFlags: 0
@@ -59716,7 +59718,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 155.56354, y: 67.59771}
+  m_AnchoredPosition: {x: 155.56348, y: 67.597694}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2066638773

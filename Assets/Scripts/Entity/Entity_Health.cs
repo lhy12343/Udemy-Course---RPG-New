@@ -57,6 +57,9 @@ public class Entity_Health : MonoBehaviour, IDamgable
         if (isDead)
             return false;
 
+        if (entity.isInvincible)
+            return false;
+
         if (AttackEvaded())
         {
             Debug.Log($"{gameObject.name} 闪避了攻击!");

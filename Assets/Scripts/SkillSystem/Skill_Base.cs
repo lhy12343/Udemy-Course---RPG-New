@@ -8,19 +8,26 @@ public class Skill_Base : MonoBehaviour
     [SerializeField] private float cooldown;
     private float lastTimeUsed;
     private SkillUpgradeType defaultUpgradeType;
+    private float defaultCooldown;
 
     protected virtual void Awake()
     {
         defaultUpgradeType = upgradeType;
+        defaultCooldown = cooldown;
         lastTimeUsed -= cooldown;
     }
 
-    public void SetSkillUpgrade(SkillUpgradeType upgrade)
+    public void SetSkillUpgrade(UpgradeData upgrade)
     {
-        upgradeType = upgrade;
+        upgradeType = upgrade.upgradeType;
+        cooldown = upgrade.cooldown;
     }
 
-    public void ResetSkillUpgrade() => upgradeType = defaultUpgradeType;
+    public void ResetSkillUpgrade()
+    {
+        upgradeType = defaultUpgradeType;
+        cooldown = defaultCooldown;
+    }
 
     public bool CanUseSkill()
     {
@@ -32,6 +39,8 @@ public class Skill_Base : MonoBehaviour
 
         return true;
     }
+
+    protected bool Unlocked(SkillUpgradeType upgradeToCheck) => upgradeType == upgradeToCheck;
 
     private bool OnCooldown() => Time.time < lastTimeUsed + cooldown;
     public void SetSkillOnCooldown() => lastTimeUsed = Time.time;

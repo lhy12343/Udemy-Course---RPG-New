@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Skill_DataSo
   cost: 0
   skillType: 0
-  upgradeType: 0
+  upgradeData:
+    upgradeType: 0
+    cooldown: 3
   displayName: "\u5FEB\u901F\u51B2\u523A"
   description: "\u51B2\u523A\u8EB2\u907F\u653B\u51FB\uFF0C\u51B2\u523A\u671F\u95F4\u4E0D\u53D7\u4F24\u5BB3\u3002"
   icon: {fileID: 1953444317, guid: c197eab05aa854e4c8b156969bdfad76, type: 3}

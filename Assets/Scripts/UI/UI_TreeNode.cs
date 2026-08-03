@@ -61,7 +61,7 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
         var skill = skillTree.skillManager.GetSkillByType(skillData.skillType);
         if (skill != null)
-            skill.SetSkillUpgrade(skillData.upgradeType);
+            skill.SetSkillUpgrade(skillData.upgradeData);
 
     }
 
