@@ -150,7 +150,9 @@ public class Player : Entity
         input.Enable();
         input.Player.Movement.performed += OnMovementPerformed;
         input.Player.Movement.canceled += OnMovementCanceled;
+
         input.Player.ToggleSkillTreeUI.performed += OnToggleSkillTreeUI;
+        input.Player.Spell.performed += OnSpellPerformed;
     }
 
     private void OnDisable()
@@ -159,10 +161,12 @@ public class Player : Entity
         input.Player.Movement.performed -= OnMovementPerformed;
         input.Player.Movement.canceled -= OnMovementCanceled;
         input.Player.ToggleSkillTreeUI.performed -= OnToggleSkillTreeUI;
+        input.Player.Spell.performed -= OnSpellPerformed;
     }
 
     private void OnMovementPerformed(InputAction.CallbackContext ctx) => moveInput = ctx.ReadValue<Vector2>();
     private void OnMovementCanceled(InputAction.CallbackContext ctx) => moveInput = Vector2.zero;
     private void OnToggleSkillTreeUI(InputAction.CallbackContext ctx) => ui.ToggleSkillTreeUI();
+    private void OnSpellPerformed(InputAction.CallbackContext ctx) => skillManager.shard.CreateShard();
 
 }
