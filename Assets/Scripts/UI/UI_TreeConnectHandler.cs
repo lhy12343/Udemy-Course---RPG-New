@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System;
+using System.Collections.Generic;
 
 [Serializable]
 public class UI_TreeConnectDetails
@@ -30,24 +31,7 @@ public class UI_TreeConnectHandler : MonoBehaviour
     private Color originalColor;
 
 #if UNITY_EDITOR
-    private void OnValidate()
-    {
-        if (connectionDetails == null || connections == null)
-            return;
 
-        if (connectionDetails.Length != connections.Length)
-        {
-            Debug.Log("细节的数量应与连接数量相同. -" + gameObject.name);
-            return;
-        }
-
-        // OnValidate 期间不设 sizeDelta（会触发 SendMessage 警告），
-        // 位置/旋转/激活状态立即更新，sizeDelta 延迟到下一帧。
-        UpdateConnections(setSizeDelta: false);
-
-        UnityEditor.EditorApplication.delayCall -= ApplyPendingLengths;
-        UnityEditor.EditorApplication.delayCall += ApplyPendingLengths;
-    }
 
     private void ApplyPendingLengths()
     {
@@ -67,6 +51,23 @@ public class UI_TreeConnectHandler : MonoBehaviour
         }
     }
 #endif
+
+    public UI_TreeNode[] GetChildNodes()
+    {
+        List<UI_TreeNode> childrenToReturn = new List<UI_TreeNode>();
+
+        foreach (var node in connectionDetails)
+        {
+            if (node.childNode != null)
+            {
+                var treeNode = node.childNode.GetComponent<UI_TreeNode>();
+                if (treeNode != null)
+                    childrenToReturn.Add(treeNode);
+            }
+        }
+
+        return childrenToReturn.ToArray();
+    }
 
     public void UpdateConnections(bool setSizeDelta = true)
     {
@@ -97,7 +98,7 @@ public class UI_TreeConnectHandler : MonoBehaviour
         foreach (var node in connectionDetails)
         {
             if (node.childNode == null) continue;
-            node.childNode?.UpdateAllConnections();
+            node.childNode.UpdateAllConnections();
         }
     }
 
@@ -117,4 +118,25 @@ public class UI_TreeConnectHandler : MonoBehaviour
     }
 
     public void SetPosition(Vector2 position) => rect.anchoredPosition = position;
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        if (connectionDetails == null || connections == null)
+            return;
+
+        if (connectionDetails.Length != connections.Length)
+        {
+            Debug.Log("细节的数量应与连接数量相同. -" + gameObject.name);
+            return;
+        }
+
+        // OnValidate 期间不设 sizeDelta（会触发 SendMessage 警告），
+        // 位置/旋转/激活状态立即更新，sizeDelta 延迟到下一帧。
+        UpdateConnections(setSizeDelta: false);
+
+        UnityEditor.EditorApplication.delayCall -= ApplyPendingLengths;
+        UnityEditor.EditorApplication.delayCall += ApplyPendingLengths;
+    }
+#endif
 }

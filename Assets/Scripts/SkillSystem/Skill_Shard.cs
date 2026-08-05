@@ -9,6 +9,9 @@ public class Skill_Shard : Skill_Base
     {
         if (CanUseSkill() == false)
             return;
+            
+        if (upgradeType == SkillUpgradeType.None)
+            return;
 
         SetSkillOnCooldown();
         GameObject shard = Instantiate(shardPrefab, transform.position, Quaternion.identity);

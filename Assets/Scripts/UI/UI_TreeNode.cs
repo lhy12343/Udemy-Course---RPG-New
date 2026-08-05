@@ -16,7 +16,7 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     public bool isLocked;
 
     [Header("Skill details")]
-    public Skill_DataSo skillData;
+    public Skill_DataSO skillData;
     [SerializeField] private string SkillName;
     [SerializeField] private Image skillIcon;
     [SerializeField] private string lockedColorHex = "#9F9797";
@@ -32,8 +32,16 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         connectHandler = GetComponent<UI_TreeConnectHandler>();
 
         UpdateIconColor(GetColorByHex(lockedColorHex));
+
     }
 
+    private void Start()
+    {
+        if (skillData == null) return;
+        if (skillData.unlockedByDefault)
+            Unlock();
+
+    }
     public void Refund()
     {
         if (skillData == null) return;
@@ -92,8 +100,16 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     {
         foreach (var node in conflictNodes)
         {
-            node.isLocked = true;
+            node.LockChildNodes();
         }
+    }
+
+    public void LockChildNodes()
+    {
+        isLocked = true;
+
+        foreach (var node in connectHandler.GetChildNodes())
+            node.LockChildNodes();
     }
 
     private void UpdateIconColor(Color color)

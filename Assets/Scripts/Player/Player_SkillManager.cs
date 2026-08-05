@@ -15,9 +15,9 @@ public class Player_SkillManager : MonoBehaviour
     {
         switch (type)
         {
-            case SkillType.Dash:
-                return dash;
-                
+            case SkillType.Dash: return dash;
+            case SkillType.TimeShard: return shard;
+
             default:
                 Debug.Log($"技能类型{type}尚未实现。");
                 return null;
