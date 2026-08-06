@@ -2,6 +2,8 @@ using UnityEngine;
 
 public enum SkillUpgradeType
 {
+    None,
+    
     // ----------Dash Tree------------
     Dash,
     Dash_CloneOnStart,
@@ -12,9 +14,7 @@ public enum SkillUpgradeType
     // ------------Shard Tree--------------
     Shard,
     Shard_MoveToEnemy,
-    Shard_TripleCast,
+    Shard_Multicast,
     Shard_Teleport,
-    Shard_TeleportAndHeal,
-    None
-
+    Shard_TeleportAndHeal
 }

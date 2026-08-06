@@ -167,6 +167,6 @@ public class Player : Entity
     private void OnMovementPerformed(InputAction.CallbackContext ctx) => moveInput = ctx.ReadValue<Vector2>();
     private void OnMovementCanceled(InputAction.CallbackContext ctx) => moveInput = Vector2.zero;
     private void OnToggleSkillTreeUI(InputAction.CallbackContext ctx) => ui.ToggleSkillTreeUI();
-    private void OnSpellPerformed(InputAction.CallbackContext ctx) => skillManager.shard.CreateShard();
+    private void OnSpellPerformed(InputAction.CallbackContext ctx) => skillManager.shard.TryUseSkill();
 
 }

@@ -15,7 +15,7 @@ MonoBehaviour:
   cost: 2
   skillType: 0
   upgradeData:
-    upgradeType: 3
+    upgradeType: 4
     cooldown: 3
   displayName: "\u5931\u843D\u65F6\u95F4\u788E\u7247"
   description: "\u51B2\u523A\u524D\u5728\u8D77\u70B9\u751F\u6210\u4E00\u4E2A\u65F6\u95F4\u788E\u7247\u3002\uFF08\u7EE7\u627F\u65F6\u95F4\u788E\u7247\u80FD\u529B\u7684\u6240\u6709\u5347\u7EA7\uFF09"
