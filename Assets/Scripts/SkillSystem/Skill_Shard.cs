@@ -4,6 +4,7 @@ using UnityEngine;
 public class Skill_Shard : Skill_Base
 {
     private SkillObject_Shard currentShard;
+    private Entity_Health playerHealth;
 
     [SerializeField] private GameObject shardPrefab;
     [SerializeField] private float detonateTime = 2f;
@@ -16,10 +17,16 @@ public class Skill_Shard : Skill_Base
     [SerializeField] private int currentCharges;
     [SerializeField] private bool isRecharging;
 
+    [Header("Teleport Shard Upgrade")]
+    [SerializeField] private float shardExistDuration = 10f;
+
+    private float savedHealthPercent;
+
     protected override void Awake()
     {
         base.Awake();
         currentCharges = maxCharges;
+        playerHealth = GetComponentInParent<Entity_Health>();
     }
 
 
@@ -30,12 +37,42 @@ public class Skill_Shard : Skill_Base
 
         if (Unlocked(SkillUpgradeType.Shard))
             HandleShardRegular();
-
-        if (Unlocked(SkillUpgradeType.Shard_MoveToEnemy))
+        else if (Unlocked(SkillUpgradeType.Shard_MoveToEnemy))
             HandleShardMoving();
-        
-        if (Unlocked(SkillUpgradeType.Shard_Multicast))
+        else if (Unlocked(SkillUpgradeType.Shard_Multicast))
             HandleShardMulticast();
+        else if (Unlocked(SkillUpgradeType.Shard_Teleport))
+            HandleShardTeleport();
+        else if (Unlocked(SkillUpgradeType.Shard_TeleportHpRewind))
+            HandleShardTeleport(restoreHealth: true);
+    }
+
+    private void HandleShardTeleport(bool restoreHealth = false)
+    {
+        if (currentShard == null)
+        {
+            CreateShard();
+            if (restoreHealth)
+                savedHealthPercent = playerHealth.GetHealthPercent();
+        }
+        else
+        {
+            SwapPlayerAndShard();
+            if (restoreHealth)
+                playerHealth.SetHealthToPercent(savedHealthPercent);
+            SetSkillOnCooldown();
+        }
+    }
+
+    private void SwapPlayerAndShard()
+    {
+        Vector3 shardPosition = currentShard.transform.position;
+        Vector3 playerPosition = player.transform.position;
+
+        currentShard.transform.position = playerPosition;
+        currentShard.Explode();
+
+        player.TeleportPlayer(shardPosition);
     }
 
     private void HandleShardMulticast()
@@ -82,10 +119,32 @@ public class Skill_Shard : Skill_Base
 
     public void CreateShard()
     {
+        float detonateTime = GetDetonateTime();
+
         SetSkillOnCooldown();
         GameObject shard = Instantiate(shardPrefab, transform.position, Quaternion.identity);
         currentShard = shard.GetComponent<SkillObject_Shard>();
         currentShard.SetupShard(detonateTime);
+
+        if (Unlocked(SkillUpgradeType.Shard_Teleport) || Unlocked(SkillUpgradeType.Shard_TeleportHpRewind))
+            currentShard.OnExplode += ForceCooldown;
+    }
+
+    public float GetDetonateTime()
+    {
+        if (Unlocked(SkillUpgradeType.Shard_Teleport) || Unlocked(SkillUpgradeType.Shard_TeleportHpRewind))
+            return shardExistDuration;
+
+        return detonateTime;
+    }
+
+    private void ForceCooldown()
+    {
+        if (OnCooldown() == false)
+        {
+            SetSkillOnCooldown();
+            currentShard.OnExplode -= ForceCooldown;
+        }
     }
 
 }

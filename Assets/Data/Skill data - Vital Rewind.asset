@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9488fab35050bb74798fac66beaf6ac8, type: 3}
-  m_Name: Skill data - Irritated shard
+  m_Name: Skill data - Vital Rewind
   m_EditorClassIdentifier: Assembly-CSharp::Skill_DataSO
-  cost: 2
+  cost: 3
   unlockedByDefault: 0
   skillType: 2
   upgradeData:
-    upgradeType: 7
+    upgradeType: 10
     cooldown: 4
-  displayName: "\u8E81\u52A8\u6B8B\u6676"
-  description: "\u788E\u7247\u5C06\u98DE\u5411\u6700\u8FD1\u7684\u654C\u4EBA"
-  icon: {fileID: -1878024393, guid: c197eab05aa854e4c8b156969bdfad76, type: 3}
+  displayName: "\u751F\u547D\u56DE\u6EAF"
+  description: "\u5F53\u4F60\u4E0E\u65F6\u95F4\u788E\u7247\u4EA4\u6362\u4F4D\u7F6E\u65F6\uFF0C\u4F60\u7684\u751F\u547D\u503C\u5C06\u6062\u590D\u5230\u521B\u5EFA\u65F6\u95F4\u788E\u7247\u65F6\u7684\u6570\u503C\u3002"
+  icon: {fileID: -1519205152, guid: c197eab05aa854e4c8b156969bdfad76, type: 3}

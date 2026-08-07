@@ -1,7 +1,10 @@
+using System;
 using UnityEngine;
 
 public class SkillObject_Shard : SkillObject_Base
 {
+    public event Action OnExplode;
+
     [SerializeField] private GameObject vfxPrefab;
 
     private Transform target;
@@ -29,7 +32,7 @@ public class SkillObject_Shard : SkillObject_Base
         Invoke(nameof(Explode), detonationTime);
     }
 
-    private void Explode()
+    public void Explode()
     {
         if (hasExploded)
             return;
@@ -38,6 +41,7 @@ public class SkillObject_Shard : SkillObject_Base
         DamageEnemiesInRadius(transform, checkRadius);
         Instantiate(vfxPrefab, transform.position, Quaternion.identity);
 
+        OnExplode?.Invoke();
         Destroy(gameObject);
     }
 
