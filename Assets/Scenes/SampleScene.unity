@@ -701,7 +701,6 @@ MonoBehaviour:
   currentCharges: 0
   isRecharging: 0
   shardExistDuration: 10
-  savedHealthPercent: 0
 --- !u!1 &146870900
 GameObject:
   m_ObjectHideFlags: 0
@@ -2169,16 +2168,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac28f330df605ab4db64b3c608e5fd47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player_Combat
+  basicAttackScale:
+    phyiscal: 1
+    elemental: 1
+    chillDuration: 3
+    chillSlowMulitplier: 0.2
+    burnDuration: 3
+    burnDamageScale: 1
+    shockDuration: 3
+    shockDamageScale: 1
+    shockCharge: 0.4
   targetCheck: {fileID: 1054797157}
   targetCheckRadius: 1
   whatIsTarget:
     serializedVersion: 2
     m_Bits: 256
-  defaultDuration: 3
-  chillSlowMultiplier: 0.5
-  electrifyChargeBuildUp: 0.4
-  fireScale: 0.8
-  lightningScale: 2.5
   counterRecovery: 0.4
 --- !u!114 &310925595
 MonoBehaviour:
@@ -2198,7 +2202,7 @@ MonoBehaviour:
       baseValue: 1000
       modifiers: []
     healthRegen:
-      baseValue: 40
+      baseValue: 50
       modifiers: []
   offense:
     attackSpeed:
@@ -2223,7 +2227,7 @@ MonoBehaviour:
       baseValue: 0
       modifiers: []
     lightningDamage:
-      baseValue: 0
+      baseValue: 100
       modifiers: []
   defense:
     armor:
@@ -3254,7 +3258,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 83.3313, y: -156.72331}
+  m_AnchoredPosition: {x: 83.3313, y: -156.72333}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &509372027
@@ -3276,7 +3280,6 @@ MonoBehaviour:
     rotation: 0
   connections:
   - {fileID: 650835674}
-  - {fileID: 2105060036}
 --- !u!114 &509372028
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -58387,7 +58390,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -83.3313, y: -156.72331}
+  m_AnchoredPosition: {x: -83.3313, y: -156.72333}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1291327179

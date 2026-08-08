@@ -3,6 +3,7 @@ using UnityEngine;
 public class Skill_Base : MonoBehaviour
 {
     public Player player { get; private set; }
+    public DamageScaleData damageScaleData { get; private set; }
 
     [Header("General details")]
     [SerializeField] protected SkillType skillType;
@@ -22,13 +23,14 @@ public class Skill_Base : MonoBehaviour
 
     public virtual void TryUseSkill()
     {
-        
+
     }
 
     public void SetSkillUpgrade(UpgradeData upgrade)
     {
         upgradeType = upgrade.upgradeType;
         cooldown = upgrade.cooldown;
+        damageScaleData = upgrade.damageScaleData;
     }
 
     public void ResetSkillUpgrade()

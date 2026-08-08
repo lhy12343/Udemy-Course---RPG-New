@@ -18,6 +18,16 @@ MonoBehaviour:
   upgradeData:
     upgradeType: 7
     cooldown: 4
+    damageScaleData:
+      phyiscal: 0
+      elemental: 2
+      chillDuration: 3
+      chillSlowMulitplier: 0.3
+      burnDuration: 3
+      burnDamageScale: 1.5
+      shockDuration: 3
+      shockDamageScale: 1.5
+      shockCharge: 0.4
   displayName: "\u8FFD\u8E2A\u788E\u7247"
   description: "\u788E\u7247\u5C06\u98DE\u5411\u6700\u8FD1\u7684\u654C\u4EBA"
   icon: {fileID: -1878024393, guid: c197eab05aa854e4c8b156969bdfad76, type: 3}
