@@ -31,7 +31,7 @@ public class Skill_Dash : Skill_Base
 
     private void CreateShard()
     {
-        Debug.Log("创建时间碎片!");
+        skillManager.shard.CreateRawShard();
     }
 
     private void CreateClone()

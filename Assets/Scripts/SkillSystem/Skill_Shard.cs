@@ -113,7 +113,7 @@ public class Skill_Shard : Skill_Base
     }
 
     private void HandleShardRegular()
-    {
+    { 
         CreateShard();
     }
 
@@ -128,6 +128,14 @@ public class Skill_Shard : Skill_Base
 
         if (Unlocked(SkillUpgradeType.Shard_Teleport) || Unlocked(SkillUpgradeType.Shard_TeleportHpRewind))
             currentShard.OnExplode += ForceCooldown;
+    }
+
+    public void CreateRawShard()
+    {
+        bool canMove = Unlocked(SkillUpgradeType.Shard_MoveToEnemy) || Unlocked(SkillUpgradeType.Shard_Multicast); 
+
+        GameObject shard = Instantiate(shardPrefab, transform.position, Quaternion.identity);
+        shard.GetComponent<SkillObject_Shard>().SetupShard(this, GetDetonateTime(), canMove, shardSpeed);
     }
 
     public float GetDetonateTime()

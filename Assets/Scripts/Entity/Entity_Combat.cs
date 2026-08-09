@@ -11,7 +11,7 @@ public class Entity_Combat : MonoBehaviour
     private Entity_VFX vfx;
     private Entity_Stats stats;
 
-    public DamageScaleData basicAttackScale = new DamageScaleData();
+    public DamageScaleData basicAttackScale = new DamageScaleData { elemental = 0.6f }; // 与旧版硬编码 0.6 保持一致
 
     [Header("Target detection")]
     [SerializeField] private Transform targetCheck;
@@ -52,24 +52,26 @@ public class Entity_Combat : MonoBehaviour
         if (stats == null)
             return false;
 
-        ElementalEffectData effectData = new ElementalEffectData(stats, basicAttackScale);
+        AttackData attackData = stats.GetAttackData(basicAttackScale);
+        Entity_StatusHandler statusHandler = target.GetComponent<Entity_StatusHandler>();
 
-        float elementalDamage = stats.GetElementalDamage(out ElementType element, 0.6f);
-        float damage = stats.GetPhysicalDamage(out bool isCrit);
+        float physDamage = attackData.phyiscalDamage;
+        float elementalDamage = attackData.elementalDamage;
+        ElementType element = attackData.element;
+
         bool targetGotHit;
 
         if (applyKnockback || damegable is not Entity_Health health)
-            targetGotHit = damegable.TakeDamage(damage, elementalDamage, element, transform);
+            targetGotHit = damegable.TakeDamage(physDamage, elementalDamage, element, transform);
         else
-            targetGotHit = health.TakeDamageWithoutKnockback(damage, elementalDamage, element, transform);
+            targetGotHit = health.TakeDamageWithoutKnockback(physDamage, elementalDamage, element, transform);
 
         if (element != ElementType.None)
-        target.GetComponent<Entity_StatusHandler>()?.ApplyStatusEffect(element, effectData);
+            statusHandler?.ApplyStatusEffect(element, attackData.effectData);
 
         if (targetGotHit)
         {
-            vfx.UpdateOnHitColor(element);
-            vfx?.CreateOnHitVFX(target.transform, isCrit);
+            vfx?.CreateOnHitVFX(target.transform, attackData.isCrit, element);
         }
 
         return true;

@@ -40,14 +40,30 @@ public class SkillObject_Shard : SkillObject_Base
         Invoke(nameof(Explode), detonationTime);
     }
 
+    public void SetupShard(Skill_Shard shardManager, float detonationTime, bool canMove, float shardSpeed)
+    {
+        this.shardManager = shardManager;
+        playerStats = shardManager.player.stats;
+        damageScaleData = shardManager.damageScaleData;
+
+        Invoke(nameof(Explode), detonationTime);
+
+        if (canMove)
+            MoveTowardsClosestTarget(shardSpeed);
+    }
+
     public void Explode()
     {
         if (hasExploded)
             return;
         hasExploded = true;
 
+        usedElement = ElementType.None; // 重置，避免空爆炸时串用上一次的颜色
         DamageEnemiesInRadius(transform, checkRadius);
-        Instantiate(vfxPrefab, transform.position, Quaternion.identity);
+        GameObject vfx = Instantiate(vfxPrefab, transform.position, Quaternion.identity);
+        SpriteRenderer vfxSr = vfx.GetComponentInChildren<SpriteRenderer>();
+        if (vfxSr != null)
+            vfxSr.color = shardManager.player.vfx.GetElementColor(usedElement);
 
         OnExplode?.Invoke();
         Destroy(gameObject);

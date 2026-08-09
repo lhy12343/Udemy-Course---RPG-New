@@ -18,22 +18,19 @@ public class Entity_VFX : MonoBehaviour
     private Coroutine onDamageVfxCoroutine;
 
     [Header("On Doing Damage VFX")]
-    [SerializeField] private Color hitVfxColor = Color.white;
     [SerializeField] private GameObject hitVfx;
     [SerializeField] private GameObject critHitVfx;
 
     [Header("Ellement Colors")]
     [SerializeField] private Color chillVfx = Color.cyan;
     [SerializeField] private Color burnVfx = Color.red;
-    [SerializeField] private Color electrifyVfx = Color.yellow;
-    private Color originalHitVfxColor;
+    [SerializeField] private Color shockVfx = Color.yellow;
 
     private void Awake()
     {
         entity = GetComponent<Entity>();
         sr = GetComponentInChildren<SpriteRenderer>();
         originalMaterial = sr.material;
-        originalHitVfxColor = hitVfxColor;
     }
 
     public void PlayOnStatusVfx(float duration, ElementType element)
@@ -44,7 +41,7 @@ public class Entity_VFX : MonoBehaviour
         else if (element == ElementType.Fire)
             StartCoroutine(PlayStatusVfxCo(duration, burnVfx));
         else if (element == ElementType.Lightning)
-            StartCoroutine(PlayStatusVfxCo(duration, electrifyVfx));
+            StartCoroutine(PlayStatusVfxCo(duration, shockVfx));
     }
 
     public void StopAllVfx()
@@ -76,7 +73,7 @@ public class Entity_VFX : MonoBehaviour
         sr.color = Color.white; // 恢复原始颜色
     }
 
-    public void CreateOnHitVFX(Transform target, bool isCrit)
+    public void CreateOnHitVFX(Transform target, bool isCrit,ElementType element)
     {
         if (target == null)
             return;
@@ -91,19 +88,26 @@ public class Entity_VFX : MonoBehaviour
 
         SpriteRenderer vfxRenderer = vfx.GetComponentInChildren<SpriteRenderer>();
         if (vfxRenderer != null)
-            vfxRenderer.color = hitVfxColor;
+            vfxRenderer.color = GetElementColor(element);
 
         if (isCrit && entity != null && entity.facingDir == -1)
             vfx.transform.Rotate(0, 180, 0);
     }
 
-    public void UpdateOnHitColor(ElementType element)
+    public Color GetElementColor(ElementType element)
     {
-        if (element == ElementType.Ice)
-            hitVfxColor = chillVfx;
+        switch (element)
+        {
+            case ElementType.Ice:
+                return chillVfx;
+            case ElementType.Fire:
+                return burnVfx;
+            case ElementType.Lightning:
+                return shockVfx;
 
-        if (element == ElementType.None)
-            hitVfxColor = originalHitVfxColor;
+            default:
+                return Color.white;
+        }
 
     }
 

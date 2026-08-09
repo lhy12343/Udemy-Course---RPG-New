@@ -1157,9 +1157,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UI_TreeNode
   neededNodes:
   - {fileID: 782857885}
+  - {fileID: 200583411}
   conflictNodes:
   - {fileID: 914739340}
-  - {fileID: 377541467}
   isUnlocked: 0
   isLocked: 0
   skillData: {fileID: 11400000, guid: 718027bd402e4074093a5c5252dccddb, type: 2}
@@ -2304,7 +2304,7 @@ MonoBehaviour:
   critHitVfx: {fileID: 3902536924810696473, guid: ee97dfbf45164f0448412a6d600c3aa9, type: 3}
   chillVfx: {r: 0, g: 1, b: 1, a: 1}
   burnVfx: {r: 1, g: 0.25434318, b: 0.08018869, a: 1}
-  electrifyVfx: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  shockVfx: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   imageEchoInterval: 0.08
   imageEchoPrefab: {fileID: 7228132048436195823, guid: 866c3eefc79e8af448106f1843bb6aca, type: 3}
 --- !u!1 &314531676
@@ -3585,15 +3585,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4524814383920237970, guid: 5987031cbb69c5243bba04d8828d7e7f, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4524814383920237970, guid: 5987031cbb69c5243bba04d8828d7e7f, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5686480168310204922, guid: 5987031cbb69c5243bba04d8828d7e7f, type: 3}
       propertyPath: m_Name
       value: Enemy_Skeleton
+      objectReference: {fileID: 0}
+    - target: {fileID: 5686480168310204922, guid: 5987031cbb69c5243bba04d8828d7e7f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7736742918109188595, guid: 5987031cbb69c5243bba04d8828d7e7f, type: 3}
       propertyPath: m_LocalPosition.x

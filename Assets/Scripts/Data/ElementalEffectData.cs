@@ -1,7 +1,4 @@
 using UnityEngine;
-using System;
-
-[Serializable]
 public class ElementalEffectData
 {
     public float chillDuration;
