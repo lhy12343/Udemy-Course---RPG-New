@@ -2299,7 +2299,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player_VFX
   onDamageMaterial: {fileID: 2100000, guid: 279fd9a9dc354cd4eb51724e42f8a7d6, type: 2}
   onDamageVfxDuration: 0.15
-  hitVfxColor: {r: 1, g: 1, b: 1, a: 1}
   hitVfx: {fileID: 2681773570073219453, guid: 7472dce438092eb478541527c32c5f6e, type: 3}
   critHitVfx: {fileID: 3902536924810696473, guid: ee97dfbf45164f0448412a6d600c3aa9, type: 3}
   chillVfx: {r: 0, g: 1, b: 1, a: 1}
@@ -3258,7 +3257,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 83.3313, y: -156.72333}
+  m_AnchoredPosition: {x: 83.3313, y: -156.72331}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &509372027
@@ -58394,7 +58393,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -83.3313, y: -156.72333}
+  m_AnchoredPosition: {x: -83.3313, y: -156.72331}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1291327179
