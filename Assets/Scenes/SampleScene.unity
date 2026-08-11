@@ -642,6 +642,7 @@ GameObject:
   - component: {fileID: 120850686}
   - component: {fileID: 120850687}
   - component: {fileID: 120850688}
+  - component: {fileID: 120850689}
   m_Layer: 7
   m_Name: Skills_Holder
   m_TagString: Untagged
@@ -701,6 +702,26 @@ MonoBehaviour:
   currentCharges: 0
   isRecharging: 0
   shardExistDuration: 10
+--- !u!114 &120850689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 120850685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93dca95490ef4c144a8a9fd2ab1a959d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Skill_SwordThrow
+  skillType: 3
+  upgradeType: 11
+  cooldown: 0
+  throwPower: 5
+  swordGravity: 3.5
+  predictionDot: {fileID: 516447414736802856, guid: b311c261ab28a9b499cf2d7cb1997658, type: 3}
+  numberOfDots: 20
+  spaceBetweenDots: 0.05
 --- !u!1 &146870900
 GameObject:
   m_ObjectHideFlags: 0
@@ -2029,12 +2050,12 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 120850686}
   - {fileID: 1948436305}
   - {fileID: 1289287494}
   - {fileID: 847885014}
   - {fileID: 1054797157}
   - {fileID: 602182499}
-  - {fileID: 120850686}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &310925588
@@ -62249,7 +62270,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1948436304}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 20f13e3fd23741943a71b21d256cc06a, type: 3}
+  m_Script: {fileID: 11500000, guid: 5311ffef4bd480f48803943c0ae6584a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player_AnimationTriggers
 --- !u!1 &1951683058
