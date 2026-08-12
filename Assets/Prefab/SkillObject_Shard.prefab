@@ -46,6 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af873ef86747c6147be109c57cb00c50, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkillObject_Shard
+  onHitVfx: {fileID: 2681773570073219453, guid: 7472dce438092eb478541527c32c5f6e, type: 3}
   whatIsEnemy:
     serializedVersion: 2
     m_Bits: 256

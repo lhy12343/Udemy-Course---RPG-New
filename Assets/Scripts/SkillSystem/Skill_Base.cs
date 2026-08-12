@@ -21,6 +21,7 @@ public class Skill_Base : MonoBehaviour
         defaultUpgradeType = upgradeType;
         defaultCooldown = cooldown;
         lastTimeUsed -= cooldown;
+        damageScaleData = new DamageScaleData();
     }
 
     public virtual void TryUseSkill()
@@ -41,7 +42,7 @@ public class Skill_Base : MonoBehaviour
         cooldown = defaultCooldown;
     }
 
-    public bool CanUseSkill()
+    public virtual bool CanUseSkill()
     {
         if (upgradeType == SkillUpgradeType.None)
             return false;
