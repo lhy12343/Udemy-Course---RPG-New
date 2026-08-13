@@ -667,6 +667,7 @@ MonoBehaviour:
   - {fileID: 1413806889}
   - {fileID: 782857884}
   - {fileID: 200583410}
+  - {fileID: 943443627}
 --- !u!1 &84362985
 GameObject:
   m_ObjectHideFlags: 0
@@ -896,10 +897,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skill_SwordThrow
   skillType: 3
-  upgradeType: 11
+  upgradeType: 12
   cooldown: 0
   swordPrefab: {fileID: 9130738497002306735, guid: ced999ecc6d8a1f4c96af7ded8e984f5, type: 3}
   throwPower: 3
+  pierceSwordPrefab: {fileID: 7151848707489503135, guid: 28993c695142d664a94da47925953a16, type: 3}
+  amountToPierce: 2
+  spinSwordPrefab: {fileID: 4941946713725889934, guid: 6bb90f50bf9ebf44abda049c514f5fa4, type: 3}
+  maxDistance: 10
+  attacksPerSecond: 5
+  maxSpinDuration: 3
   predictionDot: {fileID: 516447414736802856, guid: b311c261ab28a9b499cf2d7cb1997658, type: 3}
   numberOfDots: 20
   spaceBetweenDots: 0.05
@@ -2015,7 +2022,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1878024393, guid: c197eab05aa854e4c8b156969bdfad76, type: 3}
+  m_Sprite: {fileID: -626861591, guid: c197eab05aa854e4c8b156969bdfad76, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3961,7 +3968,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 83.33118, y: -156.7232}
+  m_AnchoredPosition: {x: 83.33118, y: -156.72327}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &509372027
@@ -4288,11 +4295,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4524814383920237970, guid: 5987031cbb69c5243bba04d8828d7e7f, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4524814383920237970, guid: 5987031cbb69c5243bba04d8828d7e7f, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5686480168310204922, guid: 5987031cbb69c5243bba04d8828d7e7f, type: 3}
       propertyPath: m_Name
@@ -4300,7 +4307,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5686480168310204922, guid: 5987031cbb69c5243bba04d8828d7e7f, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7736742918109188595, guid: 5987031cbb69c5243bba04d8828d7e7f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5076,7 +5083,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -83.3313, y: -304.2234}
+  m_AnchoredPosition: {x: -83.3313, y: -304.2233}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &609794535
@@ -57052,7 +57059,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 83.33118, y: -304.22333}
+  m_AnchoredPosition: {x: 83.33118, y: -304.2233}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &877829387
@@ -57645,7 +57652,7 @@ GameObject:
   - component: {fileID: 968109138}
   - component: {fileID: 968109139}
   m_Layer: 5
-  m_Name: "UI_TreeNode - \u5E7B\u5F71\u7F6E\u6362"
+  m_Name: "UI_TreeNode - \u7535\u952F"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -57665,11 +57672,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UI_TreeNode
   neededNodes:
   - {fileID: 943443626}
-  conflictNodes: []
+  conflictNodes:
+  - {fileID: 1337808645}
+  - {fileID: 1678921130}
   isUnlocked: 0
   isLocked: 0
-  skillData: {fileID: 11400000, guid: 2db1765ed11f9df4ba0b1bf4bf07ccc0, type: 2}
-  SkillName: "\u5E7B\u5F71\u7F6E\u6362"
+  skillData: {fileID: 11400000, guid: ef1cb34a34cea0842aa7fc0336c10c4a, type: 2}
+  SkillName: "\u7535\u952F"
   skillIcon: {fileID: 2131881169}
   lockedColorHex: '#9F9797'
 --- !u!114 &968109139
@@ -59143,7 +59152,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -14.65564, y: -303.99826}
+  m_AnchoredPosition: {x: -14.655823, y: -303.99835}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1175430599
@@ -60066,7 +60075,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -83.3313, y: -156.72331}
+  m_AnchoredPosition: {x: -83.3313, y: -156.72327}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1291327179
@@ -60352,7 +60361,7 @@ GameObject:
   - component: {fileID: 1337808645}
   - component: {fileID: 1337808644}
   m_Layer: 5
-  m_Name: "UI_TreeNode - \u8FFD\u8E2A\u788E\u7247"
+  m_Name: "UI_TreeNode - \u7A7F\u900F\u5251"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -60396,11 +60405,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UI_TreeNode
   neededNodes:
   - {fileID: 943443626}
-  conflictNodes: []
+  conflictNodes:
+  - {fileID: 968109138}
+  - {fileID: 1678921130}
   isUnlocked: 0
   isLocked: 0
-  skillData: {fileID: 11400000, guid: 3b1296aef5964bd41aae5ba36a722563, type: 2}
-  SkillName: "\u8FFD\u8E2A\u788E\u7247"
+  skillData: {fileID: 11400000, guid: 9a74a85486db77d4fb207abd6795d440, type: 2}
+  SkillName: "\u7A7F\u900F\u5251"
   skillIcon: {fileID: 227499468}
   lockedColorHex: '#9F9797'
 --- !u!224 &1337808646
@@ -62591,7 +62602,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UI_TreeNode
   neededNodes:
   - {fileID: 943443626}
-  conflictNodes: []
+  conflictNodes:
+  - {fileID: 968109138}
+  - {fileID: 1337808645}
   isUnlocked: 0
   isLocked: 0
   skillData: {fileID: 11400000, guid: 34dc3c66e1761944c8af7e0d5867f282, type: 2}
@@ -65858,7 +65871,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 83.33118, y: -304.22327}
+  m_AnchoredPosition: {x: 83.33118, y: -304.2233}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2117987506
@@ -65944,7 +65957,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -39950468, guid: c197eab05aa854e4c8b156969bdfad76, type: 3}
+  m_Sprite: {fileID: -1075064295, guid: c197eab05aa854e4c8b156969bdfad76, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
