@@ -39,12 +39,14 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     {
         if (skillData == null) return;
         if (skillData.unlockedByDefault)
-            Unlock();
+            Unlock(free: true);
 
     }
     public void Refund()
     {
-        if (skillData == null) return;
+        // 未解锁或被冲突锁定的节点没有花费过技能点，不应退款
+        if (skillData == null || isUnlocked == false)
+            return;
 
         isUnlocked = false;
         isLocked = false;
@@ -58,13 +60,16 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
             skill.ResetSkillUpgrade();
     }
 
-    private void Unlock()
+    private void Unlock(bool free = false)
     {
         isUnlocked = true;
         UpdateIconColor(Color.white);
         LockConflictNodes();
 
-        skillTree.RemoveSkillPoints(skillData.cost);
+        // 默认解锁（unlockedByDefault）的技能免费，不消耗技能点
+        if (free == false)
+            skillTree.RemoveSkillPoints(skillData.cost);
+
         connectHandler.UnlockConnectionImage(true);
 
         var skill = skillTree.skillManager.GetSkillByType(skillData.skillType);

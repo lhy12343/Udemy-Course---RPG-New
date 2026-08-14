@@ -66,15 +66,16 @@ public class Entity_Combat : MonoBehaviour
         else
             targetGotHit = health.TakeDamageWithoutKnockback(physDamage, elementalDamage, element, transform);
 
-        if (element != ElementType.None)
-            statusHandler?.ApplyStatusEffect(element, attackData.effectData);
-
         if (targetGotHit)
         {
+            // 命中才施加状态效果与受击特效
+            if (element != ElementType.None)
+                statusHandler?.ApplyStatusEffect(element, attackData.effectData);
+
             vfx?.CreateOnHitVFX(target.transform, attackData.isCrit, element);
         }
 
-        return true;
+        return targetGotHit;
     }
 
 

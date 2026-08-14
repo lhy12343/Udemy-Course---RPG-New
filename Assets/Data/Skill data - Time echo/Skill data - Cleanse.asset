@@ -13,8 +13,21 @@ MonoBehaviour:
   m_Name: Skill data - Cleanse
   m_EditorClassIdentifier: Assembly-CSharp::Skill_DataSo
   cost: 3
+  unlockedByDefault: 0
   skillType: 1
-  upgradeType: 0
-  displayName: "\u51C0\u5316"
-  description: "\u6CBB\u6108\u5149\u7075\u4F7F\u8D1F\u9762\u72B6\u6001\u6301\u7EED\u65F6\u95F4\u51CF\u5C111\u79D2\u3002"
+  upgradeData:
+    upgradeType: 20
+    cooldown: 1
+    damageScaleData:
+      phyiscal: 0
+      elemental: 0
+      chillDuration: 3
+      chillSlowMulitplier: 0.2
+      burnDuration: 3
+      burnDamageScale: 1
+      shockDuration: 3
+      shockDamageScale: 1
+      shockCharge: 0.4
+  displayName: 净化
+  description: 治愈光灵使负面状态持续时间减少1秒。
   icon: {fileID: -377038068, guid: c197eab05aa854e4c8b156969bdfad76, type: 3}

@@ -27,7 +27,7 @@ public class UI_SkillTree : MonoBehaviour
     }
 
     public bool EnoughSkillPoints(int cost) => skillPoints >= cost;
-    public void RemoveSkillPoints(int cost) => skillPoints -= cost;
+    public void RemoveSkillPoints(int cost) => skillPoints = Mathf.Max(0, skillPoints - cost); // 防止技能点为负
     public void AddSkillPoints(int points) => skillPoints += points;
 
 

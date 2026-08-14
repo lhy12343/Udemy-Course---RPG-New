@@ -46,7 +46,11 @@ public class Stat
         return finalValue;
     }
 
-    public void SetBaseValue(float value) => baseValue = value;
+    public void SetBaseValue(float value)
+    {
+        baseValue = value;
+        needToCalcualte = true; // 基础值变更后缓存失效，下次 GetValue() 重新计算
+    }
 }
 
 [Serializable]

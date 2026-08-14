@@ -13,8 +13,21 @@ MonoBehaviour:
   m_Name: Skill data - Time echo
   m_EditorClassIdentifier: Assembly-CSharp::Skill_DataSo
   cost: 1
+  unlockedByDefault: 0
   skillType: 1
-  upgradeType: 0
+  upgradeData:
+    upgradeType: 15
+    cooldown: 1
+    damageScaleData:
+      phyiscal: 0
+      elemental: 0
+      chillDuration: 3
+      chillSlowMulitplier: 0.2
+      burnDuration: 3
+      burnDamageScale: 1
+      shockDuration: 3
+      shockDamageScale: 1
+      shockCharge: 0.4
   displayName: 时间回响
   description: '创造一个你的时间回响。回响会吸引敌人的注意力。'
   icon: {fileID: -508268336, guid: c197eab05aa854e4c8b156969bdfad76, type: 3}

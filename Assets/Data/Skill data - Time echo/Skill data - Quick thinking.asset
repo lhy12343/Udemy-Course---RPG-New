@@ -13,8 +13,21 @@ MonoBehaviour:
   m_Name: Skill data - Quick thinking
   m_EditorClassIdentifier: Assembly-CSharp::Skill_DataSo
   cost: 3
+  unlockedByDefault: 0
   skillType: 1
-  upgradeType: 0
-  displayName: "\u5FEB\u901F\u601D\u8003"
-  description: "\u6CBB\u6108\u5149\u7075\u4F7F\u5176\u4ED6\u6280\u80FD\u51B7\u5374\u72B6\u6001\u65F6\u95F4\u51CF\u5C111\u79D2\u3002"
+  upgradeData:
+    upgradeType: 21
+    cooldown: 1
+    damageScaleData:
+      phyiscal: 0
+      elemental: 0
+      chillDuration: 3
+      chillSlowMulitplier: 0.2
+      burnDuration: 3
+      burnDamageScale: 1
+      shockDuration: 3
+      shockDamageScale: 1
+      shockCharge: 0.4
+  displayName: 快速思考
+  description: 治愈光灵使其他技能冷却状态时间减少1秒。
   icon: {fileID: -339676018, guid: c197eab05aa854e4c8b156969bdfad76, type: 3}

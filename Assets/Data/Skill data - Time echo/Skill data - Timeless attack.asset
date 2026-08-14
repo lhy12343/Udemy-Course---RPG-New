@@ -13,8 +13,21 @@ MonoBehaviour:
   m_Name: Skill data - Timeless attack
   m_EditorClassIdentifier: Assembly-CSharp::Skill_DataSo
   cost: 2
+  unlockedByDefault: 0
   skillType: 1
-  upgradeType: 0
+  upgradeData:
+    upgradeType: 16
+    cooldown: 1
+    damageScaleData:
+      phyiscal: 0
+      elemental: 0
+      chillDuration: 3
+      chillSlowMulitplier: 0.2
+      burnDuration: 3
+      burnDamageScale: 1
+      shockDuration: 3
+      shockDamageScale: 1
+      shockCharge: 0.4
   displayName: 永恒攻击
   description: 时间回响可以执行1次攻击。
   icon: {fileID: -625852413, guid: c197eab05aa854e4c8b156969bdfad76, type: 3}

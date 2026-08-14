@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
@@ -33,11 +33,21 @@ public class Entity_Health : MonoBehaviour, IDamgable
         entityStats = GetComponent<Entity_Stats>();
         helthBar = GetComponentInChildren<Slider>();
 
+        SetupHealth();
+
+
+    }
+
+    private void SetupHealth()
+    {
+        if (entityStats == null)
+            return;
+
         currentHealth = entityStats.GetMaxHealth();
         UpdateHealthBar();
-
         InvokeRepeating(nameof(RegenerateHealth), 0, regenInterval);
     }
+
 
     /// 受伤入口：计算击退方向 → 播放受击特效 → 施加击退 → 扣血
     /// <param name="damage">伤害值</param>
@@ -57,7 +67,8 @@ public class Entity_Health : MonoBehaviour, IDamgable
         if (isDead)
             return false;
 
-        if (entity.isInvincible)
+        // 技能对象（如时间回响）没有 Entity 组件，entity 可能为 null，需空安全判断
+        if (entity != null && entity.isInvincible)
             return false;
 
         if (AttackEvaded())
@@ -69,10 +80,11 @@ public class Entity_Health : MonoBehaviour, IDamgable
         Entity_Stats attackerStats = damageDealer.GetComponent<Entity_Stats>();
         float armorReduction = attackerStats != null ? attackerStats.GetArmorReduction() : 0f; // 获取攻击者的护甲削减值
 
-        float mitigation = entityStats.GetArmorMitigation(armorReduction); // 计算伤害减免
+        float mitigation = entityStats != null ? entityStats.GetArmorMitigation(armorReduction) : 0f; // 计算护甲减免率
+        float resistance = entityStats != null ? entityStats.GetElementalResistance(element) : 0f; // 计算元素抗性
+
         float physicalDamageTaken = damage * (1 - mitigation);
 
-        float resistance = entityStats.GetElementalResistance(element); // 计算元素抗性
         float elementalDamageTaken = elementalDamage * (1 - resistance);
 
         if (applyKnockback)
@@ -85,7 +97,13 @@ public class Entity_Health : MonoBehaviour, IDamgable
         return true;
     }
 
-    private bool AttackEvaded() => Random.Range(0, 100) < entityStats.GetEvasion();
+    private bool AttackEvaded()
+    {
+        if (entityStats == null)
+            return false;
+        else
+            return Random.Range(0, 100) < entityStats.GetEvasion();
+    }
 
     private void RegenerateHealth()
     {
@@ -122,10 +140,10 @@ public class Entity_Health : MonoBehaviour, IDamgable
             Die();
     }
 
-    private void Die() // 死亡标记
+    protected virtual void Die() // 死亡标记
     {
         isDead = true;
-        entity.EntityDeath();
+        entity?.EntityDeath(); // 技能对象可能没有 Entity 组件
     }
 
     public float GetHealthPercent() => currentHealth / entityStats.GetMaxHealth();
@@ -170,5 +188,11 @@ public class Entity_Health : MonoBehaviour, IDamgable
         return IsHeavyDamage(damage) ? heavyKnockbackDuration : knockbackDuration;
     }
 
-    private bool IsHeavyDamage(float damage) => damage / entityStats.GetMaxHealth() > heavyDamageThreshold;
+    private bool IsHeavyDamage(float damage)
+    {
+        if (entityStats == null)
+            return false;
+        else
+            return damage / entityStats.GetMaxHealth() > heavyDamageThreshold;
+    }
 }

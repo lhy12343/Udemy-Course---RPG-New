@@ -74,6 +74,13 @@ public class Skill_SwordThrow : Skill_Base
         if (Unlocked(SkillUpgradeType.SwordThrow_Spin))
             return spinSwordPrefab;
 
+        if (Unlocked(SkillUpgradeType.SwordThrow_Bounce))
+        {
+            // TODO: 弹射投剑暂未实现，先回退到基础剑，避免技能静默失效
+            Debug.LogWarning("弹射投剑(SwordThrow_Bounce)尚未实现，暂时使用基础投剑。");
+            return swordPrefab;
+        }
+
         Debug.Log("未选择有效的剑升级!");
         return null;
     }

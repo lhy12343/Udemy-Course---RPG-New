@@ -15,8 +15,8 @@ MonoBehaviour:
   displayName: "接招！"
   description: "投掷飞剑伤害敌人，飞剑会施加状态效果。同一时间只能存在一把飞剑。"
   icon: {fileID: 163158356, guid: c197eab05aa854e4c8b156969bdfad76, type: 3}
-  cost: 1
-  unlockedByDefault: 0
+  cost: 0
+  unlockedByDefault: 1
   skillType: 3
   upgradeData:
     upgradeType: 11

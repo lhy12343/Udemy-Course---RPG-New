@@ -13,6 +13,7 @@ public class Skill_Base : MonoBehaviour
     private float lastTimeUsed;
     private SkillUpgradeType defaultUpgradeType;
     private float defaultCooldown;
+    private DamageScaleData defaultDamageScaleData;
 
     protected virtual void Awake()
     {
@@ -20,6 +21,7 @@ public class Skill_Base : MonoBehaviour
         player = GetComponentInParent<Player>();
         defaultUpgradeType = upgradeType;
         defaultCooldown = cooldown;
+        defaultDamageScaleData = new DamageScaleData();
         lastTimeUsed -= cooldown;
         damageScaleData = new DamageScaleData();
     }
@@ -40,6 +42,7 @@ public class Skill_Base : MonoBehaviour
     {
         upgradeType = defaultUpgradeType;
         cooldown = defaultCooldown;
+        damageScaleData = defaultDamageScaleData; // 伤害缩放也要一并回退到默认
     }
 
     public virtual bool CanUseSkill()
