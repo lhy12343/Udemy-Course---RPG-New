@@ -3,21 +3,34 @@ using UnityEngine;
 public class Skill_SwordThrow : Skill_Base
 {
     private SkillObject_Sword currentSword;
+    private float currentThrowPower;
 
     [Header("Regular Sword Uprgade")]
     [SerializeField] private GameObject swordPrefab;
     [Range(0, 10)]
-    [SerializeField] private float throwPower = 5f;
+    [SerializeField] private float regularThrowPower = 5f;
 
     [Header("Pierce Sword Upgrade")]
     [SerializeField] private GameObject pierceSwordPrefab;
     public int amountToPierce = 2;
+    [Range(0, 10)]
+    [SerializeField] private float pierceThrowPower = 5f;
 
     [Header("Spin Sword Upgrade")]
     [SerializeField] private GameObject spinSwordPrefab;
     public int maxDistance = 5;
     public float attacksPerSecond = 6f;
-    public float maxSpinDuration = 3;
+    public float maxSpinDuration = 3f;
+    [Range(0, 10)]
+    [SerializeField] private float spinThrowPower = 5f;
+
+    [Header("Bounce Sword Upgrade")]
+    [SerializeField] private GameObject bounceSwordPrefab;
+    public int bounceCount = 5;
+    public float bounceSpeed = 12f;
+    [Range(0, 10)]
+    [SerializeField] private float bounceThrowPower = 5f;
+
 
 
     [Header("Trajectory prediction")]
@@ -37,6 +50,8 @@ public class Skill_SwordThrow : Skill_Base
 
     public override bool CanUseSkill()
     {
+        UpdateThrowPower();
+
         if (currentSword != null)
         {
             if (currentSword.IsStopped())
@@ -75,17 +90,32 @@ public class Skill_SwordThrow : Skill_Base
             return spinSwordPrefab;
 
         if (Unlocked(SkillUpgradeType.SwordThrow_Bounce))
-        {
-            // TODO: 弹射投剑暂未实现，先回退到基础剑，避免技能静默失效
-            Debug.LogWarning("弹射投剑(SwordThrow_Bounce)尚未实现，暂时使用基础投剑。");
-            return swordPrefab;
-        }
+            return bounceSwordPrefab;
 
         Debug.Log("未选择有效的剑升级!");
         return null;
     }
 
-    private Vector2 GetThrowPower() => confirmedDirection * (throwPower * 10);
+    private void UpdateThrowPower()
+    {
+        switch (upgradeType)
+        {
+            case SkillUpgradeType.SwordThrow:
+                currentThrowPower = regularThrowPower;
+                break;
+            case SkillUpgradeType.SwordThrow_Pierce:
+                currentThrowPower = pierceThrowPower;
+                break;
+            case SkillUpgradeType.SwordThrow_Spin:
+                currentThrowPower = spinThrowPower;
+                break;
+            case SkillUpgradeType.SwordThrow_Bounce:
+                currentThrowPower = bounceThrowPower;
+                break;
+        }   
+    }
+
+    private Vector2 GetThrowPower() => confirmedDirection * (currentThrowPower * 10);
 
     public void PredictTrajectory(Vector2 direction)
     {
@@ -97,7 +127,7 @@ public class Skill_SwordThrow : Skill_Base
 
     private Vector2 GetTrajectoryPoint(Vector2 direction, float t)
     {
-        float scaledThrowPower = throwPower * 10;
+        float scaledThrowPower = currentThrowPower * 10;
 
         Vector2 initialVelocity = direction * scaledThrowPower;
 
