@@ -28,6 +28,7 @@ public class SkillObject_Sword : SkillObject_Base
         playerTransform = swordManager.transform.root;
         playerStats = swordManager.player.stats;
         damageScaleData = swordManager.damageScaleData;
+        owner = swordManager.player;
     }
 
     public void GetSwordBackToPlayer()

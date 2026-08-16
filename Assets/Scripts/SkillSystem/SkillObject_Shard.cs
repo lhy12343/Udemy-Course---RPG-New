@@ -34,6 +34,7 @@ public class SkillObject_Shard : SkillObject_Base
 
         playerStats = shardManager.player.stats;
         damageScaleData = shardManager.damageScaleData;
+        owner = shardManager.player;
 
         float detonationTime = shardManager.GetDetonateTime();
 
@@ -45,6 +46,7 @@ public class SkillObject_Shard : SkillObject_Base
         this.shardManager = shardManager;
         playerStats = shardManager.player.stats;
         damageScaleData = shardManager.damageScaleData;
+        owner = shardManager.player;
 
         Invoke(nameof(Explode), detonationTime);
 

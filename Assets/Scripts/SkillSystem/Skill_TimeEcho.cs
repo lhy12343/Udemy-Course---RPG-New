@@ -5,6 +5,29 @@ public class Skill_TimeEcho : Skill_Base
     [SerializeField] private GameObject timeEchoPrefab;
     [SerializeField] private float timeEchoDuration;
 
+    [Header("Attack Upgrades")]
+    [SerializeField] private int maxAttacks = 3;
+    [SerializeField] private float duplicateChance = 0.3f;
+
+    public float GetDuplicateChance()
+    {
+        if (upgradeType != SkillUpgradeType.TimeEcho_ChanceToDuplicate)
+            return 0;
+
+        return duplicateChance;
+    }
+
+    public int GetMaxAttacks()
+    {
+        if (upgradeType == SkillUpgradeType.TimeEcho_SingleAttack || upgradeType == SkillUpgradeType.TimeEcho_ChanceToDuplicate)
+            return 1;
+
+        if (upgradeType == SkillUpgradeType.TimeEcho_MultiAttack)
+            return maxAttacks;
+
+        return 0;
+    }
+
     public float GetEchoDuration()
     {
         return timeEchoDuration;
@@ -15,14 +38,16 @@ public class Skill_TimeEcho : Skill_Base
         if (CanUseSkill() == false)
             return;
 
+        SetSkillOnCooldown(); // 只有玩家主动施放才计冷却（分身生成不算）
         CreateTimeEcho();
     }
 
 
-    public void CreateTimeEcho()
+    public void CreateTimeEcho(Vector3? targetPosition = null)
     {
-        SetSkillOnCooldown(); // 时间回响也纳入冷却管理
-        GameObject timeEcho = Instantiate(timeEchoPrefab, transform.position, Quaternion.identity);
+        Vector3 position = targetPosition ?? transform.position;
+
+        GameObject timeEcho = Instantiate(timeEchoPrefab, position, Quaternion.identity);
         timeEcho.GetComponent<SkillObject_TimeEcho>().SetupEcho(this);
     }
 

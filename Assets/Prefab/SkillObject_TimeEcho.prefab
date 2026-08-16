@@ -117,7 +117,7 @@ MonoBehaviour:
   whatIsEnemy:
     serializedVersion: 2
     m_Bits: 256
-  targetCheck: {fileID: 4389858743406871878}
+  targetCheck: {fileID: 4807463320249407027}
   checkRadius: 1
   onDeathVfx: {fileID: 7301916672091558417, guid: 56fc48e3274e75242806024875f4528c, type: 3}
   whatIsGround:
@@ -186,6 +186,7 @@ GameObject:
   - component: {fileID: 2384180128185374714}
   - component: {fileID: 7183132891886614038}
   - component: {fileID: 4084707183492299874}
+  - component: {fileID: 7244391496901701252}
   m_Layer: 0
   m_Name: Animator
   m_TagString: Untagged
@@ -289,3 +290,15 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7244391496901701252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7573894951682647038}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71e570c644547b64e9da979b661b0735, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SkillObject_AnimationTriggers

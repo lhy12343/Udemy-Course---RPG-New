@@ -28,7 +28,7 @@ public enum SkillUpgradeType
     TimeEcho,                       // 基础时间回响（在原地生成一个回响体）
     TimeEcho_SingleAttack,          // 单体攻击（回响体对单个敌人发动攻击）
     TimeEcho_MultiAttack,           // 群体攻击（回响体对周围多个敌人发动攻击）
-    TimeEcho_ChanceToMultiply,      // 概率倍增（有几率生成多个回响体）
+    TimeEcho_ChanceToDuplicate,      // 概率倍增（有几率生成多个回响体）
     TimeEcho_HealWisp,              // 治疗之灵（回响体附带治疗效果）
     TimeEcho_CleanseWisp,           // 净化之灵（回响体附带净化负面状态的效果）
     TimeEcho_CooldownWisp           // 冷却之灵（回响体附带技能冷却缩减的效果）
