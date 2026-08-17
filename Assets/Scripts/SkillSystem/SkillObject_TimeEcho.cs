@@ -2,42 +2,91 @@ using UnityEngine;
 
 public class SkillObject_TimeEcho : SkillObject_Base
 {
+    [SerializeField] private float wispMoveSpeed = 15f;
     [SerializeField] private GameObject onDeathVfx;
     [SerializeField] private LayerMask whatIsGround;
+    private bool shouldMoveToPlayer;
+
+    private Transform playerTransform;
     private Skill_TimeEcho echoManager;
+    private TrailRenderer wispTrail;
+    private Entity_Health playerhealth;
+    private SkillObject_Health echoHealth;
+    private Player_SkillManager skillManager;
+    private Entity_StatusHandler statusHandler;
 
     public int maxAttacks { get; private set; }
 
-    public void SetupEcho(Skill_TimeEcho echoManager)
+    public void SetupEcho(Skill_TimeEcho echoManager, bool snapBesidePlayer = true)
     {
         this.echoManager = echoManager;
         playerStats = echoManager.player.stats;
         damageScaleData = echoManager.damageScaleData;
         owner = echoManager.player;
         maxAttacks = echoManager.GetMaxAttacks();
+        playerTransform = echoManager.transform.root;
+        playerhealth = echoManager.player.health;
+        skillManager = echoManager.skillManager;
+        statusHandler = echoManager.player.statusHandler;
 
-        SnapBesideTarget();
+        Invoke(nameof(HandleExpire), echoManager.GetEchoDuration());
         FlipToTarget();
+
+        echoHealth = GetComponent<SkillObject_Health>();
+        wispTrail = GetComponentInChildren<TrailRenderer>();
+        wispTrail.gameObject.SetActive(false);
+
+        // 分身（概率倍增）有指定的生成位置（敌人旁边），不再贴到玩家旁边
+        if (snapBesidePlayer)
+            SnapBesidePlayer();
+
         anim.SetBool("canAttack", maxAttacks > 0);
-        Invoke(nameof(HandleDeath), echoManager.GetEchoDuration());
     }
 
     private void Update()
     {
-        anim.SetFloat("yVelocity", rb.linearVelocity.y);
-        StopHorizontalMovement();
+        if (shouldMoveToPlayer)
+            HandleWispMovement();
+
+        else
+        {
+            anim.SetFloat("yVelocity", rb.linearVelocity.y);
+            StopHorizontalMovement();
+        }
     }
 
-    private void SnapBesideTarget()
+    private void HandlePlayerTouch()
+    {
+        float healAmount = echoHealth.lastDamageTaken * echoManager.GetPercentOfDamageHealed();
+        playerhealth.IncreaseHealth(healAmount);
+
+        float amountInSeconds = echoManager.GetCooldownReduceInSeconds();
+        skillManager.ReduceAllSkillCooldownBy(amountInSeconds);
+
+        if (echoManager.CanRemoveNegativeEffects())
+            statusHandler.RemoveAllNegativeEffects();
+    }
+
+
+    private void HandleWispMovement()
+    {
+        transform.position = Vector2.MoveTowards(transform.position, playerTransform.position, wispMoveSpeed * Time.deltaTime);
+
+        if (Vector2.Distance(transform.position, playerTransform.position) < .5f)
+        {
+            HandlePlayerTouch();
+            Destroy(gameObject);
+        }
+    }
+
+    private void SnapBesidePlayer()
     {
         Transform target = FindClosestTarget();
 
-        if (target == null)
-            return;
+        // 生成在玩家角色旁边（不再贴到敌人身边）；有敌人时站到靠近敌人的那一侧，朝向由 FlipToTarget 负责
+        float side = target != null && target.position.x < playerTransform.position.x ? -1 : 1;
 
-        // 贴到目标身边，保持当前所在侧（左/右），让概率倍增能左右交替出现
-        float side = transform.position.x >= target.position.x ? 1 : -1;
-        transform.position = target.position + new Vector3(side, 0);
+        transform.position = playerTransform.position + new Vector3(side, 0);
     }
 
     private void FlipToTarget()
@@ -60,7 +109,8 @@ public class SkillObject_TimeEcho : SkillObject_Base
 
         if (Random.value < echoManager.GetDuplicateChance())
         {
-            // 分身出现在离玩家（角色）最近的敌人身边
+            // 分身生成在敌人旁边，且与父回响（当前回响）相反的一侧 → 左右交替：
+            // 父回响在敌人左边则分身生成在右边，父回响在右边则分身生成在左边。
             Transform target = owner != null ? FindClosestTargetTo(owner.transform, 10f) : FindClosestTarget();
             if (target == null)
                 return;
@@ -73,7 +123,30 @@ public class SkillObject_TimeEcho : SkillObject_Base
     public void HandleDeath()
     {
         Instantiate(onDeathVfx, transform.position, Quaternion.identity);
+
+        // 被敌人击杀时才释放光灵；化为光灵后取消自然到期销毁
+        if (echoManager.ShouldBeWisp())
+        {
+            CancelInvoke(nameof(HandleExpire));
+            TurnIntoWisp();
+        }
+        else
+            Destroy(gameObject);
+    }
+
+    // 自然到期：直接销毁，不产生光灵（光灵只在回响被击杀时释放）
+    private void HandleExpire()
+    {
+        Instantiate(onDeathVfx, transform.position, Quaternion.identity);
         Destroy(gameObject);
+    }
+
+    private void TurnIntoWisp()
+    {
+        shouldMoveToPlayer = true;
+        anim.gameObject.SetActive(false);
+        wispTrail.gameObject.SetActive(true);
+        rb.simulated = false;
     }
 
     private void StopHorizontalMovement()

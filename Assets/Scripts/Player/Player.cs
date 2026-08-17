@@ -93,14 +93,17 @@ public class Player : Entity
 
     public void TeleportPlayer(Vector3 position) => transform.position = position;
 
+    // 减速期间的原始值快照，供协程自然结束或净化强制解除（RestoreAfterSlowDown）时恢复
+    private float originalMoveSpeed;
+    private float originalJumpForce;
+    private float originalAnimSpeed;
+    private Vector2 originalWallJump;
+    private Vector2 originalJumpAttack;
+    private Vector2[] originalAttackVelocity;
+
     protected override IEnumerator SlowDownEntityCo(float duration, float slowMultiplier)
     {
-        float originalMoveSpeed = moveSpeed;
-        float originalJumpForce = jumpForce;
-        float originalAnimSpeed = anim.speed;
-        Vector2 originalWallJump = wallJumpForce;
-        Vector2 originalJumpAttack = jumpAttackVelocity;
-        Vector2[] originalAttackVelocity = attackVelocity;
+        SaveMovementSnapshot();
 
         float speedMultiplier = 1 - slowMultiplier;
 
@@ -117,6 +120,27 @@ public class Player : Entity
 
         yield return new WaitForSeconds(duration);
 
+        RestoreMovementSnapshot();
+    }
+
+    // 净化等效果强制解除减速时调用：立即恢复被减速修改的属性
+    protected override void RestoreAfterSlowDown()
+    {
+        RestoreMovementSnapshot();
+    }
+
+    private void SaveMovementSnapshot()
+    {
+        originalMoveSpeed = moveSpeed;
+        originalJumpForce = jumpForce;
+        originalAnimSpeed = anim.speed;
+        originalWallJump = wallJumpForce;
+        originalJumpAttack = jumpAttackVelocity;
+        originalAttackVelocity = (Vector2[])attackVelocity.Clone();
+    }
+
+    private void RestoreMovementSnapshot()
+    {
         moveSpeed = originalMoveSpeed;
         jumpForce = originalJumpForce;
         anim.speed = originalAnimSpeed;

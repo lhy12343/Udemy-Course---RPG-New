@@ -63,6 +63,11 @@ public class Skill_Base : MonoBehaviour
 
     protected bool OnCooldown() => Time.time < lastTimeUsed + cooldown;
     public void SetSkillOnCooldown() => lastTimeUsed = Time.time;
-    public void ResetCooldownBy(float cooldownReduction) => lastTimeUsed += cooldownReduction;
+    public void ReduceCooldownBy(float cooldownReduction)
+    {
+        // 只在技能处于冷却中时缩减，避免把已就绪的技能重新推入冷却
+        if (OnCooldown())
+            lastTimeUsed += cooldownReduction;
+    }
     public void ResetCooldown() => lastTimeUsed = Time.time - cooldown;
 }

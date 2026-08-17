@@ -121,6 +121,25 @@ public class Entity : MonoBehaviour
         yield return null;
     }
 
+    /// <summary>
+    /// 强制解除减速（净化等效果使用）：停止减速协程并恢复被减速修改的属性
+    /// </summary>
+    public void StopSlowDown()
+    {
+        if (slowDownCo != null)
+            StopCoroutine(slowDownCo);
+
+        RestoreAfterSlowDown();
+    }
+
+    /// <summary>
+    /// 子类覆盖：在减速被强制解除时恢复被减速修改的属性
+    /// </summary>
+    protected virtual void RestoreAfterSlowDown()
+    {
+
+    }
+
 
 
     /// <summary>

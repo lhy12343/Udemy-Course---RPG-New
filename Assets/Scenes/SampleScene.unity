@@ -1006,12 +1006,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skill_TimeEcho
   skillType: 1
-  upgradeType: 18
+  upgradeType: 19
   cooldown: 0
   timeEchoPrefab: {fileID: 1510911568230443093, guid: 7f0a31f1c1a73e6469ef20b383fe3abe, type: 3}
   timeEchoDuration: 15
   maxAttacks: 3
   duplicateChance: 0.3
+  damagePercentHealed: 0.3
+  cooldownReducedInSeconds: 1
 --- !u!1 &146870900
 GameObject:
   m_ObjectHideFlags: 0
@@ -2835,7 +2837,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74af104fdc950f242ae13367decbd91d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity_Health
-  currentHealth: 0
+  currentHealth: 50
   isDead: 0
   regenInterval: 1
   canRegenerateHealth: 1
@@ -2890,7 +2892,7 @@ MonoBehaviour:
       baseValue: 1000
       modifiers: []
     healthRegen:
-      baseValue: 50
+      baseValue: 0
       modifiers: []
   offense:
     attackSpeed:
@@ -3348,7 +3350,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -83.3313, y: -304.2234}
+  m_AnchoredPosition: {x: -83.3313, y: -304.2233}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &377541466
@@ -14271,7 +14273,7 @@ GameObject:
   - component: {fileID: 752300337}
   - component: {fileID: 752300336}
   m_Layer: 5
-  m_Name: "UI_TreeNode - \u51C0\u5316"
+  m_Name: "UI_TreeNode - \u51C0\u5316\u5FAE\u5149"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14343,7 +14345,7 @@ MonoBehaviour:
   isUnlocked: 0
   isLocked: 0
   skillData: {fileID: 11400000, guid: f90e6842774120f47860fd581dddf884, type: 2}
-  SkillName: "\u51C0\u5316"
+  SkillName: "\u51C0\u5316\u5FAE\u5149"
   skillIcon: {fileID: 1264707208}
   lockedColorHex: '#9F9797'
 --- !u!1 &756662860
@@ -57714,7 +57716,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -83.3313, y: -156.72331}
+  m_AnchoredPosition: {x: -83.3313, y: -156.72327}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &914739339
@@ -62278,8 +62280,12 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8903317527091088739, guid: 5987031cbb69c5243bba04d8828d7e7f, type: 3}
+      propertyPath: offense.damage.baseValue
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 8903317527091088739, guid: 5987031cbb69c5243bba04d8828d7e7f, type: 3}
       propertyPath: resources.maxHealth.baseValue
-      value: 10000
+      value: 5000
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
