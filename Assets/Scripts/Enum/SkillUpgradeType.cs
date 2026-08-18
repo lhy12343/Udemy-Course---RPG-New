@@ -31,6 +31,11 @@ public enum SkillUpgradeType
     TimeEcho_ChanceToDuplicate,      // 概率倍增（有几率生成多个回响体）
     TimeEcho_HealWisp,              // 治疗之灵（回响体附带治疗效果）
     TimeEcho_CleanseWisp,           // 净化之灵（回响体附带净化负面状态的效果）
-    TimeEcho_CooldownWisp           // 冷却之灵（回响体附带技能冷却缩减的效果）
+    TimeEcho_CooldownWisp,           // 冷却之灵（回响体附带技能冷却缩减的效果）
+
+    // ================== 领域展开技能树 ==================
+    Domain_SlowingDown, // 创建一个区域，使敌人减速90-100%。你可以自由移动并战斗。
+    Domain_EchoSpam, // 你不能再移动，但你可以用时间回声技能对敌人进行连续攻击
+    Domain_ShardSpam //你不能再移动，但你可以用时间碎片技能连续攻击敌人。
 
 }

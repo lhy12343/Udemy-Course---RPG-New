@@ -24,7 +24,7 @@ public class Entity : MonoBehaviour
     public bool isInvincible { get; set; }
 
     [Header("Collision detection")]
-    [SerializeField] protected LayerMask whatIsGround;
+    public LayerMask whatIsGround;
     [SerializeField] private float groundCheckDistance;
     [SerializeField] private float wallCheckDistance;
     [SerializeField] private Transform groundCheck;          // 地面检测点（脚下）

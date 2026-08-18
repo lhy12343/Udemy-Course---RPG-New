@@ -32,6 +32,16 @@ public abstract class PlayerState : EntityState
             skillManager.dash.SetSkillOnCooldown();
             stateMachine.ChangeState(player.dashState);
         }
+
+        if (input.Player.UltimateSpell.WasPressedThisFrame() && skillManager.domainExpansion.CanUseSkill())
+        {
+            if (skillManager.domainExpansion.InstantDomain())
+                skillManager.domainExpansion.CreateDomain();
+            else
+                stateMachine.ChangeState(player.domainExpansionState);
+
+            skillManager.domainExpansion.SetSkillOnCooldown();
+        }
     }
 
     public override void UpdateAnimationParameters()
@@ -43,7 +53,7 @@ public abstract class PlayerState : EntityState
 
     private bool CanDash()
     {
-        if(skillManager.dash.CanUseSkill() == false)
+        if (skillManager.dash.CanUseSkill() == false)
             return false;
 
         if (player.wallDetected)

@@ -902,6 +902,7 @@ GameObject:
   - component: {fileID: 120850688}
   - component: {fileID: 120850689}
   - component: {fileID: 120850690}
+  - component: {fileID: 120850691}
   m_Layer: 7
   m_Name: Skills_Holder
   m_TagString: Untagged
@@ -1014,6 +1015,21 @@ MonoBehaviour:
   duplicateChance: 0.3
   damagePercentHealed: 0.3
   cooldownReducedInSeconds: 1
+--- !u!114 &120850691
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 120850685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78437528004f9cd41accb34bf908c55d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Skill_DomainExpansion
+  skillType: 4
+  upgradeType: 22
+  cooldown: 0
 --- !u!1 &146870900
 GameObject:
   m_ObjectHideFlags: 0
@@ -2754,6 +2770,8 @@ MonoBehaviour:
   jumpAttackVelocity: {x: 6, y: -6}
   attackVelocityDuration: 0.1
   comboResetTime: 1
+  riseSpeed: 25
+  riseMaxDistance: 3
   moveSpeed: 8
   jumpForce: 12
   wallJumpForce: {x: 6, y: 12}
@@ -60825,6 +60843,10 @@ MonoBehaviour:
   connectionDetails:
   - childNode: {fileID: 609794535}
     direction: 7
+    length: 165
+    rotation: 0
+  - childNode: {fileID: 0}
+    direction: 0
     length: 165
     rotation: 0
   connections:
