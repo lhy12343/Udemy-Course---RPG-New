@@ -36,24 +36,34 @@ public class Enemy : Entity
     [SerializeField] private Transform playerCheck;
     [SerializeField] private float playerCheckDistance = 10;
     public Transform player { get; private set; }
+    public float activeSlowMultiplier { get; private set; } = 1;
+    private float originalAnimSpeed = 1f; // 减速前的动画速度，减速结束后恢复，避免累乘
+
+    protected override void Awake()
+    {
+        base.Awake();
+        if (anim != null)
+            originalAnimSpeed = anim.speed;
+        rb.interpolation = RigidbodyInterpolation2D.Interpolate; // 渲染插值，减少低速移动时的抖动
+    }
+
+    public float GetMoveSpeed() => moveSpeed * activeSlowMultiplier;
+    public float GetBattleMoveSpeed() => battleMoveSpeed * activeSlowMultiplier;
 
     protected override IEnumerator SlowDownEntityCo(float duration, float slowMultiplier)
     {
-        float originalMoveSpeed = moveSpeed;
-        float originalBattleSpeed = battleMoveSpeed;
-        float originalAnimSpeed = anim.speed;
-
-        float speedMultiplier = 1 - slowMultiplier;
-
-        moveSpeed *= speedMultiplier;
-        battleMoveSpeed *= speedMultiplier;
-        anim.speed *= speedMultiplier;
+        activeSlowMultiplier = 1 - slowMultiplier;
+        anim.speed = originalAnimSpeed * activeSlowMultiplier; // 赋值而非累乘，避免连续减速时动画速度无限缩小
 
         yield return new WaitForSeconds(duration);
+        StopSlowDown();
+    }
 
-        moveSpeed = originalMoveSpeed;
-        battleMoveSpeed = originalBattleSpeed;
+    public override void StopSlowDown()
+    {
+        activeSlowMultiplier = 1;
         anim.speed = originalAnimSpeed;
+        base.StopSlowDown();
     }
 
 
@@ -62,14 +72,12 @@ public class Enemy : Entity
     public override void EntityDeath()
     {
         base.EntityDeath();
-        
+
         stateMachine.ChangeState(deadState);
     }
 
-    /// <summary>
     /// 由 Player.OnPlayerDeath 事件调用，让敌人退出当前战斗状态并回到待机。
     /// ChangeState 会自动执行当前状态的 Exit 和 idleState 的 Enter。
-    /// </summary>
     private void HandlePlayerDeath()
     {
         stateMachine.ChangeState(idleState);

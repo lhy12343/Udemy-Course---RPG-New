@@ -2,16 +2,46 @@ using UnityEngine;
 
 public class Skill_DomainExpansion : Skill_Base
 {
+    [SerializeField] private GameObject domainPrefab;
+
+    [Header("Slowing Down Upgrade")]
+    [SerializeField] private float slowDownPercent = .8f;
+    [SerializeField] private float slowDownDomainDuration = 5f;
+
+    [Header("Spell Casting Upgrade")]
+    [SerializeField] private float spellCastingDomainSlowDown = 1f;
+    [SerializeField] private float spellCastingDomainDuration = 8f;
+
+    [Header("Domain details")]
+    public float maxDomainSize = 10f;
+    public float expandSpeed = 3f;
+
+    public float GetDomainDuration()
+    {
+        if (upgradeType == SkillUpgradeType.Domain_SlowingDown)
+            return slowDownDomainDuration;
+        else
+            return spellCastingDomainDuration;
+    }
+
+    public float GetSlowPercentage()
+    {
+        if (upgradeType == SkillUpgradeType.Domain_SlowingDown)
+            return slowDownPercent;
+        else
+            return spellCastingDomainSlowDown;
+    }
 
     public bool InstantDomain()
     {
 
-        return upgradeType == SkillUpgradeType.Domain_SlowingDown
-        && upgradeType != SkillUpgradeType.Domain_EchoSpam;
+        return upgradeType != SkillUpgradeType.Domain_EchoSpam
+            && upgradeType != SkillUpgradeType.Domain_ShardSpam;
     }
 
     public void CreateDomain()
     {
-        Debug.Log("创建技能对象!");
+        GameObject domain = Instantiate(domainPrefab, transform.position, Quaternion.identity);
+        domain.GetComponent<SkillObject_DomainExpansion>().SetupDomain(this);
     }
 }

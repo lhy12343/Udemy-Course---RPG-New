@@ -1030,6 +1030,13 @@ MonoBehaviour:
   skillType: 4
   upgradeType: 22
   cooldown: 0
+  domainPrefab: {fileID: 7035278970289611348, guid: 6d5bde7634763d649803a3d82f253c1c, type: 3}
+  slowDownPercent: 0.8
+  slowDownDomainDuration: 10
+  spellCastingDomainSlowDown: 1
+  spellCastingDomainDuration: 8
+  maxDomainSize: 10
+  expandSpeed: 3
 --- !u!1 &146870900
 GameObject:
   m_ObjectHideFlags: 0
@@ -2932,10 +2939,10 @@ MonoBehaviour:
       baseValue: 0
       modifiers: []
     iceDamage:
-      baseValue: 0
+      baseValue: 10
       modifiers: []
     lightningDamage:
-      baseValue: 100
+      baseValue: 0
       modifiers: []
   defense:
     armor:

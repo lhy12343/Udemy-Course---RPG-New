@@ -26,6 +26,8 @@ public class Entity_VFX : MonoBehaviour
     [SerializeField] private Color burnVfx = Color.red;
     [SerializeField] private Color shockVfx = Color.yellow;
 
+    private Coroutine statusVfxCoroutine; // 状态特效（冰/火/雷）协程引用，避免重复施放时多个协程同时改颜色造成闪烁
+
     private void Awake()
     {
         entity = GetComponent<Entity>();
@@ -35,18 +37,24 @@ public class Entity_VFX : MonoBehaviour
 
     public void PlayOnStatusVfx(float duration, ElementType element)
     {
+        // 重复施加状态效果时，先停掉上一次的闪烁协程：
+        // 否则多个协程同时每 0.25s 改写 sr.color，颜色互相覆盖造成乱闪
+        if (statusVfxCoroutine != null)
+            StopCoroutine(statusVfxCoroutine);
+
         if (element == ElementType.Ice)
-            StartCoroutine(PlayStatusVfxCo(duration, chillVfx));
+            statusVfxCoroutine = StartCoroutine(PlayStatusVfxCo(duration, chillVfx));
 
         else if (element == ElementType.Fire)
-            StartCoroutine(PlayStatusVfxCo(duration, burnVfx));
+            statusVfxCoroutine = StartCoroutine(PlayStatusVfxCo(duration, burnVfx));
         else if (element == ElementType.Lightning)
-            StartCoroutine(PlayStatusVfxCo(duration, shockVfx));
+            statusVfxCoroutine = StartCoroutine(PlayStatusVfxCo(duration, shockVfx));
     }
 
     public void StopAllVfx()
     {
         StopAllCoroutines();
+        statusVfxCoroutine = null;
         sr.color = Color.white;
         sr.material = originalMaterial;
     }
@@ -71,6 +79,7 @@ public class Entity_VFX : MonoBehaviour
         }
 
         sr.color = Color.white; // 恢复原始颜色
+        statusVfxCoroutine = null;
     }
 
     public void CreateOnHitVFX(Transform target, bool isCrit,ElementType element)

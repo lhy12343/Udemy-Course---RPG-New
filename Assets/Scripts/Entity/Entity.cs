@@ -37,6 +37,7 @@ public class Entity : MonoBehaviour
     private bool isKnocked; // 击退锁：为 true 时 SetVelocity 不覆写速度，保证击退不被移动输入打断
     private Coroutine knockbackCo; // 击退协程引用，用于中断上一次击退
     private Coroutine slowDownCo; // 击退减速协程引用，用于中断上一次击退减速
+    private string slowDownSource; // 当前减速来源（如 "ice" / "domain"），用于同源刷新、异源让位
 
     protected virtual void Awake()
     {
@@ -58,11 +59,7 @@ public class Entity : MonoBehaviour
         stateMachine.UpdateActiveState();
     }
 
-    /// <summary>
     /// 接收击退，中断上一次击退协程后启动新的
-    /// </summary>
-    /// <param name="knockback">击退方向与力度</param>
-    /// <param name="duration">击退持续时间</param>
     public void ReciveKnockback(Vector2 knockback, float duration)
     {
         if (knockbackCo != null)
@@ -71,9 +68,7 @@ public class Entity : MonoBehaviour
         knockbackCo = StartCoroutine(KnockbackCo(knockback, duration));
     }
 
-    /// <summary>
     /// 中断当前击退协程并解锁速度，供眩晕等状态强制接管位移时使用
-    /// </summary>
     public void StopKnockback()
     {
         if (knockbackCo != null)
@@ -81,9 +76,7 @@ public class Entity : MonoBehaviour
         isKnocked = false;
     }
 
-    /// <summary>
     /// 击退协程：锁定速度 → 等待 duration → 清零速度并解锁
-    /// </summary>
     private IEnumerator KnockbackCo(Vector2 knockback, float duration)
     {
         isKnocked = true;
@@ -95,9 +88,7 @@ public class Entity : MonoBehaviour
         isKnocked = false;
     }
 
-    /// <summary>
     /// 动画事件回调，转发到当前状态处理
-    /// </summary>
     public void CurrentStateAnimationTrigger()
     {
         stateMachine.currentState.AnimationTrigger();
@@ -108,12 +99,28 @@ public class Entity : MonoBehaviour
 
     }
 
-    public virtual void SlowDownEntity(float duration, float slowMultiplier)
+    public virtual void SlowDownEntity(float duration, float slowMultiplier, bool canOverrideSlowEffect = false, string source = null)
     {
         if (slowDownCo != null)
-            StopCoroutine(slowDownCo);
+        {
+            // 允许覆盖（领域）或同源刷新（冰霜重复施加重新计时）时，才接管当前减速
+            if (canOverrideSlowEffect || (source != null && source == slowDownSource))
+                StopCoroutine(slowDownCo);
+            else
+                return;
+        }
+        
+        slowDownSource = source;
+        slowDownCo = StartCoroutine(SlowDownEntityRoutine(duration, slowMultiplier));
+    }
 
-        slowDownCo = StartCoroutine(SlowDownEntityCo(duration, slowMultiplier));
+    // 包装协程：减速协程自然结束后必须把 slowDownCo 置空，否则该引用永远非空，
+    // SlowDownEntity 的"已在减速"守卫会永久拦截后续减速（如冰霜），导致减速只生效一次
+    private IEnumerator SlowDownEntityRoutine(float duration, float slowMultiplier)
+    {
+        yield return SlowDownEntityCo(duration, slowMultiplier);
+        slowDownCo = null;
+        slowDownSource = null;
     }
 
     protected virtual IEnumerator SlowDownEntityCo(float duration, float slowMultiplier)
@@ -121,20 +128,18 @@ public class Entity : MonoBehaviour
         yield return null;
     }
 
-    /// <summary>
     /// 强制解除减速（净化等效果使用）：停止减速协程并恢复被减速修改的属性
-    /// </summary>
-    public void StopSlowDown()
+    public virtual void StopSlowDown()
     {
         if (slowDownCo != null)
             StopCoroutine(slowDownCo);
 
+        slowDownCo = null; // 停止后释放引用，避免防覆盖守卫永久拦截后续减速
+        slowDownSource = null;
         RestoreAfterSlowDown();
     }
 
-    /// <summary>
     /// 子类覆盖：在减速被强制解除时恢复被减速修改的属性
-    /// </summary>
     protected virtual void RestoreAfterSlowDown()
     {
 
@@ -142,9 +147,7 @@ public class Entity : MonoBehaviour
 
 
 
-    /// <summary>
     /// 设置速度并自动翻转朝向。击退期间不生效
-    /// </summary>
     public void SetVelocity(float xVelocity, float yVelocity)
     {
         if (isKnocked)
@@ -154,9 +157,7 @@ public class Entity : MonoBehaviour
         HandleFlip(xVelocity);
     }
 
-    /// <summary>
     /// 根据水平速度方向翻转角色
-    /// </summary>
     public void HandleFlip(float xVelocity)
     {
         if (xVelocity > 0.01f && facingRight == false)
@@ -165,9 +166,7 @@ public class Entity : MonoBehaviour
             Flip();
     }
 
-    /// <summary>
     /// 执行翻转：绕 Y 轴旋转 180°，同步更新朝向状态
-    /// </summary>
     public void Flip()
     {
         facingRight = !facingRight;
@@ -177,9 +176,7 @@ public class Entity : MonoBehaviour
         OnFlipped?.Invoke();
     }
 
-    /// <summary>
     /// 每帧检测地面和墙体碰撞，结果存入 groundDetected / wallDetected
-    /// </summary>
     private void HandleCollisionDetection()
     {
         groundDetected = Physics2D.Raycast(groundCheck.position, Vector2.down, groundCheckDistance, whatIsGround);
@@ -195,9 +192,7 @@ public class Entity : MonoBehaviour
         }
     }
 
-    /// <summary>
     /// 场景视图中绘制地面和墙体检测射线
-    /// </summary>
     protected virtual void OnDrawGizmos()
     {
         Gizmos.DrawLine(groundCheck.position, groundCheck.position + new Vector3(0, -groundCheckDistance));

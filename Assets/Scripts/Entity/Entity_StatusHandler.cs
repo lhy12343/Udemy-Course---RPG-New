@@ -14,6 +14,7 @@ public class Entity_StatusHandler : MonoBehaviour
     [SerializeField] private float currentCharge;
     [SerializeField] private float maximumCharge = 1f;
     private Coroutine shockCo;
+    private Coroutine chillCo; // 冰霜计时协程引用：重复施加时先停旧的，从新一击重新计时
 
     private void Awake()
     {
@@ -123,16 +124,21 @@ public class Entity_StatusHandler : MonoBehaviour
         float iceResistance = entityStats.GetElementalResistance(ElementType.Ice);
         float finalDuration = duration * (1 - iceResistance);
 
-        StartCoroutine(ChilledEffectCo(finalDuration, slowMultiplier));
+        // 重复施加冰霜：停掉旧计时协程，以新一击开始重新计时，避免旧协程到期提前清掉冰霜状态
+        if (chillCo != null)
+            StopCoroutine(chillCo);
+
+        chillCo = StartCoroutine(ChilledEffectCo(finalDuration, slowMultiplier));
     }
 
     private IEnumerator ChilledEffectCo(float duration, float slowMultiplier)
     {
-        entity.SlowDownEntity(duration, slowMultiplier);
+        entity.SlowDownEntity(duration, slowMultiplier, false, "ice");
         currentEffect = ElementType.Ice; // 设置当前效果为冰
         entityVfx.PlayOnStatusVfx(duration, ElementType.Ice);
 
         yield return new WaitForSeconds(duration);
+        chillCo = null;
         currentEffect = ElementType.None; // 效果结束后重置
     }
 
@@ -140,6 +146,8 @@ public class Entity_StatusHandler : MonoBehaviour
     {
         if (element == ElementType.Lightning && currentEffect == ElementType.Lightning)
             return true;
+        if (element == ElementType.Ice && currentEffect == ElementType.Ice)
+            return true; // 冰霜允许重复施加，以新一击刷新计时
         return currentEffect == ElementType.None;
     }
 }
