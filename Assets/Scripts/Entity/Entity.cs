@@ -2,9 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-/// <summary>
 /// 实体基类，提供动画、物理、朝向翻转、碰撞检测、击退等核心功能
-/// </summary>
 public class Entity : MonoBehaviour
 {
     public event Action OnFlipped;

@@ -1,11 +1,10 @@
 using System.Collections;
 using UnityEngine;
 
-/// <summary>
 /// 敌人基类，定义战斗参数、玩家检测和巡逻逻辑
-/// </summary>
 public class Enemy : Entity
 {
+    public Enemy_Health health { get; private set; }
     public Enemy_IdleState idleState;
     public Enemy_MoveState moveState;
     public Enemy_Attackstate attackState;
@@ -39,16 +38,16 @@ public class Enemy : Entity
     public float activeSlowMultiplier { get; private set; } = 1;
     private float originalAnimSpeed = 1f; // 减速前的动画速度，减速结束后恢复，避免累乘
 
+    public float GetMoveSpeed() => moveSpeed * activeSlowMultiplier;
+    public float GetBattleMoveSpeed() => battleMoveSpeed * activeSlowMultiplier;
     protected override void Awake()
     {
         base.Awake();
+        health = GetComponent<Enemy_Health>();
         if (anim != null)
             originalAnimSpeed = anim.speed;
         rb.interpolation = RigidbodyInterpolation2D.Interpolate; // 渲染插值，减少低速移动时的抖动
     }
-
-    public float GetMoveSpeed() => moveSpeed * activeSlowMultiplier;
-    public float GetBattleMoveSpeed() => battleMoveSpeed * activeSlowMultiplier;
 
     protected override IEnumerator SlowDownEntityCo(float duration, float slowMultiplier)
     {

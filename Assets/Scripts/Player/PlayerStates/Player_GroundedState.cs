@@ -1,8 +1,6 @@
 using UnityEngine;
 
-/// <summary>
 /// 玩家地面状态基类，处理跳跃、下落和攻击状态转换
-/// </summary>
 public class Player_GroundedState : PlayerState
 {
     public Player_GroundedState(Player player, StateMachine stateMachine, string animBoolName) : base(player, stateMachine, animBoolName)

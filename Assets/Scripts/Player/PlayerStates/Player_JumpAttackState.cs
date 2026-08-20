@@ -1,8 +1,6 @@
 using UnityEngine;
 
-/// <summary>
 /// 玩家跳跃攻击状态，空中向下砸击
-/// </summary>
 public class Player_JumpAttackState : PlayerState
 {
     private Player_Combat combat;

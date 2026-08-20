@@ -1,8 +1,6 @@
 using UnityEngine;
 
-/// <summary>
 /// 敌人受击眩晕状态：暂时中断追击或攻击，并表现击退效果。
-/// </summary>
 public class Enemy_StunnedState : EnemyState
 {
     private Enemy_VFX vfx;

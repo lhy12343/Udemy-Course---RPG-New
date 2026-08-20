@@ -1,8 +1,6 @@
 using UnityEngine;
 
-/// <summary>
 /// 通用状态机，管理当前状态的切换、进入和退出
-/// </summary>
 public class StateMachine
 {
     public EntityState currentState { get; private set; }

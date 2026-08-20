@@ -1,9 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
 /// 实体生命值组件，管理 HP、受伤、击退方向与死亡逻辑
-/// </summary>
 public class Entity_Health : MonoBehaviour, IDamgable
 {
     private Slider helthBar;
@@ -12,11 +10,12 @@ public class Entity_Health : MonoBehaviour, IDamgable
     private Entity_Stats entityStats;
 
     [SerializeField] protected float currentHealth;
-    [SerializeField] protected bool isDead;
     [Header("Health regen")]
     [SerializeField] private float regenInterval = 1f;
     [SerializeField] private bool canRegenerateHealth = true;
     public float lastDamageTaken {get; private set; }
+    public bool isDead { get; private set; }
+    protected bool canTakeDamage = true;
 
     [Header("On Damage Knockback")]
     [SerializeField] private Vector2 knockbackPower = new Vector2(1.5f, 2.5f);
@@ -65,7 +64,7 @@ public class Entity_Health : MonoBehaviour, IDamgable
 
     private bool TakeDamage(float damage, float elementalDamage, ElementType element, Transform damageDealer, bool applyKnockback)
     {
-        if (isDead)
+        if (isDead || canTakeDamage == false)
             return false;
 
         // 技能对象（如时间回响）没有 Entity 组件，entity 可能为 null，需空安全判断
@@ -98,6 +97,8 @@ public class Entity_Health : MonoBehaviour, IDamgable
         return true;
     }
 
+    public void SetCanTakeDamage(bool canTakeDamage) => this.canTakeDamage = canTakeDamage;
+
     private bool AttackEvaded()
     {
         if (entityStats == null)
@@ -128,9 +129,7 @@ public class Entity_Health : MonoBehaviour, IDamgable
         UpdateHealthBar();
     }
 
-    /// <summary>
     /// 扣血，HP 归零时触发死亡
-    /// </summary>
     public void ReduceHp(float damage)
     {
         entityVFX?.PlayOnDamageVfx();

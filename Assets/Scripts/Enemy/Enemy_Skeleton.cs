@@ -1,8 +1,6 @@
 using UnityEngine;
 
-/// <summary>
 /// 骷髅敌人，继承 Enemy，创建并初始化具体状态
-/// </summary>
 public class Enemy_Skeleton : Enemy, ICounterable
 {
     public bool CanBeCountered { get => canBeStunned; }
@@ -29,9 +27,9 @@ public class Enemy_Skeleton : Enemy, ICounterable
     [ContextMenu("Stun Enemy")]
     public void HandleCounter()
     {
-        if(CanBeCountered == false)
+        if (CanBeCountered == false)
             return;
-            
+
         stateMachine.ChangeState(stunnedState);
     }
 }

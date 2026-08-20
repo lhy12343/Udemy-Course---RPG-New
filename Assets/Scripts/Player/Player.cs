@@ -3,14 +3,10 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-/// <summary>
 /// 玩家控制器，继承 Entity，初始化所有玩家状态和输入
-/// </summary>
 public class Player : Entity
 {
-    /// <summary>
     /// 玩家死亡通知。其他对象可订阅该事件，在玩家死亡时停止与玩家相关的行为。
-    /// </summary>
     public static event Action OnPlayerDeath;
 
     private UI ui;

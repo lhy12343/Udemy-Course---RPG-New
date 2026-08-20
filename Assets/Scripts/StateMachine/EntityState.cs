@@ -1,8 +1,6 @@
 using UnityEngine;
 
-/// <summary>
 /// 状态基类，定义状态生命周期方法（Enter/Update/Exit）和动画参数更新
-/// </summary>
 public abstract class EntityState
 {
     protected StateMachine stateMachine;

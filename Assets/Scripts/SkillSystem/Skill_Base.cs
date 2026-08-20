@@ -36,6 +36,7 @@ public class Skill_Base : MonoBehaviour
         upgradeType = upgrade.upgradeType;
         cooldown = upgrade.cooldown;
         damageScaleData = upgrade.damageScaleData;
+        ResetCooldown();
     }
 
     public void ResetSkillUpgrade()

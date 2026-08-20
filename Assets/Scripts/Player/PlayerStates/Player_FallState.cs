@@ -1,8 +1,6 @@
 using UnityEngine;
 
-/// <summary>
 /// 玩家下落状态，着地切换回地面状态，碰墙切换墙滑
-/// </summary>
 public class Player_FallState : Player_AiredState
 {
     public Player_FallState(Player player, StateMachine stateMachine, string animBoolName) : base(player, stateMachine, animBoolName)

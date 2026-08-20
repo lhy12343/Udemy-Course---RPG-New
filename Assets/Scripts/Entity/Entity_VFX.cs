@@ -2,9 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-/// <summary>
 /// 实体视觉特效组件，处理受击闪烁等视觉效果
-/// </summary>
 public class Entity_VFX : MonoBehaviour
 {
 

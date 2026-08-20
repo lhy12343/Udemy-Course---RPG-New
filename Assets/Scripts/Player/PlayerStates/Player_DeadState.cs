@@ -1,8 +1,6 @@
 using UnityEngine;
 
-/// <summary>
 /// 玩家死亡后的最终状态：播放死亡动画，并停止输入和物理交互。
-/// </summary>
 public class Player_DeadState : PlayerState
 {
     public Player_DeadState(Player player, StateMachine stateMachine, string animBoolName) : base(player, stateMachine, animBoolName)

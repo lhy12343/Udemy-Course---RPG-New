@@ -1,8 +1,6 @@
 using UnityEngine;
 
-/// <summary>
 /// 玩家待机状态，零速度，输入方向键切换到移动
-/// </summary>
 public class Player_IdleState : Player_GroundedState
 {
     public Player_IdleState(Player player, StateMachine stateMachine, string stateName) : base(player, stateMachine, stateName)

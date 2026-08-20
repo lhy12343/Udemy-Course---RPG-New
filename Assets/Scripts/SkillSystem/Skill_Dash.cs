@@ -36,7 +36,6 @@ public class Skill_Dash : Skill_Base
 
     private void CreateClone()
     {
-        // 复用时间回响技能：在玩家位置生成一个时间回响（吸引敌人注意力）
         skillManager.timeEcho.CreateTimeEcho();
     }
 }

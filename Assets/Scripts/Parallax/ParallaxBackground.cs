@@ -1,8 +1,6 @@
 using UnityEngine;
 
-/// <summary>
 /// 视差背景管理器，控制多层背景跟随相机移动并循环
-/// </summary>
 public class ParallaxBackground : MonoBehaviour
 {
     private Camera mainCamera;

@@ -26,7 +26,7 @@ public class UI_TreeConnection : MonoBehaviour
         }
     }
 
-    public void DirectConnection(NodeDirectionType direction, float length,float offset, bool setSizeDelta = true)
+    public void DirectConnection(NodeDirectionType direction, float length, float offset, bool setSizeDelta = true)
     {
         bool shouldBeActive = direction != NodeDirectionType.None;
         rotationPoint.gameObject.SetActive(shouldBeActive);
@@ -44,7 +44,7 @@ public class UI_TreeConnection : MonoBehaviour
             _pendingLength = finalLength;
     }
 
-    /// <summary> 应用延迟设置的线长（在 delayCall 中调用，避免 OnValidate 期间触发 SendMessage） </summary>
+    // 应用延迟设置的线长（在 delayCall 中调用，避免 OnValidate 期间触发 SendMessage）
     public void ApplyPendingLength()
     {
         if (_pendingLength >= 0f)

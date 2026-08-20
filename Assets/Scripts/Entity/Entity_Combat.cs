@@ -1,8 +1,6 @@
 using UnityEngine;
 
-/// <summary>
 /// 实体战斗组件，负责攻击范围检测和目标伤害施加
-/// </summary>
 [RequireComponent(typeof(Entity_VFX))]
 [RequireComponent(typeof(Entity_Stats))]
 public class Entity_Combat : MonoBehaviour

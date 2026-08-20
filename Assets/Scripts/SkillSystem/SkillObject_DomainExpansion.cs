@@ -40,7 +40,16 @@ public class SkillObject_DomainExpansion : SkillObject_Base
             transform.localScale = Vector3.Lerp(transform.localScale, targetScale, expandSpeed * Time.deltaTime);
 
         if (isShrinking && sizeDiffrence < .1f)
-            Destroy(gameObject);
+        {
+            TerminateDomain();
+        }
+    }
+
+    private void TerminateDomain()
+    {
+        domainManager.ClearTargets();
+        domainManager.OnDomainDestroyed();
+        Destroy(gameObject);
     }
 
     private void ShrinkDomain()
@@ -56,7 +65,7 @@ public class SkillObject_DomainExpansion : SkillObject_Base
         if (enemy == null)
             return;
 
-        // canOverrideSlowEffect=true：领域减速优先，可覆盖冰霜等已有减速
+        domainManager.AddTarget(enemy);
         enemy.SlowDownEntity(duration, slowDownPercent, true, "domain");
     }
 
@@ -67,7 +76,9 @@ public class SkillObject_DomainExpansion : SkillObject_Base
         if (enemy == null)
             return;
 
+        domainManager.RemoveTarget(enemy);
         enemy.StopSlowDown();
     }
+
 }
 
