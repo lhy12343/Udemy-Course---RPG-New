@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Entity_Stats : MonoBehaviour
 {
-    public Stat_SetupSo defaultStatSetup;
+    public StatSetupDataSO defaultStatSetup;
 
 
     public Stat_ResourceGroup resources;

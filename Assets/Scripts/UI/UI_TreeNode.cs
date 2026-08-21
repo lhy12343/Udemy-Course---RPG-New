@@ -16,7 +16,7 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     public bool isLocked;
 
     [Header("Skill details")]
-    public Skill_DataSO skillData;
+    public SkillDataSO skillData;
     [SerializeField] private string SkillName;
     [SerializeField] private Image skillIcon;
     [SerializeField] private string lockedColorHex = "#9F9797";
