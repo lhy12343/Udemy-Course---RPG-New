@@ -28,9 +28,8 @@ public class Object_ItemPickup : MonoBehaviour
     {
         inventory = collision.GetComponent<Inventory_Base>();
 
-        if (inventory != null && inventory.CanAddItem())
+        if (inventory != null && inventory.AddItem(itemToAdd))
         {
-            inventory.AddItem(itemToAdd);
             Destroy(gameObject);
         }
 

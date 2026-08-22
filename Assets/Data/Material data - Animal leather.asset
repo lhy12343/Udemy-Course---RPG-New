@@ -15,3 +15,4 @@ MonoBehaviour:
   itemName: "\u52A8\u7269\u76AE\u9769"
   itemIcon: {fileID: -2080326310, guid: c197eab05aa854e4c8b156969bdfad76, type: 3}
   itemType: 0
+  maxStackSize: 2
