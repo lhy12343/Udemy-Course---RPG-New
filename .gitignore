@@ -108,3 +108,6 @@ InitTestScene*.unity*
 
 # Claude Code local settings (auto-generated per user)
 .claude/
+
+# TMPro dynamic font atlas runtime cache (Unity rewrites glyph/character tables on every run)
+Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset
