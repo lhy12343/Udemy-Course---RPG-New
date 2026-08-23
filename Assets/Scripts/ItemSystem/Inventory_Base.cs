@@ -9,6 +9,11 @@ public class Inventory_Base : MonoBehaviour
     public int maxInventorySize = 10;
     public List<Inventory_Item> itemList = new List<Inventory_Item>();
 
+    protected virtual void Awake()
+    {
+
+    }
+
     public bool CanAddItem() => itemList.Count < maxInventorySize;
 
     public bool CanAddItem(Inventory_Item itemToAdd)
@@ -71,7 +76,7 @@ public class Inventory_Base : MonoBehaviour
 
     public Inventory_Item FindItem(ItemDataSO itemData)
     {
-        return itemList.Find(item => item.itemData == itemData && item.CanAddStack());
+        return itemList.Find(item => item.itemData == itemData);
     }
 
     public void RemoveItem(Inventory_Item item)

@@ -3695,11 +3695,24 @@ MonoBehaviour:
   m_GameObject: {fileID: 310925586}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 17dc0b080ce1b634990dc7ae99939f64, type: 3}
+  m_Script: {fileID: 11500000, guid: a8966d59c04cca74891e939beafba050, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Inventory_Base
+  m_EditorClassIdentifier: Assembly-CSharp::Inventory_Player
   maxInventorySize: 10
   itemList: []
+  equipList:
+  - slotType: 1
+    equipedItem:
+      itemData: {fileID: 0}
+      stackSize: 0
+  - slotType: 2
+    equipedItem:
+      itemData: {fileID: 0}
+      stackSize: 0
+  - slotType: 3
+    equipedItem:
+      itemData: {fileID: 0}
+      stackSize: 0
 --- !u!1 &314531676
 GameObject:
   m_ObjectHideFlags: 0
@@ -4122,7 +4135,7 @@ GameObject:
   - component: {fileID: 331609668}
   - component: {fileID: 331609667}
   m_Layer: 9
-  m_Name: "Object_ItemPickup - \u52A8\u7269\u76AE\u9769"
+  m_Name: "Object_ItemPickup - \u6728\u5251"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4223,7 +4236,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2080326310, guid: c197eab05aa854e4c8b156969bdfad76, type: 3}
+  m_Sprite: {fileID: 163158356, guid: c197eab05aa854e4c8b156969bdfad76, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -4245,7 +4258,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9afba9adc4157142b67e745c6c09ed0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Object_ItemPickup
-  itemData: {fileID: 11400000, guid: 9fb32d2fd69f7634aa96849660526cb4, type: 2}
+  itemData: {fileID: 11400000, guid: 38903174e4b588447b4f8634f4f21474, type: 2}
 --- !u!4 &331609670
 Transform:
   m_ObjectHideFlags: 0
@@ -4255,7 +4268,7 @@ Transform:
   m_GameObject: {fileID: 331609666}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -11.41, y: 1.19, z: 0}
+  m_LocalPosition: {x: 6.9, y: 5.57, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -69452,7 +69465,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 155.50006, y: 0}
+  m_AnchoredPosition: {x: 155.5, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1853271492
