@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 [Serializable]
 public class Inventory_Item
@@ -6,9 +7,21 @@ public class Inventory_Item
     public ItemDataSO itemData;
     public int stackSize = 1;
 
+    [SerializeField] private string itemId; // 每个实例的唯一ID，用于区分同名装备的加成来源
+
     public Inventory_Item(ItemDataSO itemData)
     {
         this.itemData = itemData;
+        itemId = (itemData != null ? itemData.itemName : "unknown") + " - " + Guid.NewGuid();
+    }
+
+    // 加成来源：实例唯一（如 幸运之戒f0a1b2c3...），同名装备也能各算各的、各删各的。
+    // 场景反序列化的物品不经过构造函数、itemId 为空，退回物品名。
+    public string ModifierSource()
+    {
+        if (itemData == null)
+            return "unknown";
+        return string.IsNullOrEmpty(itemId) ? itemData.itemName : itemId;
     }
 
     public void AddModifiers(Entity_Stats playerStats)
@@ -21,7 +34,9 @@ public class Inventory_Item
         foreach (var mod in mods)
         {
             Stat statToModify = playerStats.GetStatByType(mod.statType);
-            statToModify.AddModifier(mod.value, itemData.itemName);
+            if (statToModify == null)   // 未实现的属性类型：跳过，避免空引用崩溃
+                continue;
+            statToModify.AddModifier(mod.value, ModifierSource());
         }
     }
 
@@ -34,7 +49,9 @@ public class Inventory_Item
         foreach (var mod in mods)
         {
             Stat statToModify = playerStats.GetStatByType(mod.statType);
-            statToModify.RemoveModifier(itemData.itemName);
+            if (statToModify == null)
+                continue;
+            statToModify.RemoveModifier(ModifierSource());
         }
     }
 

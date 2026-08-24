@@ -20,7 +20,6 @@ public class Skill_DomainExpansion : Skill_Base
     [SerializeField] private int echoToCast = 8;
     [SerializeField] private float echoCastDomainSlow = 1f;
     [SerializeField] private float echoCastDomainDuration = 6f;
-    [SerializeField] private float healthToRestoreWithEcho = .05f;
 
     [Header("Domain details")]
     public float maxDomainSize = 10f;

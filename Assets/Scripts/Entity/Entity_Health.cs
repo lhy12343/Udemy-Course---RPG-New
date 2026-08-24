@@ -129,6 +129,20 @@ public class Entity_Health : MonoBehaviour, IDamgable
         UpdateHealthBar();
     }
 
+    /// 装备变化导致最大血量下降时，把当前血量压回上限（防止卸装备后血量超过上限）
+    public void ClampHealthToMax()
+    {
+        if (entityStats == null)
+            return;
+
+        float maxHealth = entityStats.GetMaxHealth();
+        if (currentHealth > maxHealth)
+        {
+            currentHealth = maxHealth;
+            UpdateHealthBar();
+        }
+    }
+
     /// 扣血，HP 归零时触发死亡
     public void ReduceHp(float damage)
     {
