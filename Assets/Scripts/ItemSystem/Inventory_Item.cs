@@ -63,6 +63,9 @@ public class Inventory_Item
         return null;
     }
 
+    // 装备词条（供 UI 展示用）；非装备物品返回 null
+    public ItemModifier[] Modifiers => EquipmentData()?.modifiers;
+
     public bool CanAddStack() => stackSize < itemData.maxStackSize;
     public int GetRemainingSpace() => itemData.maxStackSize - stackSize;
     public void AddStack() => stackSize++;
