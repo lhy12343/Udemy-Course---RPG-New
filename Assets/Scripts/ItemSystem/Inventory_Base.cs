@@ -4,7 +4,7 @@ using System;
 
 public class Inventory_Base : MonoBehaviour
 {
-    public event Action OnInventoryChanged;
+    public event Action OnInventoryChange;
 
     public int maxInventorySize = 10;
     public List<Inventory_Item> itemList = new List<Inventory_Item>();
@@ -83,7 +83,7 @@ public class Inventory_Base : MonoBehaviour
             remainingToAdd -= stackSize;
         }
 
-        OnInventoryChanged?.Invoke();
+        OnInventoryChange?.Invoke();
         return true;
     }
 
@@ -102,6 +102,6 @@ public class Inventory_Base : MonoBehaviour
         if (item.stackSize <= 0)
             itemList.Remove(item);
 
-        OnInventoryChanged?.Invoke();
+        OnInventoryChange?.Invoke();
     }
 }

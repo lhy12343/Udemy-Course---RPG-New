@@ -82,29 +82,23 @@ public class Entity_Stats : MonoBehaviour
 
     public float GetPhysicalDamage(out bool isCrit, float scaleFactor = 1f)
     {
-        float baseDamage = offense.damage.GetValue();
-        float bonusDamage = major.strength.GetValue();
-        float totalBaseDamage = baseDamage + bonusDamage; // 基础伤害 + 力量加成
-
-        float baseCritChance = offense.critChance.GetValue();
-        float bonusCritChance = major.agility.GetValue() * 0.3f; // 敏捷提供的暴击几率加成:每点AGI增加0.3%
-        float critChance = baseCritChance + bonusCritChance;
-
-        float baseCritPower = offense.critPower.GetValue();
-        float bonusCritPower = major.strength.GetValue() * 0.5f; // 力量提供的暴击伤害加成:每点STR增加0.5%
-        float critPower = (baseCritPower + bonusCritPower) / 100f; // 暴击伤害加成百分比
+        float baseDamage = GetBaseDamage();
+        float critChance = GetCritChance();
+        float critPower = GetCritPower() / 100f; 
 
         isCrit = Random.Range(0, 100) < critChance; // 判断是否暴击
-        float finalDamage = isCrit ? totalBaseDamage * critPower : totalBaseDamage; // 暴击伤害计算
+        float finalDamage = isCrit ? baseDamage * critPower : baseDamage; // 暴击伤害计算
 
         return finalDamage * scaleFactor;
     }
 
+    public float GetBaseDamage() => offense.damage.GetValue() + major.strength.GetValue(); 
+    public float GetCritChance() => offense.critChance.GetValue() + (major.agility.GetValue() * 0.3f); 
+    public float GetCritPower() => offense.critPower.GetValue() + (major.strength.GetValue() * 0.5f); 
+
     public float GetArmorMitigation(float armorReduction)
     {
-        float baseArmor = defense.armor.GetValue();
-        float bonusArmor = major.vitality.GetValue(); // 每点体质值为你提供1点护甲
-        float totalArmor = baseArmor + bonusArmor;
+        float totalArmor = GetBaseArmor();
 
         float reductionMutliplier = Mathf.Clamp01(1 - armorReduction); // 护甲减免倍率，最大值为1
         float effectiveArmor = totalArmor * reductionMutliplier;
@@ -116,6 +110,8 @@ public class Entity_Stats : MonoBehaviour
 
         return finalMitigation;
     }
+
+    public float GetBaseArmor() => defense.armor.GetValue() + major.vitality.GetValue();
 
     public float GetArmorReduction()
     {

@@ -26,6 +26,7 @@ public static class EnumLocalization
         { StatType.IceResistance, "冰霜抗性" },
         { StatType.FireResistance, "火焰抗性" },
         { StatType.LightningResistance, "闪电抗性" },
+        { StatType.ElementalDamage, "元素伤害" }
     };
 
     private static readonly Dictionary<ItemType, string> itemTypeNames = new Dictionary<ItemType, string>

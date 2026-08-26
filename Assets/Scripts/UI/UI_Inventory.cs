@@ -29,7 +29,7 @@ public class UI_Inventory : MonoBehaviour
         uiEquipSlots = uiEquipSlotParent.GetComponentsInChildren<UI_EquipSlot>();
 
         inventory = FindAnyObjectByType<Inventory_Player>();
-        inventory.OnInventoryChanged += UpdateUI;
+        inventory.OnInventoryChange += UpdateUI;
 
         UpdateUI();
     }
