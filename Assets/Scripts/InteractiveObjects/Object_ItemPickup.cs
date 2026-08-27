@@ -31,9 +31,9 @@ public class Object_ItemPickup : MonoBehaviour
         if (inventory == null)
             return;
 
-        bool canAddItem = inventory.CanAddItem() || inventory.CanAddToStack(itemToAdd);
+        Inventory_Item stackableItem = inventory.FindStackable(itemToAdd);
 
-        if (canAddItem)
+        if (inventory.CanAddItem() || stackableItem != null)
         {
             inventory.AddItem(itemToAdd);
             Destroy(gameObject);

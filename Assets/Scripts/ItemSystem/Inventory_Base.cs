@@ -15,18 +15,18 @@ public class Inventory_Base : MonoBehaviour
     }
 
     public bool CanAddItem() => itemList.Count < maxInventorySize;
-    public bool CanAddToStack(Inventory_Item itemToAdd)
+    public Inventory_Item FindStackable(Inventory_Item itemToAdd)
     {
         List<Inventory_Item> stackableItems = itemList.FindAll(item => item.itemData == itemToAdd.itemData);
 
-        foreach (var stack in stackableItems)
+        foreach (var stackableItem in stackableItems)
         {
-            if (stack.CanAddStack())
-                return true;
+            if (stackableItem.CanAddStack())
+                return stackableItem;
 
         }
         
-        return false;
+        return null;
     }
 
     public bool CanAddItem(Inventory_Item itemToAdd)
