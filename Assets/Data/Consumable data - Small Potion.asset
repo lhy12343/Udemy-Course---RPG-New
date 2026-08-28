@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bdf9560ad54abf48a030a0e964ae60a, type: 3}
+  m_Name: Consumable data - Small Potion
+  m_EditorClassIdentifier: Assembly-CSharp::ConsumableItemDataSO
+  itemName: "\u5C0F\u578B\u5065\u5EB7\u836F\u5242"
+  itemIcon: {fileID: -1732485347, guid: c197eab05aa854e4c8b156969bdfad76, type: 3}
+  itemType: 4
+  maxStackSize: 5
+  itemEffect: {fileID: 11400000, guid: 9249ac77cf7447648a62e7657461427d, type: 2}

@@ -48,6 +48,10 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         if (skillData == null || isUnlocked == false)
             return;
 
+        // 默认解锁（unlockedByDefault）的技能免费且不可遗忘
+        if (skillData.unlockedByDefault)
+            return;
+
         isUnlocked = false;
         isLocked = false;
         UpdateIconColor(GetColorByHex(lockedColorHex));

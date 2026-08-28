@@ -4,14 +4,17 @@ using UnityEngine;
 [Serializable]
 public class Inventory_Item
 {
+    private string itemId; // 每个实例的唯一ID，用于区分同名装备的加成来源
+
     public ItemDataSO itemData;
     public int stackSize = 1;
 
-    [SerializeField] private string itemId; // 每个实例的唯一ID，用于区分同名装备的加成来源
+    public ItemModifier[] modifiers { get; private set; }
 
     public Inventory_Item(ItemDataSO itemData)
     {
         this.itemData = itemData;
+        
         itemId = (itemData != null ? itemData.itemName : "unknown") + " - " + Guid.NewGuid();
     }
 
