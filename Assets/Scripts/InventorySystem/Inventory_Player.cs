@@ -3,13 +3,13 @@ using System.Collections.Generic;
 
 public class Inventory_Player : Inventory_Base
 {
-    private Entity_Stats playerStats;
+    private Player player;
     public List<Inventory_EquipmentSlot> equipList;
 
     protected override void Awake()
     {
         base.Awake();
-        playerStats = GetComponent<Entity_Stats>();
+        player = GetComponent<Player>();
     }
 
     public void TryEquipItem(Inventory_Item item)
@@ -36,25 +36,33 @@ public class Inventory_Player : Inventory_Base
         if (matchingSlots.Count == 0)
             return;
 
+        // 基于「还穿着旧装备」的真实血量比例保存，替换全程保持该比例
+        float savedHealthPercent = player.health.GetHealthPercent();
+
         var slotToReplace = matchingSlots[0];
         var itemToUnequip = slotToReplace.equipedItem;
 
         // 1) 移除旧装备的属性加成
-        itemToUnequip.RemoveModifiers(playerStats);
+        itemToUnequip.RemoveModifiers(player.stats);
 
         // 2) 穿上新装备（加属性 + 移出背包，腾出1个空位）
-        EquipItem(inventoryItem, slotToReplace);
+        EquipItem(inventoryItem, slotToReplace, savedHealthPercent);
 
         // 3) 旧装备放回背包（此时背包必有空位）
         itemToUnequip.stackSize = Mathf.Max(1, itemToUnequip.stackSize);
         AddItem(itemToUnequip);
     }
 
-    private void EquipItem(Inventory_Item itemToEquip, Inventory_EquipmentSlot slot)
+    private void EquipItem(Inventory_Item itemToEquip, Inventory_EquipmentSlot slot, float? savedHealthPercent = null)
     {
-        slot.equipedItem = itemToEquip;
-        slot.equipedItem.AddModifiers(playerStats);
+        // 替换装备时由调用方传入真实比例；直接穿空槽时在这里取
+        if (savedHealthPercent.HasValue == false)
+            savedHealthPercent = player.health.GetHealthPercent();
 
+        slot.equipedItem = itemToEquip;
+        slot.equipedItem.AddModifiers(player.stats);
+
+        player.health.SetHealthToPercent(savedHealthPercent.Value);
         RemoveItem(itemToEquip);
     }
 
@@ -69,20 +77,20 @@ public class Inventory_Player : Inventory_Base
             return;
         }
 
+        float savedHealthPercent = player.health.GetHealthPercent();
+
         // 找到真正装着这件装备的槽位，而不是无脑操作第一个槽
         Inventory_EquipmentSlot slot = equipList.Find(s => s.equipedItem == itemToUnequip);
         if (slot == null)
             return;
 
-        slot.equipedItem.RemoveModifiers(playerStats);
+        slot.equipedItem.RemoveModifiers(player.stats);
         slot.equipedItem = null;
 
         // 装备时 RemoveItem 把 stackSize 减成了 0，放回背包前恢复成 1
         itemToUnequip.stackSize = Mathf.Max(1, itemToUnequip.stackSize);
 
+        player.health.SetHealthToPercent(savedHealthPercent); 
         AddItem(itemToUnequip);
-
-        // 卸掉加生命上限的装备后，当前血量不能超过新的上限
-        GetComponent<Entity_Health>()?.ClampHealthToMax();
     }
 }

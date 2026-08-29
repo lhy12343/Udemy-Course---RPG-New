@@ -8,6 +8,6 @@ public class ItemEffect_RefundAllSkills : ItemEffect_DataSO
     public override void ExecuteEffect()
     {
         UI ui = FindAnyObjectByType<UI>();
-        ui.skillTree.RefundAllSkills(); 
+        ui.skillTreeUI.RefundAllSkills();
     }
 }

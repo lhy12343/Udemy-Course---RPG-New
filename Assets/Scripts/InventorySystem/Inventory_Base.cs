@@ -21,6 +21,13 @@ public class Inventory_Base : MonoBehaviour
         if (consumable == null)
             return;
 
+        if (consumable.itemData.itemEffect == null)
+            return;
+
+        // 先用 CanBeUsed() 判断效果能否使用（如同名 buff 不能叠加），不能用则不消耗物品
+        if (consumable.itemData.itemEffect.CanBeUsed() == false)
+            return;
+
         consumable.itemData.itemEffect.ExecuteEffect();
 
         if (consumable.stackSize > 1)

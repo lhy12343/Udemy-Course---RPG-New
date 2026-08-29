@@ -20,7 +20,8 @@ public class UI_SkillTree : MonoBehaviour
     [ContextMenu("Reset Skill Tree")]
     public void RefundAllSkills()
     {
-        UI_TreeNode[] skillNodes = GetComponentsInChildren<UI_TreeNode>();
+        // 技能树可能处于隐藏状态（玩家未打开技能树），也要找到所有节点
+        UI_TreeNode[] skillNodes = GetComponentsInChildren<UI_TreeNode>(true);
 
         foreach (var node in skillNodes)
             node.Refund();

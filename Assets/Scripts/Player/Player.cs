@@ -192,6 +192,7 @@ public class Player : Entity
         input.Player.Movement.canceled += OnMovementCanceled;
 
         input.Player.ToggleSkillTreeUI.performed += OnToggleSkillTreeUI;
+        input.Player.TogglelnventoryUl.performed += OnToggleInventoryUI;
         input.Player.Spell.performed += OnSpellPerformed;
         input.Player.Spell.performed += OnTimeEchoPerformed;
     }
@@ -203,16 +204,21 @@ public class Player : Entity
         input.Player.Movement.performed -= OnMovementPerformed;
         input.Player.Movement.canceled -= OnMovementCanceled;
         input.Player.ToggleSkillTreeUI.performed -= OnToggleSkillTreeUI;
+        input.Player.TogglelnventoryUl.performed -= OnToggleInventoryUI;
         input.Player.Spell.performed -= OnSpellPerformed;
         input.Player.Spell.performed -= OnTimeEchoPerformed;
     }
 
+    private void OnMousePosition(InputAction.CallbackContext ctx) => mousePosition = ctx.ReadValue<Vector2>();
     private void OnMovementPerformed(InputAction.CallbackContext ctx) => moveInput = ctx.ReadValue<Vector2>();
     private void OnMovementCanceled(InputAction.CallbackContext ctx) => moveInput = Vector2.zero;
-    private void OnToggleSkillTreeUI(InputAction.CallbackContext ctx) => ui.ToggleSkillTreeUI();
+
     private void OnSpellPerformed(InputAction.CallbackContext ctx) => skillManager.shard.TryUseSkill();
     private void OnTimeEchoPerformed(InputAction.CallbackContext ctx) => skillManager.timeEcho.TryUseSkill();
-    private void OnMousePosition(InputAction.CallbackContext ctx) => mousePosition = ctx.ReadValue<Vector2>();
+
+    private void OnToggleSkillTreeUI(InputAction.CallbackContext ctx) => ui.ToggleSkillTreeUI();
+    private void OnToggleInventoryUI(InputAction.CallbackContext ctx) => ui.ToggleInventoryUI();
+    
 
 
 }
