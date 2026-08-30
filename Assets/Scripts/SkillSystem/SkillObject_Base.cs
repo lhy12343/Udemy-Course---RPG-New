@@ -36,12 +36,12 @@ public class SkillObject_Base : MonoBehaviour
             AttackData attackData = playerStats.GetAttackData(damageScaleData);
             Entity_StatusHandler statusHandler = target.GetComponent<Entity_StatusHandler>();
 
-            float physDamage = attackData.phyiscalDamage;
+            float physicalDamage = attackData.phyiscalDamage;
             float elemDamage = attackData.elementalDamage;
             ElementType element = attackData.element;
 
             // gotHit 是"这个目标"是否命中；targetGotHit 累积给外部判断（本次攻击是否命中过任何敌人）
-            bool gotHit = damgable.TakeDamage(physDamage, elemDamage, element, transform);
+            bool gotHit = damgable.TakeDamage(physicalDamage, elemDamage, element, transform);
             targetGotHit = targetGotHit || gotHit;
 
             if (element != ElementType.None)

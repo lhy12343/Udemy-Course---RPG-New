@@ -1,9 +1,12 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
 /// 实体生命值组件，管理 HP、受伤、击退方向与死亡逻辑
 public class Entity_Health : MonoBehaviour, IDamgable
 {
+    public event Action OnTakingDamage;
+
     private Slider helthBar;
     private Entity_VFX entityVFX;
     private Entity entity;
@@ -94,6 +97,7 @@ public class Entity_Health : MonoBehaviour, IDamgable
 
         lastDamageTaken = physicalDamageTaken + elementalDamageTaken;
 
+        OnTakingDamage?.Invoke(); 
         return true;
     }
 
@@ -104,7 +108,7 @@ public class Entity_Health : MonoBehaviour, IDamgable
         if (entityStats == null)
             return false;
         else
-            return Random.Range(0, 100) < entityStats.GetEvasion();
+            return UnityEngine.Random.Range(0, 100) < entityStats.GetEvasion();
     }
 
     private void RegenerateHealth()

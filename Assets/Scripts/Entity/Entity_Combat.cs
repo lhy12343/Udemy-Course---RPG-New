@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 /// 实体战斗组件，负责攻击范围检测和目标伤害施加
@@ -5,6 +6,7 @@ using UnityEngine;
 [RequireComponent(typeof(Entity_Stats))]
 public class Entity_Combat : MonoBehaviour
 {
+    public event Action<float> OnDoingPhysicalDamage;
 
     private Entity_VFX vfx;
     private Entity_Stats stats;
@@ -53,16 +55,16 @@ public class Entity_Combat : MonoBehaviour
         AttackData attackData = stats.GetAttackData(basicAttackScale);
         Entity_StatusHandler statusHandler = target.GetComponent<Entity_StatusHandler>();
 
-        float physDamage = attackData.phyiscalDamage;
+        float physicalDamage = attackData.phyiscalDamage;
         float elementalDamage = attackData.elementalDamage;
         ElementType element = attackData.element;
 
         bool targetGotHit;
 
         if (applyKnockback || damegable is not Entity_Health health)
-            targetGotHit = damegable.TakeDamage(physDamage, elementalDamage, element, transform);
+            targetGotHit = damegable.TakeDamage(physicalDamage, elementalDamage, element, transform);
         else
-            targetGotHit = health.TakeDamageWithoutKnockback(physDamage, elementalDamage, element, transform);
+            targetGotHit = health.TakeDamageWithoutKnockback(physicalDamage, elementalDamage, element, transform);
 
         if (targetGotHit)
         {
@@ -70,6 +72,7 @@ public class Entity_Combat : MonoBehaviour
             if (element != ElementType.None)
                 statusHandler?.ApplyStatusEffect(element, attackData.effectData);
 
+            OnDoingPhysicalDamage?.Invoke(physicalDamage);
             vfx?.CreateOnHitVFX(target.transform, attackData.isCrit, element);
         }
 

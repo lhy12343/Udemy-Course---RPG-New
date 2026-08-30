@@ -394,6 +394,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9df4b81b4f01b334d8d8cb655a9cd6a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity_Combat
+  basicAttackScale:
+    phyiscal: 1
+    elemental: 0.6
+    chillDuration: 3
+    chillSlowMulitplier: 0.2
+    burnDuration: 3
+    burnDamageScale: 1
+    shockDuration: 3
+    shockDamageScale: 1
+    shockCharge: 0.4
   targetCheck: {fileID: 8945093872251447681}
   targetCheckRadius: 1
   whatIsTarget:
@@ -412,7 +422,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Health
   currentHealth: 0
-  isDead: 0
   regenInterval: 1
   canRegenerateHealth: 1
   knockbackPower: {x: 1.5, y: 2.5}
@@ -434,12 +443,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_VFX
   onDamageMaterial: {fileID: 2100000, guid: 279fd9a9dc354cd4eb51724e42f8a7d6, type: 2}
   onDamageVfxDuration: 0.2
-  hitVfxColor: {r: 1, g: 0, b: 0, a: 1}
   hitVfx: {fileID: 2681773570073219453, guid: 7472dce438092eb478541527c32c5f6e, type: 3}
   critHitVfx: {fileID: 3902536924810696473, guid: ee97dfbf45164f0448412a6d600c3aa9, type: 3}
   chillVfx: {r: 0, g: 1, b: 1, a: 1}
   burnVfx: {r: 1, g: 0.25490198, b: 0.078431375, a: 1}
-  electrifyVfx: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  shockVfx: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   attackAlert: {fileID: 7006690638802004917}
 --- !u!114 &8903317527091088739
 MonoBehaviour:
@@ -466,7 +474,7 @@ MonoBehaviour:
       baseValue: 1
       modifiers: []
     damage:
-      baseValue: 150
+      baseValue: 40
       modifiers: []
     critPower:
       baseValue: 0

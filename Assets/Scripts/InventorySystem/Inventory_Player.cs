@@ -42,8 +42,9 @@ public class Inventory_Player : Inventory_Base
         var slotToReplace = matchingSlots[0];
         var itemToUnequip = slotToReplace.equipedItem;
 
-        // 1) 移除旧装备的属性加成
+        // 1) 移除旧装备的属性加成与被动效果（否则换下的装备仍会触发被动）
         itemToUnequip.RemoveModifiers(player.stats);
+        itemToUnequip.RemoveItemEffect();
 
         // 2) 穿上新装备（加属性 + 移出背包，腾出1个空位）
         EquipItem(inventoryItem, slotToReplace, savedHealthPercent);
@@ -61,6 +62,7 @@ public class Inventory_Player : Inventory_Base
 
         slot.equipedItem = itemToEquip;
         slot.equipedItem.AddModifiers(player.stats);
+        slot.equipedItem.AddItemEffect(player);
 
         player.health.SetHealthToPercent(savedHealthPercent.Value);
         RemoveItem(itemToEquip);
@@ -89,6 +91,7 @@ public class Inventory_Player : Inventory_Base
 
         // 装备时 RemoveItem 把 stackSize 减成了 0，放回背包前恢复成 1
         itemToUnequip.stackSize = Mathf.Max(1, itemToUnequip.stackSize);
+        itemToUnequip.RemoveItemEffect(); 
 
         player.health.SetHealthToPercent(savedHealthPercent); 
         AddItem(itemToUnequip);

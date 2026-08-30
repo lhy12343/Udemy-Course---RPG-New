@@ -49,6 +49,13 @@ public class UI_ItemToolTip : UI_ToolTip
             sb.AppendLine("+ " + modValue + suffix + " " + modType);
         }
 
+        if (item.itemEffect != null)
+        {
+            sb.AppendLine("");
+            sb.AppendLine("独特效果:");
+            sb.AppendLine(item.itemEffect.effectDescription);
+        }
+
         return sb.ToString();  
     }
 
